@@ -270,6 +270,7 @@ DIALOG = """<dialog id="dlg" aria-labelledby="dlgt"><div class="dh"><h2 id="dlgt
 <div class="db" id="s1"><p>Recevez un code par e-mail pour vous connecter. Pas de mot de passe.</p><form id="f1"><label for="em">Votre adresse e-mail</label><input id="em" type="email" autocomplete="email" required placeholder="vous@exemple.fr"><button class="btn" type="submit" id="b1">Recevoir mon code</button><p class="derr" id="e1" role="alert"></p></form></div>
 <div class="db" id="s2" hidden><p id="s2t"></p><form id="f2"><label for="cd">Code à 6 chiffres</label><input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button class="btn" type="submit" id="b2">Me connecter</button><p class="derr" id="e2" role="alert"></p></form><button class="link sm" id="back1" type="button">Changer d'adresse e-mail</button></div>
 <div class="db" id="s3" hidden><div class="plan"><div><b id="pn"></b><div class="sm" id="pd"></div></div><span class="tag" id="ptag"></span></div>
+<p class="sm" id="gerer-p" hidden><a id="gerer" href="#" target="_blank" rel="noopener">Gérer mon abonnement Premium</a> (carte bancaire, arrêt)</p>
 <label>Mes adresses réservées</label><ul class="my" id="my"></ul><p class="sm" id="mye"></p><p class="sm" id="fwdn"></p>
 <div class="tgb"><button class="btn ghost" id="tgl" type="button">Recevoir mes e-mails sur Telegram</button><p class="sm" id="tgs"></p></div>
 <form id="f3"><div class="row2"><input id="ra" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nom-de-votre-choix" aria-label="Adresse à réserver"><button class="btn ghost" type="submit">Réserver</button></div></form>
@@ -375,6 +376,7 @@ function fill(){if(!acct)return;$("pn").textContent=acct.premium?"Premium":"Comp
  $("tgs").textContent=acct.tg?"Telegram relié : chaque message reçu sur vos adresses réservées arrive aussi dans Telegram"+(acct.premium?", avec ses pièces jointes.":"."):"Gratuit : une alerte Telegram à chaque message reçu sur vos adresses réservées.";$("tgl").textContent=acct.tg?"Relier un autre compte Telegram":"Recevoir mes e-mails sur Telegram";
  $("f3").style.display=acct.addrs.length<acct.max?"block":"none";
  if(!$("ra").value)$("ra").value=mine(me)?"":me;
+ var gp=$("gerer-p");if(gp){gp.hidden=!(acct.premium&&acct.gr_sub);if(acct.gr_sub)$("gerer").href="https://app.gumroad.com/subscriptions/"+encodeURIComponent(acct.gr_sub)+"/manage"}
  var g=$("gopro");g.style.display=acct.premium?"none":"block";if($("gonote"))$("gonote").style.display=acct.premium?"none":"block";g.href=GUM+"?wanted=true&uid="+encodeURIComponent(acct.uid)+"&email="+encodeURIComponent(acct.email);
  $("me-em").textContent="Connecté avec "+acct.email}
 function reserve(a){$("e3").textContent="";post("/reserve",{addr:a}).then(function(j){
@@ -573,6 +575,7 @@ EN_REPL = [
  ('" adresse"+(acct.max>1?"s":"")+" réservée"+(acct.max>1?"s":"")+", messages gardés "+(acct.premium?"30 jours":"24 heures")+(acct.premium&&acct.premium_until?", jusqu\'au "+new Date(acct.premium_until).toLocaleDateString("fr-FR"):"")',
   '" reserved address"+(acct.max>1?"es":"")+", messages kept "+(acct.premium?"30 days":"24 hours")+(acct.premium&&acct.premium_until?", until "+new Date(acct.premium_until).toLocaleDateString("en-GB"):"")'),
  ('"Premium":"Gratuit"', '"Premium":"Free"'),
+ ('>Gérer mon abonnement Premium</a> (carte bancaire, arrêt)', '>Manage my Premium subscription</a> (card, cancel)'),
  ('"Aucune adresse réservée pour l\'instant."', '"No reserved address yet."'),
  ('"Ouverte":"Ouvrir"', '"Open now":"Open"'), ('"Libérer"', '"Release"'),
  ('"Libérer "+a+"@"+DOM+" ? Ses messages seront supprimés."', '"Release "+a+"@"+DOM+"? Its messages will be deleted."'),
