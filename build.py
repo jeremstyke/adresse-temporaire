@@ -40,6 +40,7 @@ T = {
           ["Je retrouve mon adresse si je reviens ?", "Oui, elle est gardée dans votre navigateur. Vous pouvez aussi en créer une nouvelle à tout moment."],
           ["Pourquoi certains sites refusent l'adresse ?", "Certains services bloquent les adresses jetables. Dans ce cas, utilisez votre adresse habituelle."]],
   "rules": "Usage interdit pour toute fraude, harcèlement ou activité illégale.",
+  "freres": 'Nos autres outils gratuits : <a href="https://cvlibre.com/?src=adresse-temporaire">CVLibre</a>, créateur de CV gratuit avec l\'IA, et <a href="https://hoplien.fr/?src=adresse-temporaire">Hoplien</a>, raccourcisseur de liens.',
   "legal": "Mentions légales et confidentialité", "legal_href": "/mentions-legales.html",
   "report": "Signaler un abus",
   "ago": ["à l'instant", "il y a {} min", "il y a {} h"],
@@ -76,6 +77,7 @@ T = {
           ["Will I get my address back if I come back?", "Yes, it's kept in your browser. You can also create a new one at any time."],
           ["Why do some sites reject the address?", "Some services block disposable addresses. In that case, use your usual address."]],
   "rules": "Use for fraud, harassment or any illegal activity is forbidden.",
+  "freres": 'Also free from us: <a href="https://cvlibre.com/en/?src=jetboxmail">CVLibre</a>, a free CV builder with AI.',
   "legal": "Legal notice and privacy", "legal_href": "/en/legal.html",
   "report": "Report abuse",
   "ago": ["just now", "{} min ago", "{} h ago"],
@@ -203,6 +205,7 @@ ul.gl{margin:0 0 10px;padding-left:20px}ul.gl li{margin:6px 0}
 .tgx.app{border-left-color:#2852b8}.tgx.app .btn{background:#2852b8;border-color:#2852b8;color:#fff}.tgx.app .sm:empty{display:none}
 .tgx{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:4px solid #2aabee;border-radius:6px;padding:18px 22px;margin:0 0 28px}.tgx p{margin:4px 0 0;color:var(--ink2);max-width:560px}.tgx .btn{background:#2aabee;border-color:#2aabee;color:#fff;text-decoration:none}
 .plans .hi{border-color:var(--red);box-shadow:inset 0 4px 0 var(--red)}
+footer .freres{margin-top:6px}
 footer .fl{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
 """
 
@@ -260,7 +263,7 @@ def topbar(t, other_href):
     return f"""<div class="wrap"><header class="top"><a class="brand" href="/">adresse<span>-</span>temporaire.fr</a><nav class="nav"><a href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire-menu" target="_blank" rel="sponsored noopener">VPN</a><a href="/blog/">Guides</a><a class="lng" href="{other_href}" hreflang="{"en" if t["lang"] == "fr" else "fr"}" lang="{"en" if t["lang"] == "fr" else "fr"}">{"EN" if t["lang"] == "fr" else "FR"}</a><button class="acct" id="acct" type="button">Mon compte</button></nav></header>"""
 
 def foot(t):
-    return f"""<footer><div>{esc(t['rules'])}</div><div class="fl"><a href="/blog/">Guides du mail jetable</a><a href="{t['legal_href']}">{esc(t['legal'])}</a><a href="mailto:contact@{DOMAIN}">{esc(t['report'])}</a><span>&copy; 2026 adresse-temporaire.fr</span></div></footer></div>"""
+    return f"""<footer><div>{esc(t['rules'])}</div><div class="freres">{t['freres']}</div><div class="fl"><a href="/blog/">Guides du mail jetable</a><a href="{t['legal_href']}">{esc(t['legal'])}</a><a href="mailto:contact@{DOMAIN}">{esc(t['report'])}</a><span>&copy; 2026 adresse-temporaire.fr</span></div></footer></div>"""
 
 
 DIALOG = """<dialog id="dlg" aria-labelledby="dlgt"><div class="dh"><h2 id="dlgt">Mon compte</h2><button class="x" id="dlgx" type="button" aria-label="Fermer">&times;</button></div>
