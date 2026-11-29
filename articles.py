@@ -34,7 +34,7 @@ ARTICLES = [
 </ul>
 <h2>Quand ne pas utiliser de mail jetable</h2>
 <p>Pour tout compte important, utilisez votre vraie adresse : banque, impôts, CAF, santé, assurance, ou un service que vous paierez. Ces comptes ont besoin d'une adresse que vous garderez des années, notamment pour récupérer votre mot de passe. Un mail jetable est fait pour les inscriptions de passage, pas pour votre vie administrative.</p>
-<p>Même chose pour une recherche d'emploi : sur votre CV et dans vos candidatures, un recruteur doit pouvoir vous recontacter dans trois semaines. Utilisez une adresse sérieuse à votre nom (nos voisins de <a href="https://cvlibre.com/blog/mail-de-candidature/">CVLibre expliquent comment rédiger un mail de candidature</a>). Et pour envoyer vos pièces justificatives à la CAF, à l'ANTS ou aux impôts, <a href="https://demarches.cvlibre.com/">PDF Démarches</a> aide à mettre vos documents au bon format et à la bonne taille.</p>
+<p>Même chose pour une recherche d'emploi : sur votre CV et dans vos candidatures, un recruteur doit pouvoir vous recontacter dans trois semaines. Utilisez une adresse sérieuse à votre nom (nos voisins de <a href="https://cvlibre.com/blog/mail-de-candidature/">CVLibre expliquent comment rédiger un mail de candidature</a>). Et pour envoyer vos pièces justificatives à la CAF, à l'ANTS ou aux impôts, <a href="https://pdfdemarches.fr/">PDF Démarches</a> aide à mettre vos documents au bon format et à la bonne taille.</p>
 <h2>En résumé</h2>
 <p>Le mail jetable est un réflexe simple pour garder votre boîte principale propre et limiter la circulation de vos données. Gardez-le pour les sites de passage, et votre vraie adresse pour ce qui compte vraiment.</p>
 """},
@@ -305,7 +305,7 @@ ARTICLES = [
 <li>les documents de votre banque, de votre assurance, de votre médecin ou d'un organisme public ;</li>
 <li>un contrat de travail ou une réponse à une candidature.</li>
 </ul>
-<p>Pour ces envois, utilisez votre vraie adresse. Et si vous devez vous-même envoyer des pièces justificatives à la CAF, à l'ANTS ou aux impôts, <a href="https://demarches.cvlibre.com/">PDF Démarches</a> vous aide à les mettre au bon format et à la bonne taille.</p>
+<p>Pour ces envois, utilisez votre vraie adresse. Et si vous devez vous-même envoyer des pièces justificatives à la CAF, à l'ANTS ou aux impôts, <a href="https://pdfdemarches.fr/">PDF Démarches</a> vous aide à les mettre au bon format et à la bonne taille.</p>
 <h2>Transférer le fichier vers votre vraie boîte</h2>
 <p>Si un message mérite finalement d'être gardé, le Premium permet de transférer les messages reçus vers votre vraie adresse, dans la limite de 30 par jour. Vous recevez alors le message complet dans votre boîte habituelle, sans avoir donné votre adresse au site d'origine.</p>
 <h2>En résumé</h2>
