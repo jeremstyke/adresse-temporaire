@@ -102,8 +102,8 @@ ARTICLES = [
 <p>Sur <a href="/">adresse-temporaire.fr</a>, sans compte, les messages sont gardés une heure. C'est assez pour recevoir un code, confirmer une inscription ou télécharger un fichier, et assez court pour que rien ne traîne.</p>
 <h2>24 heures : pour les inscriptions en plusieurs étapes</h2>
 <p>Avec un compte gratuit, vous réservez une adresse qui devient privée, et ses messages sont gardés 24 heures. Utile pour un essai gratuit qui envoie plusieurs messages dans la journée, ou une commande dont la confirmation arrive plus tard.</p>
-<h2>30 jours : pour suivre un essai ou une livraison</h2>
-<p>Le Premium garde les messages 30 jours, sur jusqu'à 100 adresses réservées, et peut les transférer vers votre vraie boîte. C'est le bon choix si vous testez un service pendant quelques jours, ou si vous attendez le suivi d'un colis.</p>
+<h2>Plus de 24 heures : votre vraie adresse</h2>
+<p>Si vous testez un service pendant plusieurs semaines ou attendez le suivi d'un colis, une adresse jetable n'est plus le bon outil : utilisez votre adresse habituelle, ou un alias de votre messagerie que vous pourrez couper plus tard.</p>
 <h2>Quelle durée pour quel usage</h2>
 <table>
 <thead><tr><th>Usage</th><th>Durée conseillée</th></tr></thead>
@@ -152,12 +152,12 @@ ARTICLES = [
 <ul>
 <li>elle devient <strong>privée</strong> : vous seul pouvez lire ses messages, même si quelqu'un tape exactement la même adresse ;</li>
 <li>elle est <strong>gardée sur votre compte</strong>, vous la retrouvez depuis n'importe quel appareil ;</li>
-<li>ses messages sont conservés <strong>24 heures</strong>, ou 30 jours en Premium.</li>
+<li>ses messages sont conservés <strong>24 heures</strong>.</li>
 </ul>
 <h2>Et sans mot de passe à retenir</h2>
 <p>Plutôt qu'un mot de passe de plus, la connexion se fait avec un code à 6 chiffres envoyé sur votre adresse e-mail. Vous tapez le code, vous êtes connecté. Rien à retenir, rien qui puisse fuiter.</p>
-<h2>Gratuit ou Premium ?</h2>
-<p>Le compte gratuit réserve une adresse, idéale pour un usage régulier. Le Premium, à 2,99 € par mois, en réserve jusqu'à 100, garde les messages 30 jours et peut les transférer vers votre vraie boîte : pratique si vous utilisez une adresse différente par catégorie de sites.</p>
+<h2>Combien ça coûte ?</h2>
+<p>Rien. Le compte est gratuit et réserve une adresse, idéale pour un usage régulier sur les sites que vous ne voulez pas voir dans votre vraie boîte.</p>
 <p><a href="/?compte=1">Créer mon compte gratuit</a></p>
 """},
 {
@@ -229,7 +229,7 @@ ARTICLES = [
 <thead><tr><th>Besoin</th><th>Meilleure option</th></tr></thead>
 <tbody>
 <tr><td>Recevoir un code, une seule fois</td><td>Mail jetable</td></tr>
-<tr><td>Tester un service quelques jours</td><td>Mail jetable réservé (compte gratuit ou Premium)</td></tr>
+<tr><td>Tester un service quelques jours</td><td>Mail jetable réservé (compte gratuit)</td></tr>
 <tr><td>Compte durable sans exposer son adresse</td><td>Adresse masquée</td></tr>
 <tr><td>Trier ses newsletters</td><td>Alias</td></tr>
 <tr><td>Banque, impôts, santé</td><td>Votre vraie adresse</td></tr>
@@ -265,13 +265,13 @@ ARTICLES = [
 "body": """
 <p>Vous attendez un fichier, un bon de réduction en PDF ou un document envoyé après une inscription, et vous ne voulez pas donner votre vraie adresse ? Un <strong>mail jetable avec pièce jointe</strong> peut faire l'affaire, à condition de savoir ce que le service garde, combien de temps, et ce qu'il vaut mieux ne jamais recevoir sur une adresse temporaire.</p>
 <h2>Peut-on recevoir une pièce jointe sur un mail jetable ?</h2>
-<p>Oui, mais pas sur tous les services, et pas toujours gratuitement. Beaucoup de sites de mail temporaire n'affichent que le texte du message et ignorent les fichiers joints. C'est un choix volontaire : stocker des fichiers coûte cher et attire les abus, comme l'envoi de fichiers douteux.</p>
+<p>Oui, mais pas sur tous les services. Beaucoup de sites de mail temporaire n'affichent que le texte du message et ignorent les fichiers joints. C'est un choix volontaire : stocker des fichiers coûte cher et attire les abus, comme l'envoi de fichiers douteux.</p>
 <p>Sur <a href="/">adresse-temporaire.fr</a>, voici comment cela fonctionne :</p>
 <ul>
-<li><strong>Sans compte ou avec le compte gratuit</strong>, le texte du message s'affiche normalement, mais les pièces jointes ne sont pas conservées.</li>
-<li><strong>Avec le Premium</strong> (2,99 € par mois), les pièces jointes jusqu'à 10 Mo par message sont gardées sur vos adresses réservées et se téléchargent directement depuis le message.</li>
+<li>le texte du message s'affiche normalement, avec ses liens ;</li>
+<li>les pièces jointes, elles, ne sont pas conservées, avec ou sans compte.</li>
 </ul>
-<p>Pour la plupart des usages courants, un code de vérification ou un lien de confirmation, la version gratuite suffit largement, puisque ces informations sont dans le texte du mail.</p>
+<p>Pour la plupart des usages courants, un code de vérification ou un lien de confirmation, cela suffit largement, puisque ces informations sont dans le texte du mail.</p>
 <h2>Les situations où une pièce jointe sur une adresse jetable a du sens</h2>
 <p>Quelques cas typiques où un fichier joint arrive sur une adresse de passage :</p>
 <ul>
@@ -283,9 +283,9 @@ ARTICLES = [
 <p>Dans tous ces cas, le fichier n'a rien de personnel et vous n'aurez pas besoin de le retrouver dans six mois. C'est exactement le terrain du mail jetable.</p>
 <h2>Les limites à connaître</h2>
 <h3>La taille</h3>
-<p>Une pièce jointe de plus de 10 Mo ne sera pas conservée, même en Premium. Pour un gros fichier, l'expéditeur passe d'ailleurs souvent par un lien de téléchargement plutôt que par une pièce jointe : dans ce cas, le lien apparaît dans le texte du message et fonctionne aussi en version gratuite.</p>
+<p>Pour un gros fichier, l'expéditeur passe souvent par un lien de téléchargement plutôt que par une pièce jointe. Bonne nouvelle : ce lien apparaît dans le texte du message et fonctionne normalement sur une adresse jetable.</p>
 <h3>La durée</h3>
-<p>Sans compte, les messages sont effacés au bout d'une heure. Avec le compte gratuit, ils restent 24 heures, et 30 jours en Premium. Si le fichier compte pour vous, téléchargez-le dès qu'il arrive et rangez-le sur votre appareil.</p>
+<p>Sans compte, les messages sont effacés au bout d'une heure. Avec le compte gratuit, ils restent 24 heures. Si le lien de téléchargement compte pour vous, téléchargez-le dès qu'il arrive et rangez-le sur votre appareil.</p>
 <h3>La confidentialité</h3>
 <p>Sans compte, une boîte temporaire est publique : toute personne qui tape exactement la même adresse voit les mêmes messages. Avec un nom généré au hasard, le risque est très faible, mais il n'est pas nul. Les adresses réservées avec un compte sont privées : vous seul y avez accès.</p>
 <h2>Les précautions à prendre avec un fichier reçu</h2>
@@ -306,15 +306,15 @@ ARTICLES = [
 <li>un contrat de travail ou une réponse à une candidature.</li>
 </ul>
 <p>Pour ces envois, utilisez votre vraie adresse. Et si vous devez vous-même envoyer des pièces justificatives à la CAF, à l'ANTS ou aux impôts, <a href="https://pdfdemarches.fr/">PDF Démarches</a> vous aide à les mettre au bon format et à la bonne taille.</p>
-<h2>Transférer le fichier vers votre vraie boîte</h2>
-<p>Si un message mérite finalement d'être gardé, le Premium permet de transférer les messages reçus vers votre vraie adresse, dans la limite de 30 par jour. Vous recevez alors le message complet dans votre boîte habituelle, sans avoir donné votre adresse au site d'origine.</p>
+<h2>Si vous avez vraiment besoin du fichier</h2>
+<p>Si le site n'envoie le document qu'en pièce jointe et que vous en avez besoin, donnez-lui plutôt votre vraie adresse, ou un alias de votre messagerie que vous pourrez désactiver ensuite.</p>
 <h2>En résumé</h2>
-<p>Recevoir une pièce jointe sur un mail jetable est possible pour les fichiers de passage : guides, bons de réduction, modèles. En gratuit, vous voyez le texte et les liens ; en Premium, les fichiers jusqu'à 10 Mo sont gardés 30 jours. Pour tout document personnel ou important, gardez votre vraie adresse. Et si vous vous demandez s'il est possible de répondre depuis une adresse temporaire, lisez <a href="/blog/envoyer-mail-jetable/">peut-on envoyer un mail avec une adresse jetable</a>.</p>
+<p>Recevoir une pièce jointe sur un mail jetable est possible pour les fichiers de passage : guides, bons de réduction, modèles. Sur adresse-temporaire.fr, vous voyez le texte et les liens, mais pas les fichiers joints. Pour tout document personnel ou important, gardez votre vraie adresse. Et si vous vous demandez s'il est possible de répondre depuis une adresse temporaire, lisez <a href="/blog/envoyer-mail-jetable/">peut-on envoyer un mail avec une adresse jetable</a>.</p>
 <h2>Questions fréquentes</h2>
-<h3>Les pièces jointes sont-elles gratuites sur adresse-temporaire.fr ?</h3>
-<p>Non. Sans compte et avec le compte gratuit, seul le texte du message s'affiche. Les pièces jointes jusqu'à 10 Mo sont conservées avec le Premium, à 2,99 € par mois.</p>
-<h3>Combien de temps la pièce jointe reste-t-elle disponible ?</h3>
-<p>Aussi longtemps que le message : 30 jours en Premium. Téléchargez quand même le fichier dès réception si vous en avez besoin.</p>
+<h3>Adresse-temporaire.fr garde-t-il les pièces jointes ?</h3>
+<p>Non. Seul le texte du message s'affiche, avec ses liens. Les fichiers joints ne sont pas conservés, avec ou sans compte.</p>
+<h3>Combien de temps un lien de téléchargement reste-t-il visible ?</h3>
+<p>Aussi longtemps que le message : une heure sans compte, 24 heures avec le compte gratuit. Ouvrez-le dès réception.</p>
 <h3>Puis-je envoyer une pièce jointe depuis une adresse jetable ?</h3>
 <p>Non. Une adresse temporaire sert uniquement à recevoir. Cela évite que le service soit détourné pour envoyer du spam.</p>
 """},

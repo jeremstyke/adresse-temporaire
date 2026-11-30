@@ -15,9 +15,9 @@ EXTRA = {
 </ul>
 <h2>Questions fréquentes</h2>
 <h3>Un mail jetable est-il vraiment gratuit ?</h3>
-<p>Oui. Sur adresse-temporaire.fr, l'adresse, la réception et la lecture des messages sont gratuites, sans inscription. Seul le Premium, facultatif, est payant : il permet de garder jusqu'à 100 adresses privées, de conserver les messages 30 jours, de recevoir les pièces jointes et de transférer les messages vers votre vraie boîte.</p>
+<p>Oui. Sur adresse-temporaire.fr, l'adresse, la réception et la lecture des messages sont gratuites, sans inscription. Le compte, facultatif, est gratuit lui aussi : il réserve une adresse privée dont les messages sont gardés 24 heures.</p>
 <h3>Peut-on recevoir des pièces jointes ?</h3>
-<p>Oui, en Premium : les pièces jointes (jusqu'à 10 Mo par message) sont conservées sur vos adresses réservées et téléchargeables depuis le message. Sans Premium, seul le texte du message est affiché.</p>
+<p>Non : seul le texte du message s'affiche, avec ses liens. Les fichiers joints ne sont pas conservés.</p>
 <h3>Le site que j'utilise saura-t-il que c'est une adresse jetable ?</h3>
 <p>Certains sites le détectent et la refusent. La plupart ne vérifient pas. Si l'inscription échoue, consultez <a href="/blog/site-refuse-mail-jetable/">notre guide sur les refus</a>.</p>
 """,
@@ -72,7 +72,7 @@ EXTRA = {
 </ul>
 <h2>Questions fréquentes</h2>
 <h3>Peut-on prolonger la durée d'une boîte sans compte ?</h3>
-<p>Non, sans compte les messages restent une heure. Pour une durée plus longue, réservez l'adresse avec un compte gratuit (24 heures) ou Premium (30 jours).</p>
+<p>Non, sans compte les messages restent une heure. Pour une durée plus longue, réservez l'adresse avec un compte gratuit (24 heures).</p>
 <h3>Mon adresse disparaît-elle si je ferme le navigateur ?</h3>
 <p>Non, elle est gardée dans votre navigateur. Elle ne disparaît que si vous effacez ses données, ou si vous étiez en navigation privée.</p>
 """,
@@ -116,12 +116,10 @@ EXTRA = {
 <li><strong>Une adresse « essais »</strong> pour tester des applications et des services.</li>
 <li><strong>Une adresse « jeux-concours »</strong> pour participer sans voir votre boîte envahie.</li>
 </ul>
-<p>Avec le compte gratuit, vous gardez une de ces adresses. Avec le Premium, vous pouvez toutes les avoir, et en ajouter d'autres, jusqu'à 100. Le Premium peut aussi transférer les messages de chaque adresse vers votre vraie boîte.</p>
+<p>Avec le compte gratuit, vous gardez l'adresse que vous utilisez le plus. Pour les autres, générez une adresse jetable au moment où vous en avez besoin.</p>
 <h2>Questions fréquentes</h2>
 <h3>Puis-je supprimer mon compte ?</h3>
-<p>Oui, il suffit d'écrire à <a href="mailto:contact@adresse-temporaire.fr">contact@adresse-temporaire.fr</a>. Votre compte, vos adresses réservées et leurs messages sont alors supprimés.</p>
-<h3>Que devient mon adresse si j'arrête le Premium ?</h3>
-<p>Vos adresses restent à vous, mais les messages ne sont plus gardés que 24 heures. Pour en réserver de nouvelles, il faudra rester sous la limite du compte gratuit.</p>
+<p>Oui, vous-même : ouvrez « Mon compte » puis « Supprimer mon compte ». Votre compte, votre adresse réservée et ses messages sont alors effacés.</p>
 """,
 "site-refuse-mail-jetable": """
 <h2>Les messages d'erreur les plus fréquents</h2>

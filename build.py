@@ -291,7 +291,7 @@ var tok=lg(KT);
 function H(x){var h=x||{};if(tok)h.Authorization="Bearer "+tok;return h}
 function api(p,o){o=o||{};o.headers=H(o.headers);o.cache="no-store";return fetch(API+p,o).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 function post(p,b){return api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})})}
-if(location.hostname==="adresse-temporaire.fr"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="fr"&&!/^fr/i.test(navigator.language||"")){location.replace("https://jetboxmail.com/"+location.search);return}
+if(location.hostname==="adresse-temporaire.fr"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="fr"&&!/^fr/i.test(navigator.language||"")){location.replace("/en/"+location.search);return}
 Array.prototype.forEach.call(document.querySelectorAll("a.lng"),function(x){x.onclick=function(){ls("at_lang",x.getAttribute("hreflang"))}});
 var me=lg(K);var qa=(location.search.match(/[?&]a=([a-z0-9._-]{3,40})/)||[])[1];if(qa&&RX.test(qa)){me=qa;ls(K,me)}if(!me||!RX.test(me)){me=rnd();ls(K,me);ping()}
 function ping(){try{fetch(API+"/new",{method:"POST"})}catch(e){}}
@@ -433,7 +433,7 @@ def card(a):
 def index(t):
     other = t["other"]
     canon = SITE + t["path"]
-    h = head(t, t["title"], t["desc"], canon, SITE + "/", "https://jetboxmail.com/",
+    h = head(t, t["title"], t["desc"], canon, SITE + "/", SITE + "/en/",
              '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": "Adresse-Temporaire.fr", "url": SITE + "/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "fr", "description": t["desc"], "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Gratuit"}, {"@type": "Offer", "price": "2.99", "priceCurrency": "EUR", "name": "Premium"}]}, ensure_ascii=False) + '</script><script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": t["lang"], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}, ensure_ascii=False) + "</script>")
     how = "".join(f"<li><b>{esc(a)}</b><p>{esc(b)}</p></li>" for a, b in t["how"])
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in t["faq"])
@@ -668,12 +668,12 @@ for f in ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png", 
     shutil.copy(f, "jet/" + f)
 # l'ancienne page anglaise renvoie vers jetboxmail.com
 REDIR = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"><title>Jetbox Mail</title><script>location.replace("{u}"+location.search)</script></head><body><a href="{u}">jetboxmail.com</a></body></html>'
-w("en/index.html", REDIR.replace("{u}", JET + "/"))
+w("en/index.html", EN_HOME)  # 30 nov 2026 : jetboxmail.com redirige ici, la page anglaise revit sur adresse-temporaire.fr/en/
 # lien court vers l'offre partenaire (messages de bienvenue, bot) : adresse-temporaire.fr/vpn et jetboxmail.com/vpn
 VPN_AFF = "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=155375&source=adresse-temporaire-bienvenue"
 _vpn = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=' + VPN_AFF.replace("&", "&amp;") + '"><title>NordVPN</title><script>location.replace("' + VPN_AFF + '")</script></head><body><a href="' + VPN_AFF.replace("&", "&amp;") + '" rel="sponsored">NordVPN</a></body></html>'
 w("vpn/index.html", _vpn); w("jet/vpn/index.html", _vpn)
-w("en/legal.html", REDIR.replace("{u}", JET + "/legal.html"))
+w("en/legal.html", legal(T["en"], LEGAL_EN, "/en/legal.html", "Legal notice and privacy | Adresse-Temporaire.fr").replace("Mon compte", "My account"))
 w("CNAME", DOMAIN + "\n")
 w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 w(".nojekyll", "")
@@ -721,7 +721,7 @@ w("blog/rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><ch
 
 # sitemap complet
 today = datetime.date.today().isoformat()
-urls = [(SITE + "/", today, "1.0"), (SITE + "/blog/", today, "0.8")] + [(f'{SITE}/blog/{a["slug"]}/', a["date"], "0.7") for a in arts] + [(SITE + "/mentions-legales.html", today, "0.2")]
+urls = [(SITE + "/", today, "1.0"), (SITE + "/en/", today, "0.8"), (SITE + "/blog/", today, "0.8")] + [(f'{SITE}/blog/{a["slug"]}/', a["date"], "0.7") for a in arts] + [(SITE + "/mentions-legales.html", today, "0.2")]
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in urls) + "</urlset>\n")
 w("404.html", head(T["fr"], "Page introuvable | Adresse-Temporaire.fr", "Page introuvable", SITE + "/", "", "", '<meta name="robots" content="noindex">') + btop() + '<main><h1>Cette page n\'existe pas.</h1><p class="lead">Elle a peut-être été déplacée. Votre adresse mail jetable vous attend sur la page d\'accueil.</p><p><a class="btn" style="display:inline-block;text-decoration:none" href="/">Aller à l\'accueil</a></p></main>' + bfoot())
 print("blog ok", len(arts))
@@ -733,6 +733,35 @@ for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet")):
             _p = os.path.join(_d, _f); _h = open(_p).read()
             _h = _h.replace('<meta name="google-site-verification" content="zOVKFpJBh1jvzMQHPHjjrzCtxGgENVeCLLiVSmmgdzg">', '<meta name="google-site-verification" content="YRyT8TIFGofnyG1bvcECIIZoKJFyJ_LC3cA9w4c7yek">')
             open(_p, "w").write(_h)
+
+# 30 nov 2026 (Jeremy) : JetboxMail fermé comme site, jetboxmail.com redirige vers adresse-temporaire.fr/en/
+# (le domaine mail @jetboxmail.com continue de fonctionner, même boîte)
+_JR = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"><title>Adresse-Temporaire.fr</title><script>location.replace("{u}"+location.search)</script></head><body><a href="{u}">adresse-temporaire.fr</a></body></html>'
+for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet")):
+    if os.sep + "vpn" in _d: continue
+    for _f in _fs:
+        if _f.endswith(".html"):
+            _u = SITE + "/en/legal.html" if _f == "legal.html" else SITE + "/en/"
+            open(os.path.join(_d, _f), "w").write(_JR.replace("{u}", _u))
+w("jet/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n')
+
+# 30 nov 2026 (Jeremy) : plus d'offre payante (0 vente). Tout reste gratuit, le code Premium reste en place mais n'est plus proposé.
+import re as _re2
+for _f in ["index.html", "en/index.html"]:
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    _h = _re2.sub(r'\n <div class="hi"><h3>Premium</h3>.*?</div>\n', "\n", _h, count=1, flags=_re2.S)
+    _h = _h.replace("<h2>Gratuit ou Premium</h2>", "<h2>Sans compte ou avec un compte gratuit</h2>").replace("<h2>Free or Premium</h2>", "<h2>With or without a free account</h2>")
+    _h = _re2.sub(r', \{"@type": "Offer", "price": "2.99", "priceCurrency": "[A-Z]+", "name": "Premium"\}', "", _h)
+    _h = _h.replace(" Le Premium, à 2,99 € par mois, en permet jusqu'à 100, garde les messages 30 jours, transfère vos messages vers votre vraie boîte et garde les pièces jointes.", "")
+    _h = _h.replace(", 30 jours en Premium.", ".").replace(", 30 days with Premium.", ".")
+    _h = _re2.sub(r'<a class="btn prem" id="gopro"[^>]*>[^<]*</a>(<p class="sm" id="gonote"[^>]*>[^<]*</p>)?', '<a id="gopro" href="#" hidden></a>', _h)
+    _h = _h.replace('g.style.display=acct.premium?"none":"block";if($("gonote"))$("gonote").style.display=acct.premium?"none":"block";', 'g.style.display="none";')
+    _h = _h.replace(" Passez Premium pour en avoir jusqu'à 100.", "").replace(" Go Premium for up to 100.", "")
+    assert "2,99" not in _h and "2.99" not in _h, _f
+    open(_p, "w").write(_h)
+
+for _f, _a in [("mentions-legales.html", "Le paiement du Premium est géré par Gumroad (Gumroad, Inc., États-Unis), qui nous transmet uniquement l'e-mail d'achat et le statut de l'abonnement. "), ("en/legal.html", "Premium payment is handled by Gumroad (Gumroad, Inc., USA), which only sends us the purchase email and the subscription status. ")]:
+    _p = os.path.join(ROOT, _f); _h = open(_p).read(); assert _a in _h, _f; open(_p, "w").write(_h.replace(_a, ""))
 
 # 29 nov 2026 (Jeremy) : mesure d'audience anonyme (t.js) sur toutes les pages, adresse-temporaire.fr et jetboxmail.com
 shutil.copy(os.path.join(ROOT, "t.js"), os.path.join(ROOT, "jet", "t.js"))
