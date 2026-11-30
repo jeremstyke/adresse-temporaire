@@ -197,9 +197,9 @@ ul.my .cur{color:var(--blue)}
 .plans ul{margin:0 0 14px;padding-left:18px;color:var(--ink2)}
 ul.gl{margin:0 0 10px;padding-left:20px}ul.gl li{margin:6px 0}
 .atts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.atts button{font:600 13px "Public Sans",sans-serif;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;color:var(--ink)}.atts button:hover{border-color:var(--blue)}
-.vpn{border:1px dashed var(--line);border-radius:6px;padding:18px 20px;margin:28px 0;background:var(--card)}.vpn b{display:block;font:700 18px "Familjen Grotesk",sans-serif;margin:2px 0 6px}.vpn p{margin:0 0 12px;color:var(--ink2)}.vpn small{display:block;margin-top:10px;font-size:12px;color:var(--ink2)}.vpn .sp{font-size:12px;color:var(--ink2)}
+.vpn{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:24px 0;background:none;font-size:14px}.vpn b{display:block;font:600 15px "Familjen Grotesk",sans-serif;margin:2px 0 4px}.vpn p{margin:0 0 6px;color:var(--ink2);font-size:14px;line-height:1.5}.vpn .btn{display:inline;background:none;border:0;padding:0;color:var(--ink2);text-decoration:underline;font-size:14px;font-weight:400;box-shadow:none}.vpn small{display:block;margin-top:10px;font-size:12px;color:var(--ink2)}.vpn .sp{font-size:12px;color:var(--ink2)}
 .my select{font:13px "Public Sans",sans-serif;border:1px solid var(--line);border-radius:4px;padding:3px 4px;background:var(--card);color:var(--ink);max-width:150px}
-.vpnb{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;background:var(--ink);color:#fff;border-radius:6px;padding:22px 24px;margin:28px 0;box-shadow:inset 6px 0 0 var(--red)}.vpnb b{display:block;font:700 21px/1.25 "Familjen Grotesk",sans-serif;margin:4px 0 6px}.vpnb p{margin:0;color:#d5dbea}.vpnb .sp{font-size:12px;color:#aeb8d0}.vpnb small{grid-column:1/-1;font-size:12px;color:#aeb8d0}.top .nav{margin-left:14px}@media(max-width:420px){.top .brand{font-size:14px}.top .nav{margin-left:8px;gap:8px}.top .nav a,.top .acct{font-size:13px}.top .acct{padding:6px 8px}}.vpnb .vb{text-decoration:none;background:#fff;color:var(--ink);border-color:#fff;white-space:nowrap}.vpnb .vb:hover{background:#e8ecf6}@media(max-width:700px){.vpnb{grid-template-columns:1fr}.vpnb .vb{white-space:normal;text-align:center}}
+.vpnb{display:block;background:none;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:24px 0;font-size:14px;line-height:1.5}.vpnb b{display:block;font:600 15px/1.3 "Familjen Grotesk",sans-serif;margin:2px 0 4px;color:var(--ink)}.vpnb p{margin:0 0 6px;color:var(--ink2);font-size:14px;line-height:1.5}.vpnb .sp{font-size:11px;color:var(--ink2)}.vpnb small{display:block;font-size:11px;color:var(--ink2);margin-top:4px}.top .nav{margin-left:14px}@media(max-width:420px){.top .brand{font-size:14px}.top .nav{margin-left:8px;gap:8px}.top .nav a,.top .acct{font-size:13px}.top .acct{padding:6px 8px}}.vpnb .vb{display:inline;background:none;border:0;padding:0;color:var(--ink2);text-decoration:underline;font-size:14px;font-weight:400;box-shadow:none}.vpnb .vb:hover{background:none;color:var(--ink)}
 .tgb{margin:6px 0 14px}.tgb .btn{width:100%}
 .iban{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:flex;align-items:center;gap:12px;background:#fff;color:#16213b;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(22,33,59,.22);padding:10px 10px 10px 12px;max-width:520px;margin:0 auto}.iban[hidden]{display:none}.iban img{border-radius:10px;flex:none}.iban div{flex:1;min-width:0;line-height:1.25}.iban b{display:block;font-size:15px}.iban span{font-size:13px;color:#4a5672}.iban .btn{flex:none;background:#2852b8;border-color:#2852b8;color:#fff;padding:9px 14px;font-size:14px}.iban .x{flex:none;background:none;border:0;font-size:24px;line-height:1;color:#4a5672;cursor:pointer;padding:4px 6px}
 .tgx.app{border-left-color:#2852b8}.tgx.app .btn{background:#2852b8;border-color:#2852b8;color:#fff}.tgx.app .sm:empty{display:none}
@@ -260,7 +260,7 @@ def head(t, title, desc, canon, alt_fr, alt_en, extra=""):
 {FONTS}<style>{CSS}{BCSS}</style>{extra}</head><body><div class="air"></div>"""
 
 def topbar(t, other_href):
-    return f"""<div class="wrap"><header class="top"><a class="brand" href="/">adresse<span>-</span>temporaire.fr</a><nav class="nav"><a href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire-menu" target="_blank" rel="sponsored noopener">VPN</a><a href="/blog/">Guides</a><a class="lng" href="{other_href}" hreflang="{"en" if t["lang"] == "fr" else "fr"}" lang="{"en" if t["lang"] == "fr" else "fr"}">{"EN" if t["lang"] == "fr" else "FR"}</a><button class="acct" id="acct" type="button">Mon compte</button></nav></header>"""
+    return f"""<div class="wrap"><header class="top"><a class="brand" href="/">adresse<span>-</span>temporaire.fr</a><nav class="nav"><a href="/blog/">Guides</a><a class="lng" href="{other_href}" hreflang="{"en" if t["lang"] == "fr" else "fr"}" lang="{"en" if t["lang"] == "fr" else "fr"}">{"EN" if t["lang"] == "fr" else "FR"}</a><button class="acct" id="acct" type="button">Mon compte</button></nav></header>"""
 
 def foot(t):
     return f"""<footer><div>{esc(t['rules'])}</div><div class="freres">{t['freres']}</div><div class="fl"><a href="/blog/">Guides du mail jetable</a><a href="{t['legal_href']}">{esc(t['legal'])}</a><a href="mailto:contact@{DOMAIN}">{esc(t['report'])}</a><span>&copy; 2026 adresse-temporaire.fr</span></div></footer></div>"""
@@ -518,7 +518,6 @@ EN_REPL = [
  ("Protéger ma connexion avec NordVPN", "Protect my connection with NordVPN"),
  ("Lien affilié, sans surcoût pour vous.", "Affiliate link, no extra cost for you."),
  ("source=adresse-temporaire-accueil", "source=adresse-temporaire-en-home"),
- ("source=adresse-temporaire-menu", "source=adresse-temporaire-en-menu"),
  ("source=adresse-temporaire\"", "source=adresse-temporaire-en\""),
  ("<h2>Gratuit ou Premium</h2>", "<h2>Free or Premium</h2>"),
  ('<p class="pr">0 €</p>', '<p class="pr">$0</p>'),
@@ -686,7 +685,7 @@ def bhead(title, desc, canon, schema):
     t = T["fr"]
     return head(t, title, desc, canon, canon, canon, ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in schema)).replace('<link rel="canonical"', '<link rel="alternate" type="application/rss+xml" title="Guides du mail jetable" href="/blog/rss.xml"><link rel="canonical"')
 def btop():
-    return '<div class="wrap"><header class="top"><a class="brand" href="/">adresse<span>-</span>temporaire.fr</a><nav class="nav"><a href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire-menu" target="_blank" rel="sponsored noopener">VPN</a><a href="/blog/">Guides</a><a class="acct" href="/?compte=1" style="text-decoration:none">Mon compte</a></nav></header>'
+    return '<div class="wrap"><header class="top"><a class="brand" href="/">adresse<span>-</span>temporaire.fr</a><nav class="nav"><a href="/blog/">Guides</a><a class="acct" href="/?compte=1" style="text-decoration:none">Mon compte</a></nav></header>'
 def bfoot():
     return foot(T["fr"]) + "</body></html>"
 
@@ -762,6 +761,13 @@ for _f in ["index.html", "en/index.html"]:
 
 for _f, _a in [("mentions-legales.html", "Le paiement du Premium est géré par Gumroad (Gumroad, Inc., États-Unis), qui nous transmet uniquement l'e-mail d'achat et le statut de l'abonnement. "), ("en/legal.html", "Premium payment is handled by Gumroad (Gumroad, Inc., USA), which only sends us the purchase email and the subscription status. ")]:
     _p = os.path.join(ROOT, _f); _h = open(_p).read(); assert _a in _h, _f; open(_p, "w").write(_h.replace(_a, ""))
+
+# 30 nov 2026 (Jeremy) : pub NordVPN beaucoup plus discrète, plus de grand encart sur l'accueil
+for _f in ["index.html", "en/index.html"]:
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    _h2 = _re2.sub(r'<aside class="vpnb">.*?</aside>', "", _h, count=1, flags=_re2.S)
+    assert _h2 != _h, _f
+    open(_p, "w").write(_h2)
 
 # 29 nov 2026 (Jeremy) : mesure d'audience anonyme (t.js) sur toutes les pages, adresse-temporaire.fr et jetboxmail.com
 shutil.copy(os.path.join(ROOT, "t.js"), os.path.join(ROOT, "jet", "t.js"))
