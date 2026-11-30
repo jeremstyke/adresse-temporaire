@@ -769,6 +769,24 @@ for _f in ["index.html", "en/index.html"]:
     assert _h2 != _h, _f
     open(_p, "w").write(_h2)
 
+# 30 nov 2026 (Jeremy) : accueil trop long, trop d'infos compte / pas compte
+_PLI = '<style>details.pli>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}details.pli>summary::-webkit-details-marker{display:none}details.pli>summary h2{margin:0}details.pli>summary::after{content:"+";font-size:24px;line-height:1;color:var(--ink2)}details.pli[open]>summary::after{content:"\2212"}details.pli>summary+*{margin-top:14px}ul.gl{margin:0;padding-left:18px}ul.gl li{margin:6px 0}</style>'
+for _f, _titres in [("index.html", ["Comment ça marche", "Pourquoi utiliser une adresse mail jetable ?"]), ("en/index.html", ["How it works", "Why use a temporary email address?"])]:
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    _h = _re2.sub(r'<section class="c" id="offres">.*?</section>\n?', "", _h, count=1, flags=_re2.S)
+    _h = _h.replace(" Déjà inscrit ici ? Reliez votre compte depuis « Mon compte ».", "").replace(" Already have an account here? Link it from “My account”.", "")
+    for _t in _titres:
+        _m = _re2.search(r'<section class="c"><h2>' + _re2.escape(_t) + r'</h2>(.*?)</section>', _h, _re2.S)
+        assert _m, (_f, _t)
+        _h = _h.replace(_m.group(0), '<section class="c"><details class="pli"><summary><h2>' + _t + '</h2></summary><div>' + _m.group(1) + '</div></details></section>', 1)
+    _m = _re2.search(r'<div class="posts home">(.*?)</div><p class="more">', _h, _re2.S)
+    if _m:
+        _liens = _re2.findall(r'<h3 class="pt"><a href="([^"]+)">([^<]+)</a></h3>', _m.group(1))
+        _h = _h.replace(_m.group(0), '<ul class="gl">' + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in _liens) + '</ul><p class="more">', 1)
+    assert 'id="offres"' not in _h, _f
+    _h = _h.replace("</head>", _PLI + "</head>", 1)
+    open(_p, "w").write(_h)
+
 # 29 nov 2026 (Jeremy) : mesure d'audience anonyme (t.js) sur toutes les pages, adresse-temporaire.fr et jetboxmail.com
 shutil.copy(os.path.join(ROOT, "t.js"), os.path.join(ROOT, "jet", "t.js"))
 for _d, _s, _fs in os.walk(ROOT):
