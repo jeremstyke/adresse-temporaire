@@ -139,7 +139,7 @@ ARTICLES = [
 """},
 {
 "slug": "adresse-mail-temporaire-avec-mot-de-passe",
-"title": "Adresse mail temporaire avec mot de passe : garder sa boîte privée",
+"title": "Adresse mail temporaire avec mot de passe : une boîte privée",
 "desc": "Comment garder une adresse mail temporaire privée et la retrouver plus tard, sans que d'autres puissent lire vos messages.",
 "date": "2026-11-21",
 "cat": "Guides pratiques",
