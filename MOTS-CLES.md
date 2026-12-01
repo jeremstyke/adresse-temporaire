@@ -2,6 +2,9 @@
 Règles : la tâche automatique prend la PREMIÈRE ligne « - [ ] », écrit le guide qui la cible (requête dans le title, le h1, la description et la première phrase, variantes dans les h2), puis coche la ligne. Volumes Ubersuggest France du 21 nov 2026 (SD = difficulté sur 100). Jamais de plateforme précise (Discord, Instagram, TikTok, Snapchat, Twitch, Facebook...), jamais « indétectable », jamais de sujet lié au piratage ou au téléchargement illégal.
 
 ## Faciles (à publier en premier)
+Note du 2 déc 2026 : le Premium n'existe plus depuis le 30 nov 2026 (tout est gratuit). Ignore toute mention de Premium dans les lignes ci-dessous : compte gratuit = 1 adresse réservée et privée, messages gardés 24 h ; sans compte, 1 heure ; pièces jointes jamais gardées.
+- [ ] mail-jetable-essai-gratuit | mail jetable essai gratuit / adresse mail pour essai gratuit | tester un service sans recevoir de relances commerciales, penser à résilier avant la fin de l'essai, jamais pour un abonnement payant qu'on garde
+- [ ] mail-jetable-jeu-concours | mail jetable jeu concours | participer sans finir sur des listes de diffusion, limite : il faut une vraie adresse pour être prévenu si on gagne
 - [ ] adresse-mail-temporaire-gmail | adresse mail temporaire gmail (590, SD 15) / adresse mail jetable gmail (140, SD 18) | ce que Gmail permet (alias +, points) et ne permet pas, quand préférer une vraie adresse temporaire ; lien vers /blog/mail-jetable-gmail/
 - [x] mail-jetable-avec-piece-jointe | mail jetable avec pièce jointe / mail jetable pièce jointe | recevoir un fichier sur une adresse temporaire : limites, prudence, Premium (pièces jointes gardées jusqu'à 10 Mo)
 - [ ] adresse-mail-temporaire-longue-duree | adresse mail temporaire 1 mois / mail jetable durable / mail jetable 24h | quelle durée choisir, garder une adresse plusieurs semaines (compte gratuit 24 h, Premium 30 jours)
