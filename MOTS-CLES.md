@@ -7,7 +7,7 @@ Règles : la tâche automatique prend la PREMIÈRE ligne « - [ ] », écrit le 
 - [ ] adresse-mail-temporaire-longue-duree | adresse mail temporaire 1 mois / mail jetable durable / mail jetable 24h | quelle durée choisir, garder une adresse plusieurs semaines (compte gratuit 24 h, Premium 30 jours)
 - [ ] generateur-mail-jetable | générateur mail jetable / générer adresse mail temporaire (30, SD 6) | comment fonctionne un générateur, nom aléatoire ou personnalisé
 - [ ] adresse-mail-temporaire-personnalisee | adresse mail temporaire personnalisée | choisir son nom, risques d'un nom simple, réserver son adresse
-- [ ] mail-jetable-gratuit-sans-inscription | mail jetable gratuit (40, SD 15) / adresse mail temporaire gratuite (140, SD 29) | ce qui est vraiment gratuit, ce qui est payant ailleurs et pourquoi
+- [x] mail-jetable-gratuit-sans-inscription | mail jetable gratuit (40, SD 15) / adresse mail temporaire gratuite (140, SD 29) | ce qui est vraiment gratuit, ce qui est payant ailleurs et pourquoi (publié le 2 déc)
 - [ ] transferer-mail-jetable-boite-principale | transférer un mail jetable vers sa boîte | adresses jetables qui transfèrent vs alias, Premium (transfert ou alerte)
 - [ ] adresse-mail-temporaire-outlook | adresse mail temporaire outlook | alias Outlook, limites, alternative jetable
 - [ ] mail-jetable-anonyme | mail jetable anonyme (30, SD 15) | ce qu'une adresse jetable cache et ce qu'elle ne cache pas (IP, vraie identité), conseils honnêtes

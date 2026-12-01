@@ -5,6 +5,60 @@ CTA = '<div class="cta"><b>Besoin d\'une adresse tout de suite ?</b><p>Votre adr
 
 ARTICLES = [
 {
+"slug": "mail-jetable-gratuit-sans-inscription",
+"title": "Mail jetable gratuit et sans inscription : ce qui est vraiment gratuit",
+"desc": "Une adresse mail temporaire gratuite, sans inscription ni carte bancaire : ce que vous obtenez vraiment, les pièges des services payants et nos conseils.",
+"date": "2026-12-02",
+"cat": "Les bases",
+"body": """
+<p>Un <strong>mail jetable gratuit</strong>, c'est une adresse que vous obtenez en un clic, sans créer de compte, pour recevoir un code ou un lien de confirmation. Sur <a href="/">adresse-temporaire.fr</a>, c'est le cas : l'adresse s'affiche dès l'ouverture de la page. Voici ce qui est vraiment gratuit, ici et ailleurs, et ce qu'il faut surveiller.</p>
+<h2>Une adresse mail temporaire gratuite, en pratique</h2>
+<p>Sur notre site, sans rien faire :</p>
+<ul>
+<li>une adresse est créée automatiquement à l'ouverture de la page ;</li>
+<li>vous pouvez en générer une nouvelle à tout moment, autant que vous voulez ;</li>
+<li>les messages arrivent en quelques secondes, avec leurs liens cliquables ;</li>
+<li>aucune inscription, aucun nom, aucune carte bancaire.</li>
+</ul>
+<p>Sans compte, les messages restent une heure, puis ils sont effacés définitivement. C'est largement assez pour une inscription ou un code de vérification.</p>
+<h2>Le compte gratuit : pour qui, pour quoi</h2>
+<p>Un compte gratuit est utile seulement si vous voulez garder une adresse plus longtemps. Il vous donne :</p>
+<ul>
+<li><strong>une adresse réservée</strong>, à votre nom ou au nom de votre choix, que personne d'autre ne peut utiliser ;</li>
+<li><strong>une boîte privée</strong> : vous seul lisez ses messages ;</li>
+<li><strong>24 heures de conservation</strong> au lieu d'une heure.</li>
+</ul>
+<p>Le compte se crée avec un simple code envoyé par e-mail, sans mot de passe à retenir. Pour en savoir plus, lisez notre guide <a href="/blog/adresse-mail-temporaire-avec-mot-de-passe/">adresse mail temporaire avec mot de passe</a>.</p>
+<h2>Gratuit ailleurs : les pièges à éviter</h2>
+<p>Beaucoup de services de mail jetable sont gratuits, mais se financent de différentes façons. Avant d'en choisir un, regardez :</p>
+<ul>
+<li><strong>la publicité</strong> : certains sites affichent des pubs envahissantes, des fenêtres qui s'ouvrent toutes seules ou de faux boutons de téléchargement. Si un site vous pousse à installer une extension ou une application, passez votre chemin ;</li>
+<li><strong>la vie privée</strong> : un service sérieux dit clairement combien de temps il garde les messages et ce qu'il en fait. Sans cette information, méfiance ;</li>
+<li><strong>le faux gratuit</strong> : une adresse gratuite qui expire en 10 minutes, puis une offre payante pour la prolonger. Ce n'est pas illégal, mais vérifiez la durée avant de vous en servir pour une inscription qui prend du temps ;</li>
+<li><strong>le domaine</strong> : les noms de domaine très connus des services jetables sont souvent refusés par les sites. Voir <a href="/blog/site-refuse-mail-jetable/">que faire si un site refuse le mail jetable</a>.</li>
+</ul>
+<h2>Pourquoi c'est gratuit ici</h2>
+<p>Adresse-temporaire.fr est un petit service français. Il se finance par une publicité discrète. Les messages sont stockés le temps nécessaire, puis supprimés : nous n'avons aucun intérêt à les garder. L'adresse sert uniquement à recevoir des e-mails, jamais à en envoyer, ce qui évite qu'elle soit utilisée pour du spam.</p>
+<h2>Quand utiliser un mail jetable gratuit</h2>
+<p>Il est parfait pour tout ce qui ne vous concerne que le temps d'un instant :</p>
+<ul>
+<li>tester un service ou une application avant de décider de le garder ;</li>
+<li>télécharger un guide, un modèle ou un code promo ;</li>
+<li>participer à un jeu-concours sans finir sur une liste de diffusion ;</li>
+<li>accéder à un wifi public qui demande un e-mail ;</li>
+<li>laisser un commentaire ou un avis ponctuel.</li>
+</ul>
+<p>En revanche, n'utilisez jamais une adresse jetable pour votre banque, votre santé, les impôts, la CAF ou un compte que vous devrez récupérer un jour. Si vous perdez l'accès à la boîte, vous perdez le compte. Pour ces démarches, gardez votre vraie adresse : <a href="https://pdfdemarches.fr/?src=adresse-temporaire">PDF Démarches</a> aide d'ailleurs à préparer les documents qu'on vous demande.</p>
+<h2>En résumé</h2>
+<table>
+<tr><th>Besoin</th><th>Solution gratuite</th></tr>
+<tr><td>Recevoir un code tout de suite</td><td>L'adresse affichée sur la page d'accueil, sans compte</td></tr>
+<tr><td>Garder la même adresse plusieurs fois</td><td>Le compte gratuit, avec une adresse réservée</td></tr>
+<tr><td>Ne plus recevoir de pubs après une inscription</td><td>Une adresse jetable dès le départ (voir <a href="/blog/arreter-spams-apres-inscription/">arrêter les spams</a>)</td></tr>
+<tr><td>Un compte important</td><td>Votre vraie adresse</td></tr>
+</table>
+"""},
+{
 "slug": "mail-jetable",
 "title": "Mail jetable : c'est quoi et comment bien l'utiliser",
 "desc": "Tout comprendre sur le mail jetable : à quoi il sert, quand l'utiliser, ses limites et les bonnes pratiques pour protéger votre vraie boîte mail.",
