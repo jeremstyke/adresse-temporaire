@@ -247,6 +247,16 @@ article.art th{background:#eef1f7}
 .rel ul{padding-left:20px}
 """
 
+
+# 2 déc 2026 (Jeremy) : bannières Adsterra, codes tels quels. 468x60 réduite sur petit écran.
+def _pub(k, w_, h_):
+    return (f'<div class="atpub" style="text-align:center;margin:18px auto;overflow:hidden"><p style="margin:0 0 4px;font-size:12px;color:#6b7280">Publicité</p>'
+            f'<div class="atpub{w_}" style="display:inline-block;width:{w_}px;height:{h_}px"><script type="text/javascript">atOptions = {{\'key\' : \'{k}\',\'format\' : \'iframe\',\'height\' : {h_},\'width\' : {w_},\'params\' : {{}}}};</script>'
+            f'<script data-cfasync="false" src="https://bauval.org/22/{k}"></script></div></div>')
+AD300 = _pub("794a2490a97f6888822d76f2185d0bb4", 300, 250)
+AD468 = _pub("f179e49331aae78f4993c6444630cc0b", 468, 60)
+ADCSS = '<style>@media(max-width:500px){.atpub468{transform:scale(.74);transform-origin:center top;margin-bottom:-16px}}</style>'
+
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
@@ -442,6 +452,7 @@ def index(t):
     js = JS.replace("__T__", json.dumps(jsT, ensure_ascii=False)).replace("__API__", API).replace("__DOM__", DOMAIN)
     return h + topbar(t, other) + f"""<main>
 <h1>{esc(t['h1'])}</h1><p class="lead">{esc(t['lead'])}</p>
+{ADCSS}{AD468}
 <div class="env">
  <div class="addr"><label for="addr" id="addrl">{esc(t['your'])}</label>
   <div class="row"><output id="addr" aria-labelledby="addrl" aria-live="polite">&nbsp;</output><button class="btn" id="copy" type="button">{esc(t['copy'])}</button></div>
@@ -462,6 +473,7 @@ def index(t):
    <iframe id="vframe" title="Message" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" referrerpolicy="no-referrer"></iframe><div id="vtext"></div></div>
  </div>
 </div>
+{AD300}
 <aside class="vpnb"><div><span class="sp">Partenaire recommandé</span><b>Votre adresse est cachée. Et votre connexion ?</b><p>Sur un Wi-Fi public, à l'hôtel ou au café, n'importe qui peut espionner ce que vous faites. NordVPN chiffre tout votre trafic et masque votre adresse IP, sur téléphone comme sur ordinateur.</p></div><a class="btn vb" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire-accueil" target="_blank" rel="sponsored noopener">Protéger ma connexion avec NordVPN</a><small>Lien affilié, sans surcoût pour vous.</small></aside>
 <section class="c" id="offres"><h2>Gratuit ou Premium</h2><div class="plans">
  <div><h3>Sans compte</h3><p class="pr">0 €</p><ul><li>Une adresse jetable tout de suite</li><li>Messages effacés après 1 heure</li><li>Boîte publique : toute personne qui connaît l'adresse peut la lire</li></ul></div>
@@ -707,7 +719,9 @@ for a in arts:
     html = bhead(a["title"] if len(a["title"]) > 42 else a["title"] + " | Adresse-Temporaire.fr", a["desc"], url, sch).replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">') + btop() + f"""<main><article class="art">
 <p class="crumb"><a href="/">Accueil</a> / <a href="/blog/">Guides</a> / {esc(a["cat"])}</p>
 <h1>{esc(a["title"])}</h1><p class="meta">Publié le {fdate(a["date"])}, {rtime(body)} min de lecture</p>
+{ADCSS}{AD468}
 {first.replace('<p>', '<p class="lead">', 1)}</p><aside class="vpnb"><div><span class="sp">Partenaire recommandé</span><b>Votre adresse est cachée. Et votre connexion ?</b><p>Sur un Wi-Fi public, à l'hôtel ou au café, n'importe qui peut espionner ce que vous faites. NordVPN chiffre tout votre trafic et masque votre adresse IP, sur téléphone comme sur ordinateur.</p></div><a class="btn vb" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire-guide" target="_blank" rel="sponsored noopener">Protéger ma connexion avec NordVPN</a><small>Lien affilié, sans surcoût pour vous.</small></aside>{rest}
+{AD300}
 {CTA}
 <aside class="vpn"><span class="sp">Partenaire</span><b>Protégez aussi votre connexion</b><p>Le mail jetable protège votre adresse. Sur un Wi-Fi public ou pour masquer votre adresse IP, un VPN chiffre tout votre trafic. Nous recommandons NordVPN.</p><a class="btn ghost" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire" target="_blank" rel="sponsored noopener">Découvrir NordVPN</a><small>Lien affilié : nous touchons une commission si vous vous abonnez, sans surcoût pour vous.</small></aside>
 <div class="rel"><h2>À lire aussi</h2><ul>{rel}</ul></div>
