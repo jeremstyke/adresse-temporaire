@@ -277,7 +277,7 @@ AD300 = AD468 = ADCSS = ""
 # Emplacement libre = encart « Votre bannière ici » vers /annoncer.html ; bannière payée et validée = affichée par /pub.js.
 AD468 = '<div class="pub pub468" data-pub="468"><span class="pubk">Emplacement à louer</span><a class="pubv" href="/annoncer.html?src=pub468"><b>Votre bannière ici</b><span>468x60, 5 € pour 30 jours</span></a></div>'
 AD300 = '<div class="pub pub300" data-pub="300"><span class="pubk">Emplacement à louer</span><a class="pubv" href="/annoncer.html?src=pub300"><b>Votre bannière ici</b><span>300x250, 9 € pour 30 jours</span><span class="pubs">Visible par les visiteurs du site</span></a></div>'
-ADCSS = '<style>.pub{margin:18px auto;text-align:center;max-width:100%}.pubk{display:block;font-size:12px;color:#6b7280;margin:0 0 4px}.pub img{max-width:100%;height:auto;display:block;margin:0 auto}.pubv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0 auto;border:2px dashed #b9c3d6;border-radius:8px;color:#2852b8;text-decoration:none;background:#fff;font-size:13px;line-height:1.3}.pubv b{font-size:15px}.pubs{color:#6b7280;font-size:12px}.pub468 .pubv{width:468px;max-width:100%;height:60px}.pub300 .pubv{width:300px;max-width:100%;height:250px}.pubv:hover{border-color:#2852b8}</style><script defer src="/pub.js"></script>'
+ADCSS = '<style>.pub{margin:18px auto;text-align:center;max-width:100%}.pubk{display:block;font-size:11px;color:#8a93a8;margin:0 0 4px;letter-spacing:.02em}.pub img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}.pubv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0 auto;border:1px solid #dde2ec;border-radius:10px;color:#2852b8;text-decoration:none;background:linear-gradient(135deg,#f9fafc,#eef2fa);font-size:13px;line-height:1.3}.pubv b{font-size:15px;color:#16213b}.pubs{color:#6b7280;font-size:12px}.pub468 .pubv{width:468px;max-width:100%;height:60px}.pub300 .pubv{width:300px;max-width:100%;height:250px}.pubv:hover{border-color:#2852b8}.pubv:hover b{color:#2852b8}</style><script defer src="/pub.js"></script>'
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
@@ -985,13 +985,12 @@ for _f in ["annoncer.html", "annonce-valider.html", "mentions-legales.html", "co
 # 2 déc 2026 (Jeremy) : accueil refait, plus simple et plus beau, inspiré de la simplicité de Yopmail (une colonne centrée,
 # un grand champ avec l'adresse, la boîte juste dessous) mais avec le style du site, sans reprendre le look de Yopmail.
 _HOME_CSS = """<style>
-@media(min-width:0px){
-main.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;max-width:760px;margin:0 auto}
-.wrap:has(>main.home){max-width:820px}
+main.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;max-width:720px;margin:0 auto}
+.wrap:has(>main.home){max-width:780px}
 main.home>*{grid-column:1/-1!important;grid-row:auto!important}
-main.home>h1{text-align:center;max-width:none;width:100%;margin-left:auto;margin-right:auto;font-size:clamp(30px,5vw,44px);margin:18px 0 8px;letter-spacing:-.5px}
-main.home>.lead{text-align:center;max-width:560px;margin:0 auto 22px;font-size:17px}
-main.home>.env{margin:0 0 6px;border-radius:14px;box-shadow:0 10px 30px rgba(22,33,59,.08)}
+main.home>h1{text-align:center;max-width:none;width:100%;font-size:clamp(30px,5vw,44px);margin:18px auto 8px;letter-spacing:-.5px}
+main.home>.lead{text-align:center;max-width:540px;margin:0 auto 18px;font-size:16px;color:#4a5672}
+main.home>.env{margin:0;border-radius:14px;box-shadow:0 10px 30px rgba(22,33,59,.08)}
 main.home .addr{padding:22px 22px 16px}
 main.home .addr .row{gap:10px}
 main.home #addr{font-size:clamp(17px,2.6vw,24px);padding:14px 16px;border-radius:10px;text-align:center}
@@ -999,18 +998,25 @@ main.home #copy{font-size:17px;padding:0 26px;border-radius:10px}
 main.home .tools{justify-content:center;gap:6px 18px;margin-top:12px}
 main.home .doms{justify-content:center;text-align:center}main.home .doms small{width:100%;text-align:center}
 main.home .keep,main.home #keep{text-align:center}
-main.home>aside.tgx{grid-column:auto!important;margin:12px 0 0!important;flex-direction:column;align-items:flex-start;gap:10px;font-size:14px}
-main.home>aside.tgx:not(.app):not(.fav){grid-column:1/-1!important}
-main.home>aside.tgx .btn{margin-top:auto}
-main.home>section.c{margin-top:34px}
-main.home>.pub{margin:16px auto}
-}
-@media(max-width:640px){main.home{grid-template-columns:minmax(0,1fr)}main.home>aside.tgx{grid-column:1/-1!important}main.home .addr{padding:16px 14px 12px}main.home .addr .row{flex-direction:column;align-items:stretch}main.home #addr{flex:none;width:100%;font-size:17px}main.home #copy{min-height:48px;width:100%}main.home>.lead{font-size:16px;padding:0 6px}}
+/* encarts appli, favoris, Pro, Telegram : de simples boutons discrets sur une ligne */
+main.home>aside.tgx{grid-column:auto!important;display:block;background:none;border:0;padding:0;margin:14px 0 0!important;text-align:center}
+main.home>aside.tgx>div{display:none}
+main.home>aside.tgx .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:8px 10px;margin:0;font-size:14px;font-weight:600;border-radius:10px;background:#fff;color:#16213b;border:1px solid #dde2ec;box-shadow:none}
+main.home>aside.tgx .btn:hover{border-color:#2852b8;color:#2852b8}
+main.home>section.c{margin:40px auto 0;width:100%}main.home details.pli{width:100%}
+main.home>section.c h2{font-size:24px}
+main.home ul.gl{list-style:none;padding:0}
+main.home ul.gl li{margin:0;border-bottom:1px solid #dde2ec}
+main.home ul.gl li a{display:block;padding:12px 0;text-decoration:none;color:#16213b;font-weight:500}
+main.home ul.gl li a:hover{color:#2852b8}
+main.home>.pub{margin:14px auto}
+@media(max-width:640px){main.home{grid-template-columns:repeat(2,minmax(0,1fr))}main.home .addr{padding:16px 14px 12px}main.home .addr .row{flex-direction:column;align-items:stretch}main.home #addr{flex:none;width:100%;font-size:17px}main.home #copy{min-height:48px;width:100%}main.home>.lead{font-size:15px;padding:0 6px}main.home>section.c h2{font-size:21px}}
 </style>"""
 for _f in ["index.html", "en/index.html"]:
     _p = os.path.join(ROOT, _f); _h = open(_p).read()
     if "accueil refait" not in _h:
         _h = _h.replace("</head>", "<!-- accueil refait 2 déc -->" + _HOME_CSS + "</head>", 1)
+        _h = _h.replace(">Passer Pro</button>", ">Pro à 1 € par an</button>").replace(">Ouvrir le bot Telegram</a>", ">Bot Telegram</a>").replace(">Installer l'appli</button>", ">📲 Installer l'appli</button>")
         # 2 déc 2026 (Jeremy : « pas assez haut ») : 468x60 juste sous le titre, au-dessus de l'outil ; 300x250 juste sous l'outil
         _m = _re3.search(r'<div class="pub pub468" data-pub="468">.*?</a></div>\n?', _h)
         if _m:
