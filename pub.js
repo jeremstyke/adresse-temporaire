@@ -44,28 +44,34 @@
   var noel = Date.now() < new Date("2027-01-01T00:00:00+01:00").getTime();
   // 2 déc 2026 (Jeremy) : expliquer à quoi servent les annonces
   var st3 = document.createElement("style"); st3.textContent = ".pubf{font-size:11px;color:#8a93a8;text-align:center;margin:6px auto 14px;max-width:468px;line-height:1.4}.pubf a{color:#2852b8;font-weight:600;white-space:nowrap}"; document.head.appendChild(st3);
-  // 2 déc 2026 (Jeremy) : un seul emplacement plein à la fois, les autres montrent « Votre bannière ici » ; emplacement et bannière tirés au hasard.
+  // 2 déc 2026 (Jeremy) : une bannière payée passe en priorité et reste affichée (si plusieurs, elles tournent entre elles).
+  // Les emplacements non vendus montrent « Votre bannière ici ». S'il n'y a aucune bannière payée sur la page,
+  // un seul emplacement tiré au hasard montre nos bannières (NordVPN, Qui offre à qui), les autres restent à louer.
   function tourne(par){
-    var els = Array.prototype.slice.call(document.querySelectorAll("[data-pub]")), t = 0;
+    var els = Array.prototype.slice.call(document.querySelectorAll("[data-pub]"));
     var etats = els.map(function(el){
       if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("pubf")) el.insertAdjacentHTML("afterend", '<p class="pubf">Les annonces financent le site et nous aident à acheter de nouveaux domaines. <a href="/annoncer.html?src=pubf' + el.getAttribute("data-pub") + '">Mettre votre pub ici</a></p>');
-      var slot = el.getAttribute("data-pub"), tour = (par[slot] || []).concat(noel ? ["nord", "qoaq"] : ["nord"]);
-      return { el: el, slot: slot, vide: el.innerHTML, tour: tour, i: -1 };
+      var slot = el.getAttribute("data-pub"), paye = par[slot] || [];
+      return { el: el, slot: slot, vide: el.innerHTML, paye: paye, maison: noel ? ["nord", "qoaq"] : ["nord"], i: -1, p: Math.floor(Math.random() * Math.max(1, paye.length)) };
     });
-    function montre(e, plein){
-      var el = e.el;
-      if (!plein) { el.innerHTML = e.vide; return; }
-      var j = Math.floor(Math.random() * e.tour.length);
-      if (e.tour.length > 1 && j === e.i) j = (j + 1 + Math.floor(Math.random() * (e.tour.length - 1))) % e.tour.length;
-      e.i = j; var a = e.tour[j];
-      if (a === "nord") { el.innerHTML = '<span class="pubk">Annonce</span>'; el.appendChild(nord(e.slot)); return; }
-      if (a === "qoaq") { el.innerHTML = '<span class="pubk">Annonce</span>'; el.appendChild(qoaq(e.slot)); return; }
-      el.innerHTML = '<span class="pubk">Annonce</span>'; el.appendChild(lien(a)); vue(a.id);
+    var payes = etats.some(function(e){ return e.paye.length; });
+    function maison(e){
+      var t = e.maison, j = Math.floor(Math.random() * t.length);
+      if (t.length > 1 && j === e.i) j = (j + 1) % t.length;
+      e.i = j; var el = e.el; el.innerHTML = '<span class="pubk">Annonce</span>';
+      el.appendChild(t[j] === "nord" ? nord(e.slot) : qoaq(e.slot));
     }
-    // au hasard : quel emplacement est plein (un seul à la fois) et quelle bannière il montre
+    function payee(e){
+      var a = e.paye[e.p % e.paye.length]; e.p++;
+      e.el.innerHTML = '<span class="pubk">Annonce</span>'; e.el.appendChild(lien(a)); vue(a.id);
+    }
     function pas(){
-      var k = etats.length > 1 ? Math.floor(Math.random() * etats.length) : (Math.random() < 0.5 ? 0 : -1);
-      etats.forEach(function(e, n){ montre(e, n === k); });
+      var libres = etats.filter(function(e){ return !e.paye.length; });
+      var k = (!payes && libres.length) ? (libres.length > 1 ? Math.floor(Math.random() * libres.length) : (Math.random() < 0.5 ? 0 : -1)) : -1;
+      etats.forEach(function(e){
+        if (e.paye.length) { if (e.paye.length > 1 || !e.el.querySelector("img")) payee(e); return; }
+        if (libres.indexOf(e) === k) maison(e); else if (e.el.innerHTML !== e.vide) e.el.innerHTML = e.vide;
+      });
     }
     pas();
     setInterval(function(){ if (!document.hidden) pas(); }, 8000);
