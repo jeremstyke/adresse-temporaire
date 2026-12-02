@@ -290,3 +290,7 @@ DEC2026 += DEC2026B
 # Troisième série (2 déc 2026, Yopmail et mots-clés très cherchés)
 from articles_dec2026c import DEC2026C
 DEC2026 += DEC2026C
+
+# Quatrième série (2 déc 2026, site comme Yopmail, Yopmail bloqué, durée des messages Yopmail)
+from articles_dec2026d import DEC2026D
+DEC2026 += DEC2026D

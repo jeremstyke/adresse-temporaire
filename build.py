@@ -1220,3 +1220,25 @@ for _dp, _dn, _fn in os.walk(ROOT):
         _pp = os.path.join(_dp, _f); _t = open(_pp, encoding="utf-8").read()
         _t2 = _re5.sub(r'<aside class="vpnb?">.*?</aside>', "", _t, flags=_re5.S)
         if _t2 != _t: open(_pp, "w", encoding="utf-8").write(_t2)
+
+# 2 déc 2026 (Jeremy) : une ligne Yopmail sur l'accueil, et « un site refuse l'adresse ? Signalez-le » (table tm_blocked),
+# qui bascule aussitôt sur l'autre domaine. Les signalements disent quels sites bloquent quels domaines (utile pour acheter des domaines).
+_BLK_HTML = '<div class="blk"><button class="link" id="blk" type="button">Un site refuse l\'adresse ? Signalez-le</button><form id="blkf" hidden><input id="blks" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="Nom du site, ex. exemple.com" aria-label="Site qui refuse l\'adresse"><button class="btn" type="submit">Signaler</button></form><p id="blkm" role="status"></p></div>'
+_BLK_CSS = "<style>.blk{text-align:center;margin:4px 0 0}.blk #blk{font-size:14px;color:#4a5672}#blkf{display:flex;gap:8px;margin:8px 0 0}#blkf input{flex:1;min-width:0;padding:10px 12px;border:1px solid #dde2ec;border-radius:10px;font-size:16px;font-family:inherit}#blkf .btn{padding:10px 14px;font-size:15px}#blkm{font-size:14px;color:#2852b8;font-weight:600;margin:8px 0 0}#blkm:empty{display:none}.vsyop{font-size:14px;color:#4a5672;margin:6px auto 0;max-width:520px;text-align:center}</style>"
+_BLK_JS = r"""<script>
+(function(){var b=document.getElementById("blk"),f=document.getElementById("blkf"),m=document.getElementById("blkm"),s=document.getElementById("blks");if(!b||!f)return;
+b.onclick=function(){f.hidden=!f.hidden;if(!f.hidden)s.focus()};
+f.onsubmit=function(e){e.preventDefault();var on=document.querySelector('#doms button[aria-pressed="true"]')||document.querySelector('#doms button'),d=on?on.getAttribute("data-d"):"adresse-temporaire.fr",K="sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe";
+fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/tm_block_report",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_site:s.value,p_dom:d})}).then(function(r){return r.json()}).then(function(ok){
+if(ok!==true){m.textContent="Indiquez le nom du site, par exemple exemple.com.";return}
+var other=document.querySelector('#doms button:not([data-d="'+d+'"])');if(other)other.click();f.hidden=true;s.value="";
+m.textContent="Merci ! On passe à @"+(other?other.getAttribute("data-d"):"jetboxmail.com")+" : copiez la nouvelle adresse et réessayez, c'est la même boîte."}).catch(function(){m.textContent="Signalement impossible pour le moment."})}})();
+</script>"""
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+if 'id="blk"' not in _h:
+    _h = _h.replace('<p class="keep" id="keep"></p>', _BLK_HTML + '<p class="keep" id="keep"></p>', 1)
+    _h = _h.replace("Copiez l'adresse, ou tapez le nom de votre choix. Les messages arrivent ici.</p>", "Copiez l'adresse, ou tapez le nom de votre choix. Les messages arrivent ici.</p><p class=\"vsyop\">Comme Yopmail, en mieux : messages gardés 10 jours, alias anonyme, réponse aux mails.</p>", 1)
+    _h = _h.replace("</head>", _BLK_CSS + "</head>", 1)
+    _k = _h.rfind("</body>"); _h = _h[:_k] + _BLK_JS + _h[_k:]
+    assert 'id="blk"' in _h and "vsyop\">" in _h
+    open(_p, "w").write(_h)
