@@ -251,11 +251,11 @@ article.art th{background:#eef1f7}
 # 2 déc 2026 (Jeremy) : bannières Adsterra, codes tels quels. 468x60 réduite sur petit écran.
 def _pub(k, w_, h_):
     return (f'<div class="atpub" style="text-align:center;margin:18px auto;overflow:hidden"><p style="margin:0 0 4px;font-size:12px;color:#6b7280">Publicité</p>'
-            f'<div class="atpub{w_}" style="display:block;width:{w_}px;height:{h_}px"><script type="text/javascript">atOptions = {{\'key\' : \'{k}\',\'format\' : \'iframe\',\'height\' : {h_},\'width\' : {w_},\'params\' : {{}}}};</script>'
-            f'<script data-cfasync="false" src="https://bauval.org/22/{k}"></script></div></div>')
+            + ('<div class="atw">' if w_ == 468 else '') + f'<div class="atpub{w_}" style="display:block;width:{w_}px;height:{h_}px"><script type="text/javascript">atOptions = {{\'key\' : \'{k}\',\'format\' : \'iframe\',\'height\' : {h_},\'width\' : {w_},\'params\' : {{}}}};</script>'
+            f'<script data-cfasync="false" src="https://bauval.org/22/{k}"></script></div>' + ('</div>' if w_ == 468 else '') + '</div>')
 AD300 = _pub("794a2490a97f6888822d76f2185d0bb4", 300, 250)
 AD468 = _pub("f179e49331aae78f4993c6444630cc0b", 468, 60)
-ADCSS = '<style>.atpub300{margin:0 auto}.atpub468{position:relative;left:50%;transform:translateX(-50%);transform-origin:center top}@media(max-width:520px){.atpub468{transform:translateX(-50%) scale(.7);margin-bottom:-18px}}</style>'
+ADCSS = '<style>.atpub300,.atw{margin:0 auto}.atw{width:468px;height:60px;max-width:100%;overflow:hidden;position:relative}@media(max-width:520px){.atw{width:328px;height:42px}.atw .atpub468{position:absolute;left:0;top:0;transform:scale(.7);transform-origin:0 0}}</style>'
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
@@ -514,11 +514,14 @@ def legal(t, body, path, title):
     canon = SITE + path
     return head(t, title, title, canon, SITE + "/mentions-legales.html", SITE + "/en/legal.html", '<meta name="robots" content="noindex,follow">') + topbar(t, t["other"]) + body + foot(t) + "</body></html>"
 
-AT_POP = '<script data-cfasync="false" src="https://abscloud.org/1/3793526e43ddff8feb2b6446bebaecf7"></script>'  # 2 déc 2026 : code Adsterra donné par Jeremy
+# Popunder limité à 1 par visiteur et par 24 h : le script n'est chargé que si le dernier clic avec popunder date de plus de 24 h.
+AT_POP = ('<script>(function(){var K="at_pop",J=864e5;try{var t=+localStorage.getItem(K)||0;if(Date.now()-t<J)return}catch(e){}'
+          'document.addEventListener("click",function(){try{localStorage.setItem(K,Date.now())}catch(e){}},{once:true,capture:true});'
+          'var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="https://abscloud.org/1/3793526e43ddff8feb2b6446bebaecf7";document.body.appendChild(s)})();</script>')  # 2 déc 2026 : code Adsterra donné par Jeremy
 
 def w(p, s):
     if p.endswith(".html") and not p.startswith("jet/") and "</body>" in s and 'http-equiv="refresh"' not in s and AT_POP not in s:
-        s = s.replace("</body>", AT_POP + "</body>", 1)
+        i = s.rfind("</body>"); s = s[:i] + AT_POP + s[i:]
     p = os.path.join(ROOT, p); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
