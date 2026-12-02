@@ -557,6 +557,22 @@ def w(p, s):
 
 w("index.html", index(T["fr"]))
 w("mentions-legales.html", legal(T["fr"], LEGAL_FR, "/mentions-legales.html", "Mentions légales et confidentialité | Adresse-Temporaire.fr"))
+# 2 déc 2026 (Jeremy) : vraie page « Politique de confidentialité » (site, comptes, Pro et extension Chrome)
+_C = lambda h, p: f'<section class="c"><h2>{h}</h2>{p}</section>\n'
+CONF_FR = '<main><h1>Politique de confidentialité</h1>\n<p class="lead">Mise à jour le 2 décembre 2026. Cette page explique quelles données utilisent le site adresse-temporaire.fr, son compte gratuit, l\'offre Pro et l\'extension Chrome « Adresse temporaire », pourquoi, et combien de temps.</p>\n' + "".join([
+ _C("Qui est responsable", '<p>Jérémy Dacier-Jury, éditeur d\'adresse-temporaire.fr. Contact pour toute question sur vos données : <a href="mailto:contact@adresse-temporaire.fr">contact@adresse-temporaire.fr</a>.</p>'),
+ _C("En bref", '<ul><li>Pas d\'inscription obligatoire, pas de cookies, pas de pub ciblée.</li><li>Nous ne vendons et ne louons aucune donnée.</li><li>Les messages reçus sont effacés automatiquement : 1 heure sans compte, 24 heures avec le compte gratuit, 30 jours avec le Pro.</li><li>Vous pouvez supprimer votre compte vous-même, à tout moment.</li></ul>'),
+ _C("Sans compte", '<p>Le site vous attribue une adresse au hasard. Cette adresse et vos réglages sont gardés dans votre navigateur (stockage local), pas sur nos serveurs. Les messages reçus sur l\'adresse sont stockés sur notre serveur pour pouvoir vous les afficher, puis supprimés au bout d\'une heure. Toute personne qui connaît une adresse non réservée peut lire sa boîte : ne l\'utilisez pas pour des informations sensibles.</p>'),
+ _C("Avec un compte gratuit ou Pro", '<p>Nous conservons votre adresse e-mail (pour vous envoyer un code de connexion), vos adresses réservées, et la date de fin de votre Pro si vous l\'avez pris. Une adresse réservée n\'est lisible que par vous. Si vous activez le transfert (Pro), les messages reçus sont envoyés à l\'e-mail de votre compte. Si vous reliez Telegram, nous gardons votre identifiant Telegram et la langue de votre application pour vous envoyer vos messages dans le bot @JetboxMailBot. Ces données sont gardées tant que le compte existe.</p>'),
+ _C("Paiement du Pro", '<p>Le Pro (1 € pour 1 an, paiement unique sans renouvellement) est payé sur Gumroad. Nous ne voyons jamais votre carte bancaire : Gumroad nous transmet seulement l\'e-mail d\'achat et la confirmation du paiement.</p>'),
+ _C("L\'extension Chrome", '<p>L\'extension garde sur votre ordinateur (stockage de Chrome) l\'adresse temporaire créée, le domaine choisi et la liste des messages déjà vus. Pour afficher vos messages, elle envoie seulement cette adresse temporaire à notre serveur, une fois par minute. Elle ne lit pas les pages que vous visitez, ne collecte pas votre historique, votre vraie adresse e-mail ni aucune autre donnée personnelle. Quand vous l\'installez ou ouvrez un lien vers le site, la page s\'ouvre avec la mention « extension » pour nos statistiques de visites.</p>'),
+ _C("Statistiques de visite", '<p>Le site n\'utilise pas de cookies. Une mesure d\'audience anonyme compte les pages vues avec un numéro tiré au hasard gardé sur votre appareil, sans votre adresse IP ni vos messages. Un compteur du nombre d\'adresses créées et de messages reçus par jour est aussi tenu, sans donnée personnelle.</p>'),
+ _C("Nos prestataires", '<ul><li>GitHub Pages (GitHub Inc., États-Unis) : hébergement des pages du site.</li><li>Cloudflare (Cloudflare Inc., États-Unis) : réception des e-mails.</li><li>Supabase (Supabase Inc.) : stockage temporaire des messages et des comptes.</li><li>Resend (Resend Inc., États-Unis) : envoi des codes de connexion et des transferts Pro.</li><li>Gumroad (Gumroad Inc., États-Unis) : paiement du Pro.</li><li>Telegram (Telegram FZ-LLC) : seulement si vous reliez votre compte au bot.</li></ul><p>Certains de ces prestataires sont situés hors de l\'Union européenne ; ils ne reçoivent que ce qui est nécessaire à leur service.</p>'),
+ _C("Liens partenaires", '<p>Le site et le mail de bienvenue peuvent contenir un lien partenaire NordVPN, signalé comme tel. Si vous vous abonnez par ce lien, nous touchons une commission, sans surcoût pour vous. Aucune donnée vous concernant n\'est transmise à NordVPN par nous. Les comptes Pro ne voient pas ces encarts.</p>'),
+ _C("Vos droits", '<p>Conformément au RGPD, vous pouvez demander l\'accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:contact@adresse-temporaire.fr">contact@adresse-temporaire.fr</a>. Avec un compte, vous pouvez le supprimer vous-même depuis « Mon compte », bouton « Supprimer mon compte » : tout est effacé immédiatement. Vous pouvez aussi saisir la CNIL (cnil.fr). Pour l\'extension, il suffit de la désinstaller pour effacer les données gardées dans Chrome.</p>'),
+ _C("Mentions légales", '<p>Éditeur, hébergement et règles d\'usage : voir les <a href="/mentions-legales.html">mentions légales</a>.</p>'),
+]) + '</main>'
+w("confidentialite.html", legal(T["fr"], CONF_FR, "/confidentialite.html", "Politique de confidentialité | Adresse-Temporaire.fr").replace('<meta name="robots" content="noindex,follow">', ''))
 # ---------------- VERSION ANGLAISE (/en/) : la page d'accueil et les mentions, sans les guides (en français) ----------------
 GUM_EN = "https://jeremstyke.gumroad.com/l/jssxfa"  # offre Premium en anglais, 2,99 dollars par mois
 EN_REPL = [
@@ -775,7 +791,7 @@ w("blog/rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><ch
 
 # sitemap complet
 today = datetime.date.today().isoformat()
-urls = [(SITE + "/", today, "1.0"), (SITE + "/en/", today, "0.8"), (SITE + "/blog/", today, "0.8")] + [(f'{SITE}/blog/{a["slug"]}/', a["date"], "0.7") for a in arts] + [(SITE + "/mentions-legales.html", today, "0.2")]
+urls = [(SITE + "/", today, "1.0"), (SITE + "/en/", today, "0.8"), (SITE + "/blog/", today, "0.8")] + [(f'{SITE}/blog/{a["slug"]}/', a["date"], "0.7") for a in arts] + [(SITE + "/mentions-legales.html", today, "0.2"), (SITE + "/confidentialite.html", today, "0.3")]
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in urls) + "</urlset>\n")
 w("404.html", head(T["fr"], "Page introuvable | Adresse-Temporaire.fr", "Page introuvable", SITE + "/", "", "", '<meta name="robots" content="noindex">') + btop() + '<main><h1>Cette page n\'existe pas.</h1><p class="lead">Elle a peut-être été déplacée. Votre adresse mail jetable vous attend sur la page d\'accueil.</p><p><a class="btn" style="display:inline-block;text-decoration:none" href="/">Aller à l\'accueil</a></p></main>' + bfoot())
 print("blog ok", len(arts))
@@ -894,3 +910,12 @@ for _d, _s, _fs in os.walk(ROOT):
             assert _a in _h, _p
             _h = _h.replace(_a, _a + 'try{localStorage.setItem("at_pro",a&&a.premium?"1":"0")}catch(e){}document.documentElement.classList.toggle("pro",!!(a&&a.premium));', 1)
         open(_p, "w").write(_h)
+
+# 2 déc 2026 : lien vers la page de confidentialité dans le pied de page
+for _d, _s, _fs in os.walk(ROOT):
+    if "/.git" in _d or os.sep + "jet" in _d: continue
+    for _f in _fs:
+        if _f.endswith(".html"):
+            _p = os.path.join(_d, _f); _h = open(_p).read()
+            _a = '<a href="/mentions-legales.html">Mentions légales et confidentialité</a>'
+            if _a in _h: open(_p, "w").write(_h.replace(_a, '<a href="/mentions-legales.html">Mentions légales</a> <a href="/confidentialite.html">Confidentialité</a>'))
