@@ -314,7 +314,7 @@ DIALOG = """<dialog id="dlg" aria-labelledby="dlgt"><div class="dh"><h2 id="dlgt
 JS = r"""
 (function(){
 var L=__T__,API="__API__",DOMS=["adresse-temporaire.fr","jetboxmail.com"],DOM="__DOM__",GUM="https://jeremstyke.gumroad.com/l/anvfvt",K="at_addr",KT="at_tok",seen={},cur=null,showImgs=false,tm=null,fails=0,acct=null;
-var $=function(i){return document.getElementById(i)};
+var $=function(i){return document.getElementById(i)||{}};
 var RX=/^[a-z0-9][a-z0-9._-]{2,39}$/;
 function rnd(){var c="abcdefghijkmnpqrstuvwxyz23456789",s="";var a=new Uint32Array(10);crypto.getRandomValues(a);for(var i=0;i<10;i++)s+=c[a[i]%c.length];return s}
 function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -1074,4 +1074,58 @@ main.home .boxa{display:flex;gap:14px;font-size:13px;font-weight:500}
 main.home .boxh{gap:10px;flex-wrap:wrap}
 @media(max-width:640px){main.home #pick{flex-wrap:wrap}main.home #pick input{flex:1 1 100%;border-bottom:1px solid #dde2ec}main.home #pick .dom{padding:10px}main.home #pick button{flex:1;padding:12px}}
 </style></head>""", 1)
+    open(_p, "w").write(_h)
+
+# 2 déc 2026 (Jeremy, inspiré de la liste « outils » de Yopmail) : une liste d'outils en cartes (icône, titre, phrase, flèche)
+# à la place des 4 petits boutons. Chaque carte lance la fonction ou mène à la bonne page.
+def _ico(d):
+    return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'
+_OUTILS = [
+ ("o-prive", "button", _ico('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), "Adresse privée", "Vous seul lisez vos messages. Gratuit."),
+ ("o-alerte", "button", _ico('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>'), "Alertes", "Prévenu dès qu'un e-mail arrive."),
+ ("o-tg", "a", _ico('<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/>'), "Telegram", "Vos codes directement dans Telegram."),
+ ("o-app", "button", _ico('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'), "Appli", "Sur votre téléphone, sans store."),
+ ("o-fav", "button", _ico('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'), "Favoris", "Retrouvez le site en un clic."),
+ ("o-pro", "button", _ico('<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>'), "Pro à 1 € TTC", "1 an, sans pub, messages gardés 30 jours."),
+]
+_FLECHE = '<span class="o-fl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>'
+def _carte(i, tag, ico, t, d):
+    attrs = {"o-tg": ' href="https://t.me/JetboxMailBot?start=src_outils" target="_blank" rel="noopener"', "o-pub": ' href="/annoncer.html?src=outils"'}.get(i, ' type="button"')
+    return f'<{tag} class="outil" id="{i}"{attrs}><span class="o-ic">{ico}</span><span class="o-tx"><b>{t}</b><span id="{i}-d">{d}</span></span>{_FLECHE}</{tag}>'
+_SECTION = '<section class="outils" aria-labelledby="outils-t"><h2 id="outils-t">Les outils</h2><div class="o-grid">' + "".join(_carte(*o) for o in _OUTILS) + '</div></section>\n'
+_OCSS = """<style>
+main.home>aside.tgx{display:none!important}
+main.home>.outils{margin:30px 0 0}
+main.home>.outils h2{font-size:20px;margin:0 0 12px;padding-left:12px;border-left:4px solid #c8323a}
+.o-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.outil{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;background:#fff;border:1px solid #dde2ec;border-radius:14px;color:#16213b;text-decoration:none;font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.outil:hover,.outil:focus-visible{border-color:#2852b8;box-shadow:0 6px 18px rgba(40,82,184,.10)}
+.o-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#eef2fa;color:#2852b8}
+#o-pro .o-ic{background:#fff4e0;color:#b7791f}#o-pub .o-ic{background:#fdecec;color:#c8323a}
+.o-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.o-tx b{font-size:15px}.o-tx span{font-size:13px;color:#4a5672;line-height:1.4}
+.o-fl{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f3f5fa;color:#2852b8}
+@media(max-width:640px){.o-grid{grid-template-columns:1fr}}
+html.pro #o-pro,html.pro #o-pub{display:none}
+</style>"""
+_OJS = r"""<script>
+(function(){var $=function(i){return document.getElementById(i)||{}};
+function clic(i){var b=$(i);if(b)b.click()}
+function dit(i,src){var s=$(src);if(s&&s.textContent)$(i+"-d").textContent=s.textContent}
+$("o-new").onclick=function(){clic("new");window.scrollTo({top:$("addr").getBoundingClientRect().top+scrollY-120,behavior:"smooth"})};
+$("o-pick").onclick=function(){var p=$("pickin");window.scrollTo({top:p.getBoundingClientRect().top+scrollY-140,behavior:"smooth"});setTimeout(function(){p.focus();p.select()},350)};
+$("o-dom").onclick=function(){var b=document.querySelector('#doms button[aria-pressed="false"]');if(b)b.click();window.scrollTo({top:$("addr").getBoundingClientRect().top+scrollY-120,behavior:"smooth"})};
+var _acct=function(){var b=document.querySelector("[data-acct]");if(b)b.click();else location.search="?compte=1"};$("o-prive").onclick=_acct;$("o-pro").onclick=_acct;
+
+$("o-alerte").onclick=function(){var b=$("push");if(b&&!b.hidden){b.click();$("o-alerte-d").textContent="Alertes activées ou en cours d'activation : acceptez la demande du navigateur."}else $("o-alerte-d").textContent="Votre navigateur ne permet pas les alertes ici. Sur iPhone, installez d'abord le site comme une appli."};
+$("o-app").onclick=function(){clic("appbtn");setTimeout(function(){dit("o-app","appmsg")},50)};
+$("o-fav").onclick=function(){clic("favbtn");setTimeout(function(){dit("o-fav","favmsg")},50)};
+})();
+</script>"""
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+if 'class="outils"' not in _h:
+    _j = _h.find('<aside class="tgx'); assert _j > 0
+    _h = _h[:_j] + _SECTION + _h[_j:]
+    _h = _h.replace("</head>", _OCSS + "</head>", 1)
+    _k = _h.rfind("</body>"); _h = _h[:_k] + _OJS + _h[_k:]
     open(_p, "w").write(_h)
