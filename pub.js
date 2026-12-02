@@ -15,17 +15,54 @@
     l.appendChild(im); l.onclick = function(){ rpc("tm_ad_hit", {p_id: a.id, p_kind: "c"}).catch(function(){}); };
     return l;
   }
+  // 2 déc 2026 (Jeremy) : notre propre bannière NordVPN (lien partenaire) tourne avec les bannières payées et l'encart « Votre bannière ici »
+  var NV = "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=155375&source=adresse-temporaire-banniere";
+  var BOU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.9 3.4 8.6 8 9.8 4.6-1.2 8-4.9 8-9.8V5.6z" fill="currentColor" opacity=".18"/><path d="M12 2.5 4 5.6v6.1c0 4.9 3.4 8.6 8 9.8 4.6-1.2 8-4.9 8-9.8V5.6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CSS = '.nv{display:flex;align-items:center;margin:0 auto;max-width:100%;box-sizing:border-box;text-decoration:none;color:#fff;border-radius:10px;overflow:hidden;position:relative;background:radial-gradient(120% 140% at 100% 0,#3e6ff0 0,#1d3f9e 45%,#0c1a45 100%);box-shadow:0 6px 18px rgba(12,26,69,.22);font-family:inherit}'
+    + '.nv:hover{filter:brightness(1.08)}.nv svg{color:#7fe3b8;flex:none}.nv b{color:#fff}.nv .nvc{flex:none;background:#7fe3b8;color:#0c1a45;font-weight:700;border-radius:999px;white-space:nowrap}'
+    + '.nv468{width:468px;height:60px;padding:0 12px;gap:10px;text-align:left}.nv468 svg{width:32px;height:32px}.nv468 .nvt{flex:1;min-width:0;line-height:1.2}.nv468 b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nv468 span.nvs{display:block;font-size:12px;color:#c9d6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nv468 .nvc{font-size:13px;padding:8px 12px}'
+    + '.nv300{width:300px;height:250px;flex-direction:column;justify-content:center;padding:12px 18px;gap:8px;text-align:center}.nv300 svg{width:38px;height:38px}.nv300 b{font-size:19px;line-height:1.2}.nv300 ul{list-style:none;margin:0;padding:0;font-size:13px;color:#dbe4ff;line-height:1.6}.nv300 li:before{content:"\\2713  ";color:#7fe3b8;font-weight:700}.nv300 .nvc{font-size:15px;padding:10px 20px;margin-top:2px}.nv300 small{font-size:10px;color:#9fb2e6}'
+    + '@media(max-width:480px){.nv468 span.nvs{display:none}.nv468{padding:0 10px;gap:8px}.nv468 svg{width:26px;height:26px}.nv468 b{font-size:14px;white-space:normal;line-height:1.2}.nv468 .nvc{font-size:12px;padding:7px 10px}}';
+  var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+  function nord(slot){
+    var l = document.createElement("a"); l.href = NV + slot; l.target = "_blank"; l.rel = "sponsored noopener";
+    if (slot === "468") { l.className = "nv nv468"; l.innerHTML = BOU + '<span class="nvt"><b>Wi-Fi public&nbsp;? Protégez-vous.</b><span class="nvs">NordVPN chiffre votre trafic et masque votre IP.</span></span><span class="nvc">Essayer NordVPN</span>'; }
+    else { l.className = "nv nv300"; l.innerHTML = BOU + '<b>Votre adresse est cachée. Et votre connexion&nbsp;?</b><ul><li>Tout votre trafic chiffré</li><li>Adresse IP masquée</li><li>Téléphone et ordinateur</li></ul><span class="nvc">Protéger ma connexion</span><small>NordVPN, satisfait ou remboursé 30 jours</small>'; }
+    return l;
+  }
+  // 2 déc 2026 (Jeremy) : bannière Qui offre à qui dans la rotation jusqu'au 31 décembre 2026
+  var CAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.6" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.6"/><path d="M2.8 9h18.4v-2.5a1 1 0 0 0-1-1H3.8a1 1 0 0 0-1 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.5v15" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5C10.5 2.6 7 2.6 7.3 4.6 7.5 5.6 10 5.5 12 5.5zm0 0c1.5-2.9 5-2.9 4.7-.9-.2 1-2.7.9-4.7.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  var st2 = document.createElement("style");
+  st2.textContent = '.qq{background:radial-gradient(120% 140% at 100% 0,#e0464f 0,#a51d2d 45%,#4a0b16 100%);box-shadow:0 6px 18px rgba(74,11,22,.25)}.qq svg{color:#ffd77a}.qq .nvc{background:#ffd77a;color:#4a0b16}.qq.nv300 li:before{color:#ffd77a}.qq.nv300 ul{color:#ffe3e3}.qq.nv300 small,.qq .nvs{color:#ffc9c9!important}';
+  document.head.appendChild(st2);
+  function qoaq(slot){
+    var l = document.createElement("a"); l.href = "https://qui-offre-a-qui.fr/?src=adresse-temporaire-banniere" + slot; l.target = "_blank"; l.rel = "noopener";
+    if (slot === "468") { l.className = "nv nv468 qq"; l.innerHTML = CAD + '<span class="nvt"><b>Père Noël secret : le tirage en ligne</b><span class="nvs">Gratuit, sans compte, chacun reçoit son nom par e-mail.</span></span><span class="nvc">Faire le tirage</span>'; }
+    else { l.className = "nv nv300 qq"; l.innerHTML = CAD + '<b>Qui offre à qui cette année&nbsp;?</b><ul><li>Tirage au sort gratuit, sans compte</li><li>Chacun reçoit son nom par e-mail</li><li>Même l\'organisateur ne sait rien</li></ul><span class="nvc">Faire le tirage</span><small>qui-offre-a-qui.fr</small>'; }
+    return l;
+  }
+  var noel = Date.now() < new Date("2027-01-01T00:00:00+01:00").getTime();
+  // 2 déc 2026 (Jeremy) : expliquer à quoi servent les annonces
+  var st3 = document.createElement("style"); st3.textContent = ".pubf{font-size:11px;color:#8a93a8;text-align:center;margin:6px auto 14px;max-width:468px;line-height:1.4}"; document.head.appendChild(st3);
+  function tourne(par){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pub]"), function(el, n){
+      if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("pubf")) el.insertAdjacentHTML("afterend", '<p class="pubf">Les annonces financent le site et nous aident à acheter de nouveaux domaines.</p>');
+      var slot = el.getAttribute("data-pub"), vide = el.innerHTML;
+      var tour = (par[slot] || []).concat(noel ? ["nord", "qoaq", null] : ["nord", null]);
+      var i = (Math.floor(Math.random() * tour.length) + n) % tour.length;
+      function montre(){
+        var a = tour[i];
+        if (!a) { el.innerHTML = vide; return; }
+        if (a === "nord") { el.innerHTML = '<span class="pubk">Annonce partenaire</span>'; el.appendChild(nord(slot)); return; }
+        if (a === "qoaq") { el.innerHTML = '<span class="pubk">Nos autres sites</span>'; el.appendChild(qoaq(slot)); return; }
+        el.innerHTML = '<span class="pubk">Annonce</span>'; el.appendChild(lien(a)); vue(a.id);
+      }
+      montre();
+      setInterval(function(){ if (document.hidden) return; i = (i + 1) % tour.length; montre(); }, 8000);
+    });
+  }
   rpc("tm_ad_active").then(function(ads){
     var par = {}; (ads || []).forEach(function(a){ (par[a.slot] = par[a.slot] || []).push(a); });
-    Object.keys(par).forEach(function(slot){
-      var liste = par[slot];
-      Array.prototype.forEach.call(document.querySelectorAll('[data-pub="' + slot + '"]'), function(el, n){
-        var vide = el.innerHTML, tour = liste.concat([null]);
-        var i = (Math.floor(Math.random() * liste.length) + n) % liste.length;
-        function montre(){ var a = tour[i]; if (!a) { el.innerHTML = vide; return; } el.innerHTML = '<span class="pubk">Annonce</span>'; el.appendChild(lien(a)); vue(a.id); }
-        montre();
-        setInterval(function(){ if (document.hidden) return; i = (i + 1) % tour.length; montre(); }, 8000);
-      });
-    });
-  }).catch(function(){});
+    tourne(par);
+  }).catch(function(){ tourne({}); });
 })();
