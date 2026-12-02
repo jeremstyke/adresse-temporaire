@@ -43,7 +43,7 @@ DEC2026B = [
 "slug": "mail-jetable-anonyme",
 "title": "Mail jetable anonyme : ce qu'il cache vraiment, et ce qu'il ne cache pas",
 "desc": "Un mail jetable rend-il anonyme ? Ce qu'une adresse temporaire protège (votre vraie adresse, vos spams) et ce qu'elle ne cache pas, expliqué honnêtement.",
-"date": "2026-12-09",
+"date": "2026-12-02",
 "cat": "Les bases",
 "body": """
 <p>On parle souvent de <strong>mail jetable anonyme</strong>. C'est vrai en partie : une adresse temporaire ne dit rien de votre identité. Mais elle ne vous rend pas invisible pour autant. Voici, sans exagérer, ce qu'elle protège et ce qu'elle laisse passer.</p>
@@ -76,7 +76,7 @@ DEC2026B = [
 "slug": "adresse-mail-temporaire-personnalisee",
 "title": "Adresse mail temporaire personnalisée : choisir son nom sans risque",
 "desc": "Créer une adresse mail temporaire avec le nom de votre choix : comment faire, les pièges d'un nom trop simple, et comment rendre l'adresse privée.",
-"date": "2026-12-10",
+"date": "2026-12-02",
 "cat": "Guides pratiques",
 "body": """
 <p>Une <strong>adresse mail temporaire personnalisée</strong>, c'est une adresse jetable dont vous choisissez le nom : boutique-noel@adresse-temporaire.fr plutôt qu'une suite de lettres au hasard. C'est plus facile à retenir et à retaper, mais il y a un piège à connaître.</p>
@@ -110,7 +110,7 @@ DEC2026B = [
 "slug": "mail-jetable-fiable",
 "title": "Mail jetable fiable : 6 critères pour choisir un service qui marche",
 "desc": "Comment choisir un mail jetable fiable : domaines acceptés, vitesse de réception, boîte privée, durée de conservation, pièces jointes, vie privée.",
-"date": "2026-12-11",
+"date": "2026-12-02",
 "cat": "Comparatifs",
 "body": """
 <p>Vous avez déjà attendu un code de vérification qui n'arrivait jamais sur une adresse jetable ? Tous les services ne se valent pas. Voici les critères qui font un <strong>mail jetable fiable</strong>, et comment les vérifier en une minute.</p>
@@ -143,7 +143,7 @@ DEC2026B = [
 "slug": "mail-jetable-francais",
 "title": "Mail jetable français : pourquoi choisir un service en France",
 "desc": "Un mail jetable français, en .fr : l'interface en français, le RGPD, un éditeur identifiable et des domaines moins bloqués. Ce que ça change vraiment.",
-"date": "2026-12-14",
+"date": "2026-12-02",
 "cat": "Comparatifs",
 "body": """
 <p>La plupart des services d'adresses jetables sont étrangers. Un <strong>mail jetable français</strong>, ça change quoi concrètement ? Plus qu'on ne le croit, surtout pour la confiance et la simplicité.</p>
@@ -168,7 +168,7 @@ DEC2026B = [
 "slug": "recuperer-mail-jetable",
 "title": "Récupérer un mail jetable : retrouver son adresse et ses messages",
 "desc": "Vous avez perdu votre adresse jetable ou ses messages ? Comment la retrouver, combien de temps les messages restent, et comment éviter de la perdre la prochaine fois.",
-"date": "2026-12-15",
+"date": "2026-12-02",
 "cat": "Questions fréquentes",
 "body": """
 <p>Vous vous êtes inscrit avec une adresse jetable, et maintenant vous avez besoin d'un message ou de réinitialiser un mot de passe ? Voici comment <strong>récupérer un mail jetable</strong>, quand c'est encore possible, et comment ne plus jamais perdre une adresse importante.</p>
@@ -197,7 +197,7 @@ DEC2026B = [
 "slug": "adresse-mail-temporaire-outlook",
 "title": "Adresse mail temporaire Outlook : les alias et leurs limites",
 "desc": "Créer une adresse temporaire avec Outlook ou Hotmail : les alias Microsoft, ce qu'ils permettent, leurs limites, et l'alternative d'une adresse jetable.",
-"date": "2026-12-16",
+"date": "2026-12-02",
 "cat": "Comparatifs",
 "body": """
 <p>Vous avez une adresse Outlook ou Hotmail et vous voulez une <strong>adresse mail temporaire</strong> pour une inscription ? Microsoft propose les alias, qui rendent une partie du service. Voici comment ils fonctionnent, et quand une vraie adresse jetable est plus pratique.</p>
@@ -226,7 +226,7 @@ DEC2026B = [
 "slug": "mail-jetable-iphone-apple",
 "title": "Masquer mon adresse e-mail (Apple) ou mail jetable : lequel choisir ?",
 "desc": "La fonction Masquer mon adresse e-mail d'Apple comparée à un mail jetable : fonctionnement, ce qu'il faut pour l'utiliser, avantages et limites de chacun sur iPhone.",
-"date": "2026-12-17",
+"date": "2026-12-02",
 "cat": "Comparatifs",
 "body": """
 <p>Sur iPhone, Apple propose <strong>Masquer mon adresse e-mail</strong>, qui crée des adresses aléatoires renvoyant vers votre vraie boîte. Est-ce mieux qu'un mail jetable ? Tout dépend de l'usage.</p>
@@ -263,7 +263,7 @@ DEC2026B = [
 "slug": "mail-jetable-firefox-relay",
 "title": "Firefox Relay ou mail jetable : la comparaison simple",
 "desc": "Firefox Relay crée des masques d'e-mail qui transfèrent vers votre boîte. Comparé à un mail jetable : installation, durée, limites, et quand utiliser l'un ou l'autre.",
-"date": "2026-12-18",
+"date": "2026-12-02",
 "cat": "Comparatifs",
 "body": """
 <p><strong>Firefox Relay</strong>, le service de Mozilla, crée des « masques d'e-mail » : des adresses qui transfèrent les messages vers votre vraie boîte. Faut-il l'utiliser à la place d'un mail jetable ? Les deux ne répondent pas au même besoin.</p>
@@ -322,7 +322,7 @@ DEC2026B = [
 "slug": "proteger-son-adresse-mail",
 "title": "Protéger son adresse mail : 8 gestes simples contre le spam et les fuites",
 "desc": "Comment protéger son adresse e-mail du spam, des fuites de données et de l'hameçonnage : les bons réflexes, et quand utiliser une adresse temporaire.",
-"date": "2026-12-21",
+"date": "2026-12-02",
 "cat": "Les bases",
 "body": """
 <p>Votre adresse e-mail sert à tout : banque, impôts, achats, réseaux. Si elle fuit, elle attire spams et tentatives d'arnaque. Voici 8 gestes simples pour <strong>protéger son adresse mail</strong> au quotidien.</p>
