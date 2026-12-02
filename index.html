@@ -225,8 +225,24 @@ main.home>.outils h2{font-size:20px;margin:0 0 12px;padding-left:12px;border-lef
 .o-fl{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f3f5fa;color:#2852b8}
 @media(max-width:640px){.o-grid{grid-template-columns:1fr}}
 html.pro #o-pro,html.pro #o-pub{display:none}
+</style><style>/*simple-v2*/
+.addr .ouvre,#addrl,.addr>.row #addr,#doms small,#doms>span{display:none!important}
+.addr>.row{display:contents}
+#pickform{margin:0 0 12px}
+#pick{display:flex!important;justify-content:center;align-items:center;flex-wrap:nowrap;gap:0;padding:0 12px!important;border:2px solid #2852b8;border-radius:14px;background:#fff;overflow:hidden}
+#pick #pickin{flex:0 1 auto!important;max-width:65%;min-width:2ch;border:0!important;outline:0;background:transparent;font-family:inherit!important;font-weight:600;font-size:19px!important;padding:16px 0 16px 0!important;text-align:right;color:#16213b;margin:0!important;box-shadow:none!important;border-radius:0!important}
+#pick #pickdom{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit!important;font-weight:600;font-size:19px!important;color:#7a849b;padding:16px 0!important;border:0!important;background:none!important}
+#pick .btn{display:none!important;flex:none!important;margin:0 0 0 8px!important;border-radius:0!important;align-self:stretch;padding:0 16px!important;font-size:16px;background:#2852b8!important;color:#fff!important;border:0!important}
+#pick{flex-wrap:nowrap!important;position:relative}#pickform{position:relative}#pickerr{position:absolute!important;left:0;top:100%;padding:4px 2px}#pickerr:empty{display:none!important}
+.addr .tools{display:flex!important;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.addr .tools #copy{order:-1;flex:1 1 100%;margin:0;padding:14px;font-size:17px}
+.addr .tools .link{flex:1 1 0;min-width:0;text-decoration:none;border:1px solid #dde2ec;border-radius:10px;padding:10px 8px;background:#f6f8fc;color:#2852b8;font-size:15px}
+#doms{display:flex!important;justify-content:center;gap:6px;margin:0 0 6px}
+#doms button{font-size:13px!important;padding:6px 10px!important}
+#keep{font-size:14px;margin:6px 0 0}
+@media(max-width:400px){#pick #pickin,#pick #pickdom{font-size:16px!important}}
 </style></head><body><div class="air"></div><div class="wrap"><header class="top"><a class="brand" href="/">adresse<span>-</span>temporaire.fr</a><nav class="nav"><a href="/blog/">Guides</a><a class="lng" href="/en/" hreflang="en" lang="en">EN</a><button class="acct" id="acct" type="button">Mon compte</button></nav></header><main class="home">
-<h1>Votre mail jetable, prêt tout de suite.</h1><p class="lead">Copiez l'adresse, collez-la où on vous la demande : les messages arrivent ici.</p>
+<h1>Votre mail jetable, prêt tout de suite.</h1><p class="lead">Copiez l'adresse, ou tapez le nom de votre choix. Les messages arrivent ici.</p>
 <style>.pub{margin:18px auto;text-align:center;max-width:100%}.pubk{display:block;font-size:11px;color:#8a93a8;margin:0 0 4px;letter-spacing:.02em}.pub img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}.pubv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0 auto;border:1px solid #dde2ec;border-radius:10px;color:#2852b8;text-decoration:none;background:linear-gradient(135deg,#f9fafc,#eef2fa);font-size:13px;line-height:1.3}.pubv b{font-size:15px;color:#16213b}.pubs{color:#6b7280;font-size:12px}.pub468 .pubv{width:468px;max-width:100%;height:60px}.pub300 .pubv{width:300px;max-width:100%;height:250px}.pubv:hover{border-color:#2852b8}.pubv:hover b{color:#2852b8}</style><script defer src="/pub.js"></script><div class="pub pub468" data-pub="468"><span class="pubk">Emplacement à louer</span><a class="pubv" href="/annoncer.html?src=pub468"><b>Votre bannière ici</b><span>468x60, 5 € TTC pour 30 jours</span></a></div>
 <div class="env">
  <div class="addr"><!-- facon-yopmail --><p class="ouvre">Ouvrir n'importe quelle boîte : tapez un nom</p>
@@ -421,5 +437,14 @@ var _acct=function(){var b=document.querySelector("[data-acct]");if(b)b.click();
 $("o-alerte").onclick=function(){var b=$("push");if(b&&!b.hidden){b.click();$("o-alerte-d").textContent="Alertes activées ou en cours d'activation : acceptez la demande du navigateur."}else $("o-alerte-d").textContent="Votre navigateur ne permet pas les alertes ici. Sur iPhone, installez d'abord le site comme une appli."};
 $("o-app").onclick=function(){clic("appbtn");setTimeout(function(){dit("o-app","appmsg")},50)};
 $("o-fav").onclick=function(){clic("favbtn");setTimeout(function(){dit("o-fav","favmsg")},50)};
+})();
+</script><script>
+(function(){var c=document.getElementById("copy"),t=document.querySelector(".addr .tools"),pk=document.getElementById("push"),a=document.getElementById("addr"),pd=document.getElementById("pickdom"),pi=document.getElementById("pickin"),b=document.querySelector("#pick .btn");
+if(c&&t)t.insertBefore(c,t.firstChild);if(pk)pk.textContent="🔔 Alertes";
+var n=document.getElementById("new");if(n)n.textContent="Nouvelle";
+if(b)b.textContent="Ouvrir";var ms=document.createElement("span");ms.style.cssText="position:absolute;visibility:hidden;white-space:pre";document.body.appendChild(ms);function w(){var cs=getComputedStyle(pi);ms.style.font=cs.font;ms.textContent=pi.value||pi.placeholder;pi.style.width=(ms.offsetWidth+2)+"px";var v=(a.textContent||"").trim(),ed=pi.value&&v.indexOf(pi.value.trim().toLowerCase()+"@")!==0;c.textContent=ed?"Ouvrir la boîte":"Copier"}if(pi){pi.addEventListener("input",w);pi.placeholder="votre nom"}
+function sync(){var v=(a.textContent||"").trim(),i=v.indexOf("@");if(i>0){pd.textContent=v.slice(i);if(document.activeElement!==pi)pi.value=v.slice(0,i)}w()}
+if(a&&pd){new MutationObserver(sync).observe(a,{childList:true,characterData:true,subtree:true});sync()}
+if(c&&pi)c.addEventListener("click",function(e){var v=(a.textContent||"").trim();if(pi.value&&v.indexOf(pi.value.trim().toLowerCase()+"@")!==0){e.stopImmediatePropagation();document.getElementById("pickform").requestSubmit()}},true);
 })();
 </script></body></html>

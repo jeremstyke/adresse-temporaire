@@ -1129,3 +1129,39 @@ if 'class="outils"' not in _h:
     _h = _h.replace("</head>", _OCSS + "</head>", 1)
     _k = _h.rfind("</body>"); _h = _h[:_k] + _OJS + _h[_k:]
     open(_p, "w").write(_h)
+
+# 2 déc 2026 (21h23, Jeremy : « ça j'aime pas trop ») : haut de page en un seul bloc simple.
+# Le champ « nom@domaine » EST l'adresse ; en dessous Copier, Nouvelle, alerte ; domaines en petit sélecteur.
+_SIMPLE_CSS = """<style>
+.addr .ouvre,#addrl,.addr>.row #addr,#doms small,#doms>span{display:none!important}
+.addr>.row{display:contents}
+#pickform{margin:0 0 12px}
+#pick{display:flex!important;justify-content:center;align-items:center;flex-wrap:nowrap;gap:0;padding:0 12px!important;border:2px solid #2852b8;border-radius:14px;background:#fff;overflow:hidden}
+#pick #pickin{flex:0 1 auto!important;max-width:65%;min-width:2ch;border:0!important;outline:0;background:transparent;font-family:inherit!important;font-weight:600;font-size:19px!important;padding:16px 0 16px 0!important;text-align:right;color:#16213b;margin:0!important;box-shadow:none!important;border-radius:0!important}
+#pick #pickdom{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit!important;font-weight:600;font-size:19px!important;color:#7a849b;padding:16px 0!important;border:0!important;background:none!important}
+#pick .btn{display:none!important;flex:none!important;margin:0 0 0 8px!important;border-radius:0!important;align-self:stretch;padding:0 16px!important;font-size:16px;background:#2852b8!important;color:#fff!important;border:0!important}
+#pick{flex-wrap:nowrap!important;position:relative}#pickform{position:relative}#pickerr{position:absolute!important;left:0;top:100%;padding:4px 2px}#pickerr:empty{display:none!important}
+.addr .tools{display:flex!important;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.addr .tools #copy{order:-1;flex:1 1 100%;margin:0;padding:14px;font-size:17px}
+.addr .tools .link{flex:1 1 0;min-width:0;text-decoration:none;border:1px solid #dde2ec;border-radius:10px;padding:10px 8px;background:#f6f8fc;color:#2852b8;font-size:15px}
+#doms{display:flex!important;justify-content:center;gap:6px;margin:0 0 6px}
+#doms button{font-size:13px!important;padding:6px 10px!important}
+#keep{font-size:14px;margin:6px 0 0}
+@media(max-width:400px){#pick #pickin,#pick #pickdom{font-size:16px!important}}
+</style>"""
+_SIMPLE_JS = r"""<script>
+(function(){var c=document.getElementById("copy"),t=document.querySelector(".addr .tools"),pk=document.getElementById("push"),a=document.getElementById("addr"),pd=document.getElementById("pickdom"),pi=document.getElementById("pickin"),b=document.querySelector("#pick .btn");
+if(c&&t)t.insertBefore(c,t.firstChild);if(pk)pk.textContent="🔔 Alertes";
+var n=document.getElementById("new");if(n)n.textContent="Nouvelle";
+if(b)b.textContent="Ouvrir";var ms=document.createElement("span");ms.style.cssText="position:absolute;visibility:hidden;white-space:pre";document.body.appendChild(ms);function w(){var cs=getComputedStyle(pi);ms.style.font=cs.font;ms.textContent=pi.value||pi.placeholder;pi.style.width=(ms.offsetWidth+2)+"px";var v=(a.textContent||"").trim(),ed=pi.value&&v.indexOf(pi.value.trim().toLowerCase()+"@")!==0;c.textContent=ed?"Ouvrir la boîte":"Copier"}if(pi){pi.addEventListener("input",w);pi.placeholder="votre nom"}
+function sync(){var v=(a.textContent||"").trim(),i=v.indexOf("@");if(i>0){pd.textContent=v.slice(i);if(document.activeElement!==pi)pi.value=v.slice(0,i)}w()}
+if(a&&pd){new MutationObserver(sync).observe(a,{childList:true,characterData:true,subtree:true});sync()}
+if(c&&pi)c.addEventListener("click",function(e){var v=(a.textContent||"").trim();if(pi.value&&v.indexOf(pi.value.trim().toLowerCase()+"@")!==0){e.stopImmediatePropagation();document.getElementById("pickform").requestSubmit()}},true);
+})();
+</script>"""
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+if "_SIMPLE_" not in _h and "simple-v2" not in _h:
+    _h = _h.replace("Copiez l'adresse, collez-la où on vous la demande : les messages arrivent ici.", "Copiez l'adresse, ou tapez le nom de votre choix. Les messages arrivent ici.")
+    _h = _h.replace("</head>", _SIMPLE_CSS.replace("<style>", "<style>/*simple-v2*/", 1) + "</head>", 1)
+    _k = _h.rfind("</body>"); _h = _h[:_k] + _SIMPLE_JS + _h[_k:]
+    open(_p, "w").write(_h)
