@@ -232,7 +232,7 @@ function api(p,o){o=o||{};o.headers=H(o.headers);o.cache="no-store";return fetch
 function post(p,b){return api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})})}
 if(location.hostname==="adresse-temporaire.fr"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="fr"&&!/^fr/i.test(navigator.language||"")){location.replace("/en/"+location.search);return}
 Array.prototype.forEach.call(document.querySelectorAll("a.lng"),function(x){x.onclick=function(){ls("at_lang",x.getAttribute("hreflang"))}});
-var me=lg(K);var qa=(location.search.match(/[?&]a=([a-z0-9._-]{3,40})/)||[])[1];if(qa&&RX.test(qa)){me=qa;ls(K,me)}if(!me||!RX.test(me)){me=rnd();ls(K,me);ping()}
+var me=lg(K);var qa=(location.search.match(/[?&]a=([a-z0-9._-]{3,40})/)||[])[1];if(qa&&RX.test(qa)){me=qa;ls(K,me)}if(!me||!RX.test(me)){me=rnd();ls(K,me);ping()}var qd=(location.search.match(/[?&]d=([a-z.-]+)/)||[])[1];if(qd&&DOMS.indexOf(qd)>=0)ls("at_dom",qd);
 function ping(){try{fetch(API+"/new",{method:"POST"})}catch(e){}}
 function full(){return me+"@"+DOM}
 function mine(a){return !!(acct&&acct.addrs.indexOf(a)>=0)}
@@ -354,7 +354,7 @@ window.addEventListener("appinstalled",function(){$("iban").hidden=true});
 $("favbtn").onclick=function(){var u=navigator.userAgent;$("favmsg").textContent=/iP(hone|ad|od)/.test(u)?L.fav_ios:/Android/.test(u)?L.fav_and:L.fav_pc};
 $("appbtn").onclick=function(){if(dip){dip.prompt();dip.userChoice.finally(function(){dip=null});return}$("appmsg").textContent=/iP(hone|ad|od)/.test(navigator.userAgent)?L.app_ios:mac?L.app_mac:L.app_other};
 pushUi(lg("at_push")==="1");if(lg("at_push")==="1")pushSub(false);
-refresh().then(function(){load();if(/[?&]compte=1/.test(location.search))openDlg();if(tok&&lg("at_push")==="1")pushSub(false)});loop();
+refresh().then(function(){load();var qm=(location.search.match(/[?&]m=([A-Za-z0-9_-]{1,64})/)||[])[1];if(qm)open(qm);if(/[?&]compte=1/.test(location.search))openDlg();if(tok&&lg("at_push")==="1")pushSub(false)});loop();
 window.addEventListener("focus",function(){if(tok)refresh()});
 })();
 </script></body></html>
