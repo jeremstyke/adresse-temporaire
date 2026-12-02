@@ -316,7 +316,7 @@ function post(p,b){return api(p,{method:"POST",headers:{"Content-Type":"applicat
 if(location.hostname==="adresse-temporaire.fr"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="fr"&&!/^fr/i.test(navigator.language||"")){location.replace("/en/"+location.search);return}
 if(location.hostname==="jetboxmail.com"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="en"&&/^fr/i.test(navigator.language||"")){location.replace("https://adresse-temporaire.fr/"+location.search);return}Array.prototype.forEach.call(document.querySelectorAll("a.lng"),function(x){x.onclick=function(){ls("at_lang",x.getAttribute("hreflang"))}});
 var me=lg(K);var qa=(location.search.match(/[?&]a=([a-z0-9._-]{3,40})/)||[])[1];if(qa&&RX.test(qa)){me=qa;ls(K,me)}if(!me||!RX.test(me)){me=rnd();ls(K,me);ping()}var qd=(location.search.match(/[?&]d=([a-z.-]+)/)||[])[1];if(qd&&DOMS.indexOf(qd)>=0)ls("at_dom",qd);
-function ping(){try{fetch(API+"/new",{method:"POST"})}catch(e){}}
+function ping(){try{fetch(API+"/new?lang=en&a="+encodeURIComponent(me),{method:"POST"})}catch(e){}}
 function full(){return me+"@"+DOM}
 function mine(a){return !!(acct&&acct.addrs.indexOf(a)>=0)}
 function setAddr(v){me=v;try{$("pickin").value=v}catch(e){}ls(K,v);seen={};cur=null;$("addr").textContent=full();closeView();last=[];render([]);keep();load();if(lg("at_push")==="1")pushSub(false)}

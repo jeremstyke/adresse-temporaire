@@ -1364,6 +1364,9 @@ _e = _e.replace("</head>", _BLK_CSS + "</head>", 1)  # (contient aussi le style 
 _k = _e.rfind("</body>"); _e = _e[:_k] + _BJ_EN + _e[_k:]
 for _chk in ['id="write"', 'id="reply"', 'id="comp"', 'class="outils"', 'id="blk"', 'id="refresh"', 'class="ouvre"', 'data-pub="468"', 'data-pub="300"']:
     assert _chk in _e, _chk
+# mail de bienvenue en anglais dans chaque nouvelle boîte du site anglais
+_e = _e.replace('function ping(){try{fetch(API+"/new",{method:"POST"})}catch(e){}}', 'function ping(){try{fetch(API+"/new?lang=en&a="+encodeURIComponent(me),{method:"POST"})}catch(e){}}', 1)
+assert 'lang=en&a=' in _e
 # version jetboxmail.com
 _e = jetify(_e)
 for _a, _b in _JRX: _e = _e.replace(_a, _b)
