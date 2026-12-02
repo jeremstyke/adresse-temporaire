@@ -1360,7 +1360,7 @@ _e = _e.replace("</head>", _COMP_CSS + "</head>", 1)
 _BH_EN = _BLK_HTML.replace("Un site refuse l\\'adresse ? Signalez-le", "A site refuses the address? Report it").replace("Un site refuse l'adresse ? Signalez-le", "A site refuses the address? Report it").replace('placeholder="Nom du site, ex. exemple.com"', 'placeholder="Site name, e.g. example.com"').replace('aria-label="Site qui refuse l\'adresse"', 'aria-label="Site that refuses the address"').replace(">Signaler<", ">Report<")
 _BJ_EN = _BLK_JS.replace('"Indiquez le nom du site, par exemple exemple.com."', '"Enter the site name, for example example.com."').replace('"Merci ! On passe à @"', '"Thanks! Switching to @"').replace('" : copiez la nouvelle adresse et réessayez, c\'est la même boîte."', '": copy the new address and try again, it is the same inbox."').replace('"Signalement impossible pour le moment."', '"Could not report right now."')
 _e = _e.replace('<p class="keep" id="keep"></p>', _BH_EN + '<p class="keep" id="keep"></p>', 1)
-_e = _e.replace("</head>", _BLK_CSS + "</head>", 1)
+_e = _e.replace("</head>", _BLK_CSS + "</head>", 1)  # (contient aussi le style .vsyop)
 _k = _e.rfind("</body>"); _e = _e[:_k] + _BJ_EN + _e[_k:]
 for _chk in ['id="write"', 'id="reply"', 'id="comp"', 'class="outils"', 'id="blk"', 'id="refresh"', 'class="ouvre"', 'data-pub="468"', 'data-pub="300"']:
     assert _chk in _e, _chk
@@ -1368,7 +1368,12 @@ for _chk in ['id="write"', 'id="reply"', 'id="comp"', 'class="outils"', 'id="blk
 _e = jetify(_e)
 for _a, _b in _JRX: _e = _e.replace(_a, _b)
 _e = _e.replace('<meta name="google-site-verification" content="zOVKFpJBh1jvzMQHPHjjrzCtxGgENVeCLLiVSmmgdzg">', '<meta name="google-site-verification" content="YRyT8TIFGofnyG1bvcECIIZoKJFyJ_LC3cA9w4c7yek">')
-_e = _e.replace("</main><footer>", f'<section class="c"><h2>Disposable email guides</h2><ul class="gl">{"".join(chr(10) + "<li><a href=" + chr(34) + "/guides/" + a["slug"] + "/" + chr(34) + ">" + a["title"] + "</a></li>" for a in garts[:4])}</ul><p class="more"><a class="btn ghost" href="/guides/">See all guides</a></p></section></main><footer>', 1)
+_e = _e.replace('<p class="lead">Copy the address, or type any name you like. Messages arrive here.</p>', '<p class="lead">Copy the address, or type any name you like. Messages arrive here.</p><p class="vsyop">Like Yopmail, but better: messages kept 10 days, anonymous alias, reply to emails.</p>', 1)
+_GSEC = f'<section class="c"><h2>Disposable email guides</h2><ul class="gl">{"".join(chr(10) + "<li><a href=" + chr(34) + "/guides/" + a["slug"] + "/" + chr(34) + ">" + a["title"] + "</a></li>" for a in garts[:4])}</ul><p class="more"><a class="btn ghost" href="/guides/">See all guides</a></p></section>'
+_fq = '<section class="c"><details class="pli"><summary><h2>Frequently asked questions</h2>'
+if _fq in _e: _e = _e.replace(_fq, _GSEC + _fq, 1)
+else: _e = _e.replace("</main><footer>", _GSEC + "</main><footer>", 1)
+if False: _e = _e.replace("</main><footer>", f'<section class="c"><h2>Disposable email guides</h2><ul class="gl">{"".join(chr(10) + "<li><a href=" + chr(34) + "/guides/" + a["slug"] + "/" + chr(34) + ">" + a["title"] + "</a></li>" for a in garts[:4])}</ul><p class="more"><a class="btn ghost" href="/guides/">See all guides</a></p></section></main><footer>', 1)
 open(os.path.join(ROOT, "jet/index.html"), "w").write(_e)
 shutil.copy(os.path.join(ROOT, "pub.js"), os.path.join(ROOT, "jet", "pub.js"))
 
@@ -1420,3 +1425,15 @@ if 'location.hostname==="jetboxmail.com"' not in _h:
     assert _a in _h
     _h = _h.replace(_a, 'if(location.hostname==="jetboxmail.com"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="en"&&/^fr/i.test(navigator.language||"")){location.replace("https://adresse-temporaire.fr/"+location.search);return}' + _a, 1)
     open(_p, "w").write(_h)
+
+# 2 déc 2026 : mêmes emplacements de pub sur les guides anglais que sur les guides français (468x60 en haut, 300x250 à la fin)
+for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet", "guides")):
+    for _f in _fs:
+        if _f != "index.html": continue
+        _pp = os.path.join(_d, _f); _t = open(_pp).read()
+        if 'data-pub=' in _t: continue
+        _i = _t.find("</h1>")
+        if _i < 0: continue
+        _t = _t[:_i + 5] + ADCSS + AD468_EN + _t[_i + 5:]
+        if '<div class="rel">' in _t: _t = _t.replace('<div class="rel">', AD300_EN + '<div class="rel">', 1)
+        open(_pp, "w").write(_t)

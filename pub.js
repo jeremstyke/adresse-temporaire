@@ -30,7 +30,7 @@
     var l = document.createElement("a"); l.href = NV + slot; l.target = "_blank"; l.rel = "sponsored noopener";
     if (EN) {
       if (slot === "468") { l.className = "nv nv468"; l.innerHTML = BOU + '<span class="nvt"><b>Public Wi-Fi? Stay protected.</b><span class="nvs">NordVPN encrypts your traffic and hides your IP.</span></span><span class="nvc">Try NordVPN</span>'; }
-      else { l.className = "nv nv300"; l.innerHTML = BOU + '<b>Your address is hidden. What about your connection?</b><ul><li>All your traffic encrypted</li><li>IP address hidden</li><li>Phone and computer</li></ul><span class="nvc">Protect my connection</span><small>NordVPN, 30-day money-back guarantee</small>'; }
+      else { l.className = "nv nv300"; l.innerHTML = BOU + '<b>Your email is hidden. Your connection?</b><ul><li>All your traffic encrypted</li><li>IP address hidden</li><li>Phone and computer</li></ul><span class="nvc">Protect my connection</span><small>NordVPN, 30-day money-back guarantee</small>'; }
       return l;
     }
     if (slot === "468") { l.className = "nv nv468"; l.innerHTML = BOU + '<span class="nvt"><b>Wi-Fi public&nbsp;? Protégez-vous.</b><span class="nvs">NordVPN chiffre votre trafic et masque votre IP.</span></span><span class="nvc">Essayer NordVPN</span>'; }
@@ -50,7 +50,7 @@
   }
   var noel = !EN && Date.now() < new Date("2027-01-01T00:00:00+01:00").getTime();
   // 2 déc 2026 (Jeremy) : expliquer à quoi servent les annonces
-  var st3 = document.createElement("style"); st3.textContent = ".pubf{font-size:11px;color:#8a93a8;text-align:center;margin:6px auto 14px;max-width:468px;line-height:1.4}.pubf a{color:#2852b8;font-weight:600;white-space:nowrap}"; document.head.appendChild(st3);
+  var st3 = document.createElement("style"); st3.textContent = "p.pubf{font-size:11px!important;color:#8a93a8!important;text-align:center!important;margin:6px auto 14px!important;max-width:468px;line-height:1.4!important}.pubf a{color:#2852b8;font-weight:600;white-space:nowrap}"; document.head.appendChild(st3);
   // 2 déc 2026 (Jeremy) : une bannière payée passe en priorité et reste affichée (si plusieurs, elles tournent entre elles).
   // Les emplacements non vendus montrent « Votre bannière ici ». S'il n'y a aucune bannière payée sur la page,
   // un seul emplacement tiré au hasard montre nos bannières (NordVPN, Qui offre à qui), les autres restent à louer.
