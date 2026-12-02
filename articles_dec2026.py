@@ -3,7 +3,7 @@
 # (heure de Paris), et le workflow « Publication programmée » reconstruit le site chaque matin.
 # Faits du site utilisés ici (vérifiés le 2 déc 2026) : sans compte, messages effacés au bout d'une heure ; compte gratuit
 # (connexion par code, sans mot de passe) = une adresse réservée et privée, messages gardés 24 heures, alertes Telegram
-# gratuites ; deux domaines au choix (@adresse-temporaire.fr et @jetboxmail.com) ; pièces jointes non conservées ;
+# gratuites ; deux domaines au choix (@adresse-temporaire.fr et @jetboxmail.com) ; images et pièces jointes reçues jusqu'à 10 Mo (depuis le 2 déc) ;
 # on peut choisir le nom de son adresse. Pas de prix ni de Premium dans ces textes.
 
 DEC2026 = [
@@ -282,3 +282,7 @@ DEC2026 = [
 """
 },
 ]
+
+# Deuxième série (10 au 24 déc 2026)
+from articles_dec2026b import DEC2026B
+DEC2026 += DEC2026B
