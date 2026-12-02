@@ -981,3 +981,47 @@ for _f in ["annoncer.html", "annonce-valider.html", "mentions-legales.html", "co
     _p = os.path.join(ROOT, _f); _h = open(_p).read()
     _h = _re3.sub(r'<div class="pub pub(468|300)" data-pub="\1">.*?</a></div>', "", _h)
     open(_p, "w").write(_h)
+
+# 2 déc 2026 (Jeremy) : accueil refait, plus simple et plus beau, inspiré de la simplicité de Yopmail (une colonne centrée,
+# un grand champ avec l'adresse, la boîte juste dessous) mais avec le style du site, sans reprendre le look de Yopmail.
+_HOME_CSS = """<style>
+@media(min-width:0px){
+main.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;max-width:760px;margin:0 auto}
+.wrap:has(>main.home){max-width:820px}
+main.home>*{grid-column:1/-1!important;grid-row:auto!important}
+main.home>h1{text-align:center;max-width:none;width:100%;margin-left:auto;margin-right:auto;font-size:clamp(30px,5vw,44px);margin:18px 0 8px;letter-spacing:-.5px}
+main.home>.lead{text-align:center;max-width:560px;margin:0 auto 22px;font-size:17px}
+main.home>.env{margin:0 0 6px;border-radius:14px;box-shadow:0 10px 30px rgba(22,33,59,.08)}
+main.home .addr{padding:22px 22px 16px}
+main.home .addr .row{gap:10px}
+main.home #addr{font-size:clamp(17px,2.6vw,24px);padding:14px 16px;border-radius:10px;text-align:center}
+main.home #copy{font-size:17px;padding:0 26px;border-radius:10px}
+main.home .tools{justify-content:center;gap:6px 18px;margin-top:12px}
+main.home .doms{justify-content:center;text-align:center}main.home .doms small{width:100%;text-align:center}
+main.home .keep,main.home #keep{text-align:center}
+main.home>aside.tgx{grid-column:auto!important;margin:12px 0 0!important;flex-direction:column;align-items:flex-start;gap:10px;font-size:14px}
+main.home>aside.tgx:not(.app):not(.fav){grid-column:1/-1!important}
+main.home>aside.tgx .btn{margin-top:auto}
+main.home>section.c{margin-top:34px}
+main.home>.pub{margin:16px auto}
+}
+@media(max-width:640px){main.home{grid-template-columns:minmax(0,1fr)}main.home>aside.tgx{grid-column:1/-1!important}main.home .addr{padding:16px 14px 12px}main.home .addr .row{flex-direction:column;align-items:stretch}main.home #addr{flex:none;width:100%;font-size:17px}main.home #copy{min-height:48px;width:100%}main.home>.lead{font-size:16px;padding:0 6px}}
+</style>"""
+for _f in ["index.html", "en/index.html"]:
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    if "accueil refait" not in _h:
+        _h = _h.replace("</head>", "<!-- accueil refait 2 déc -->" + _HOME_CSS + "</head>", 1)
+        # ordre simple : titre, outil, bannière 468, puis le reste
+        _m = _re3.search(r'<div class="pub pub468" data-pub="468">.*?</a></div>\n?', _h)
+        if _m:
+            _blk = _m.group(0); _h = _h.replace(_blk, "", 1)
+            _i = _h.find("\n" + "{AD300}".replace("{AD300}", "") + '<div class="pub pub300"')
+            _j = _h.find('<div class="pub pub300"')
+            if _j > 0: _h = _h[:_j] + _blk + _h[_j:]
+        # le 300x250 passe après les encarts appli, favoris, Pro et Telegram, juste avant les sections
+        _m = _re3.search(r'<div class="pub pub300" data-pub="300">.*?</a></div>\n?', _h)
+        if _m:
+            _blk = _m.group(0); _h = _h.replace(_blk, "", 1)
+            _j = _h.find('<section class="c">', _h.find('class="tgx'))
+            if _j > 0: _h = _h[:_j] + _blk + _h[_j:]
+        open(_p, "w").write(_h)
