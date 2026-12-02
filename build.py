@@ -851,3 +851,27 @@ for _d, _s, _fs in os.walk(ROOT):
             _p = os.path.join(_d, _f); _h = open(_p).read()
             if 'http-equiv="refresh"' in _h or 'src="/t.js"' in _h or "</head>" not in _h: continue
             open(_p, "w").write(_h.replace("</head>", '<script defer src="/t.js"></script></head>', 1))
+
+# 2 déc 2026 (Jeremy) : retour d'une offre payante, « Pro » à 1 € pour 1 an, paiement unique sans renouvellement (Gumroad pawfws).
+# Page française uniquement ; la page anglaise reste gratuite.
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+_rep = [
+    ('GUM="https://jeremstyke.gumroad.com/l/anvfvt"', 'GUM="https://jeremstyke.gumroad.com/l/pawfws"'),
+    ('<a id="gopro" href="#" hidden></a>', '<a class="btn prem" id="gopro" href="#" target="_blank" rel="noopener">Passer Pro : 1 € pour 1 an</a><p class="sm" id="gonote" style="margin:6px 0 0;color:#4a5672">Paiement unique par Gumroad, sans abonnement ni renouvellement. 100 adresses privées, messages gardés 30 jours, transfert vers votre vraie boîte.</p>'),
+    ('g.style.display="none";', 'g.style.display=acct.premium?"none":"block";if($("gonote"))$("gonote").style.display=acct.premium?"none":"block";'),
+    ('Mon compte Premium', 'Mon compte Pro'),
+    ('?"Premium"', '?"Pro"'),
+    (' Abonnement Premium : pensez aussi à l\'annuler sur Gumroad.', ''),
+    ('"Le compte gratuit permet 1 adresse."', '"Le compte gratuit permet 1 adresse. Passez Pro (1 € pour 1 an) pour en avoir jusqu\'à 100."'),
+    ('<aside class="tgx"><div><b>Aussi sur Telegram</b>', '<aside class="tgx pro1"><div><b>Pro : 1 € pour 1 an</b><p>100 adresses privées, messages gardés 30 jours et transférés vers votre vraie boîte. Paiement unique, sans abonnement ni renouvellement.</p></div><button class="btn" type="button" data-acct>Passer Pro</button></aside>\n<aside class="tgx"><div><b>Aussi sur Telegram</b>'),
+    ("Le compte gratuit ajoute une adresse réservée et privée.", "Le compte gratuit ajoute une adresse réservée et privée. Le Pro, à 1 € pour 1 an sans renouvellement, en permet jusqu'à 100, garde les messages 30 jours et les transfère vers votre vraie boîte."),
+    ('{"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Gratuit"}', '{"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Gratuit"}, {"@type": "Offer", "price": "1", "priceCurrency": "EUR", "name": "Pro 1 an"}'),
+]
+for _a, _b in _rep:
+    _n = _h.count(_a); assert _n >= 1, _a
+    _h = _h.replace(_a, _b)
+open(_p, "w").write(_h)
+_p = os.path.join(ROOT, "mentions-legales.html"); _h = open(_p).read()
+_a = "Pour supprimer votre compte"; assert _a in _h
+_h = _h.replace(_a, "Le paiement du Pro est géré par Gumroad (Gumroad, Inc., États-Unis), qui nous transmet uniquement l'e-mail d'achat ; c'est un paiement unique, sans abonnement ni renouvellement. " + _a, 1)
+open(_p, "w").write(_h)
