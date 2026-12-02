@@ -16,7 +16,7 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible{out
 main.home{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);column-gap:48px;align-items:start}main.home #addr{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main.home>*{grid-column:1/-1}
 main.home>h1{grid-column:1;grid-row:1;font-size:clamp(36px,3.3vw,50px)}main.home>.lead{grid-column:1;grid-row:2}
-main.home>.atpub:has(.atw){grid-row:7;margin:28px auto 0}
+main.home>section.c:nth-of-type(1){grid-row:7}main.home>.atpub:has(.atw){grid-row:8;margin:8px auto 0}
 main.home>.env{grid-column:2;grid-row:1/span 4;margin-top:8px;align-self:start}
 main.home>.atpub:has(.atpub300){grid-column:2;grid-row:5/span 2;margin:6px auto 0;align-self:start}
 main.home>aside.tgx{grid-column:1;margin:0 0 12px}main.home>aside.app{grid-row:3;margin-top:22px}main.home>aside.fav{grid-row:4}main.home>aside.tgx:not(.app):not(.fav){grid-row:5;align-self:start}
