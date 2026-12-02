@@ -16,7 +16,9 @@
     return l;
   }
   // 2 déc 2026 (Jeremy) : notre propre bannière NordVPN (lien partenaire) tourne avec les bannières payées et l'encart « Votre bannière ici »
-  var NV = "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=155375&source=adresse-temporaire-banniere";
+  // 2 déc 2026 : même script sur jetboxmail.com (page en anglais) : textes anglais, pas de bannière Qui offre à qui
+  var EN = document.documentElement.lang === "en";
+  var NV = "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=155375&source=" + (EN ? "jetboxmail-banniere" : "adresse-temporaire-banniere");
   var BOU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.9 3.4 8.6 8 9.8 4.6-1.2 8-4.9 8-9.8V5.6z" fill="currentColor" opacity=".18"/><path d="M12 2.5 4 5.6v6.1c0 4.9 3.4 8.6 8 9.8 4.6-1.2 8-4.9 8-9.8V5.6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CSS = '.nv{display:flex;align-items:center;margin:0 auto;max-width:100%;box-sizing:border-box;text-decoration:none;color:#fff;border-radius:10px;overflow:hidden;position:relative;background:radial-gradient(120% 140% at 100% 0,#3e6ff0 0,#1d3f9e 45%,#0c1a45 100%);box-shadow:0 6px 18px rgba(12,26,69,.22);font-family:inherit}'
     + '.nv:hover{filter:brightness(1.08)}.nv svg{color:#7fe3b8;flex:none}.nv b{color:#fff}.nv .nvc{flex:none;background:#7fe3b8;color:#0c1a45;font-weight:700;border-radius:999px;white-space:nowrap}'
@@ -26,6 +28,11 @@
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
   function nord(slot){
     var l = document.createElement("a"); l.href = NV + slot; l.target = "_blank"; l.rel = "sponsored noopener";
+    if (EN) {
+      if (slot === "468") { l.className = "nv nv468"; l.innerHTML = BOU + '<span class="nvt"><b>Public Wi-Fi? Stay protected.</b><span class="nvs">NordVPN encrypts your traffic and hides your IP.</span></span><span class="nvc">Try NordVPN</span>'; }
+      else { l.className = "nv nv300"; l.innerHTML = BOU + '<b>Your address is hidden. What about your connection?</b><ul><li>All your traffic encrypted</li><li>IP address hidden</li><li>Phone and computer</li></ul><span class="nvc">Protect my connection</span><small>NordVPN, 30-day money-back guarantee</small>'; }
+      return l;
+    }
     if (slot === "468") { l.className = "nv nv468"; l.innerHTML = BOU + '<span class="nvt"><b>Wi-Fi public&nbsp;? Protégez-vous.</b><span class="nvs">NordVPN chiffre votre trafic et masque votre IP.</span></span><span class="nvc">Essayer NordVPN</span>'; }
     else { l.className = "nv nv300"; l.innerHTML = BOU + '<b>Votre adresse est cachée. Et votre connexion&nbsp;?</b><ul><li>Tout votre trafic chiffré</li><li>Adresse IP masquée</li><li>Téléphone et ordinateur</li></ul><span class="nvc">Protéger ma connexion</span><small>NordVPN, satisfait ou remboursé 30 jours</small>'; }
     return l;
@@ -41,7 +48,7 @@
     else { l.className = "nv nv300 qq"; l.innerHTML = CAD + '<b>Qui offre à qui cette année&nbsp;?</b><ul><li>Tirage au sort gratuit, sans compte</li><li>Chacun reçoit son nom par e-mail</li><li>Même l\'organisateur ne sait rien</li></ul><span class="nvc">Faire le tirage</span><small>qui-offre-a-qui.fr</small>'; }
     return l;
   }
-  var noel = Date.now() < new Date("2027-01-01T00:00:00+01:00").getTime();
+  var noel = !EN && Date.now() < new Date("2027-01-01T00:00:00+01:00").getTime();
   // 2 déc 2026 (Jeremy) : expliquer à quoi servent les annonces
   var st3 = document.createElement("style"); st3.textContent = ".pubf{font-size:11px;color:#8a93a8;text-align:center;margin:6px auto 14px;max-width:468px;line-height:1.4}.pubf a{color:#2852b8;font-weight:600;white-space:nowrap}"; document.head.appendChild(st3);
   // 2 déc 2026 (Jeremy) : une bannière payée passe en priorité et reste affichée (si plusieurs, elles tournent entre elles).
@@ -50,7 +57,7 @@
   function tourne(par){
     var els = Array.prototype.slice.call(document.querySelectorAll("[data-pub]"));
     var etats = els.map(function(el){
-      if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("pubf")) el.insertAdjacentHTML("afterend", '<p class="pubf">Les annonces financent le site et nous aident à acheter de nouveaux domaines. <a href="/annoncer.html?src=pubf' + el.getAttribute("data-pub") + '">Mettre votre pub ici</a></p>');
+      if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("pubf")) el.insertAdjacentHTML("afterend", (EN ? '<p class="pubf">Ads keep this site free and help us buy new domains. <a href="/advertise.html?src=pubf' + el.getAttribute("data-pub") + '">Advertise here</a></p>' : '<p class="pubf">Les annonces financent le site et nous aident à acheter de nouveaux domaines. <a href="/annoncer.html?src=pubf' + el.getAttribute("data-pub") + '">Mettre votre pub ici</a></p>'));
       var slot = el.getAttribute("data-pub"), paye = par[slot] || [];
       return { el: el, slot: slot, vide: el.innerHTML, paye: paye, maison: noel ? ["nord", "qoaq"] : ["nord"], i: -1, p: Math.floor(Math.random() * Math.max(1, paye.length)) };
     });
@@ -58,12 +65,12 @@
     function maison(e){
       var t = e.maison, j = Math.floor(Math.random() * t.length);
       if (t.length > 1 && j === e.i) j = (j + 1) % t.length;
-      e.i = j; var el = e.el; el.innerHTML = '<span class="pubk">Annonce</span>';
+      e.i = j; var el = e.el; el.innerHTML = (EN ? '<span class="pubk">Ad</span>' : '<span class="pubk">Annonce</span>');
       el.appendChild(t[j] === "nord" ? nord(e.slot) : qoaq(e.slot));
     }
     function payee(e){
       var a = e.paye[e.p % e.paye.length]; e.p++;
-      e.el.innerHTML = '<span class="pubk">Annonce</span>'; e.el.appendChild(lien(a)); vue(a.id);
+      e.el.innerHTML = (EN ? '<span class="pubk">Ad</span>' : '<span class="pubk">Annonce</span>'); e.el.appendChild(lien(a)); vue(a.id);
     }
     function pas(){
       var libres = etats.filter(function(e){ return !e.paye.length; });

@@ -1,5 +1,5 @@
 # English guides for jetboxmail.com (built into jet/guides/ by build.py).
-# Since Dec 2, 2026 (Jeremy): ONE English guide per WEEK (Wednesday), French stays the priority. See KEYWORDS-EN.md for the topic queue.
+# Since Dec 2, 2026 (Jeremy, 22h51): one English guide per weekday, Monday to Friday (10 written at once on Dec 2). See KEYWORDS-EN.md for the topic queue.
 # RULES: 900 to 1300 words, American English, several H2 written as real questions, one table or concrete list,
 # "Frequently asked questions" block with H3, links to 1 or 2 existing guides (/guides/<slug>/), never an em dash or en dash.
 # Product facts (updated Dec 2, 2026, keep them exact): no account = public inbox, messages kept 10 days; free account = 1 private reserved

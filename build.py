@@ -1278,9 +1278,145 @@ for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet")):
         _t = _t.replace('<script defer src="/pub.js"></script>', "")
         if _t != _o: open(_pp, "w", encoding="utf-8").write(_t)
 _EN_R = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"><title>Jetbox Mail</title><script>location.replace("{u}"+location.search)</script></head><body><a href="{u}">jetboxmail.com</a></body></html>'
+_EN_FINAL = open(os.path.join(ROOT, "en/index.html")).read()  # accueil anglais à jour, repris pour jetboxmail.com plus bas
+open("/tmp/en_final.html", "w").write(_EN_FINAL)
 open(os.path.join(ROOT, "en/index.html"), "w").write(_EN_R.replace("{u}", "https://jetboxmail.com/"))
 open(os.path.join(ROOT, "en/legal.html"), "w").write(_EN_R.replace("{u}", "https://jetboxmail.com/legal.html"))
 _p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
 _h = _h.replace('hreflang="en" href="https://adresse-temporaire.fr/en/"', 'hreflang="en" href="https://jetboxmail.com/"')
+_h = _h.replace('location.replace("/en/"+location.search)', 'location.replace("https://jetboxmail.com/"+location.search)')
 _h = _h.replace('href="/en/" hreflang="en" lang="en">EN', 'href="https://jetboxmail.com/?src=adresse-temporaire" hreflang="en" lang="en">EN')
 open(_p, "w").write(_h)
+
+# ===================== 2 déc 2026 (22h55, Jeremy : « les 2 sites doivent être pareils, sauf les guides ») =====================
+# jetboxmail.com reprend l'accueil français complet, traduit : champ unique, outils en cartes, Écrire et Répondre, alias,
+# signalement d'un site qui refuse l'adresse, encarts de pub qui tournent (bannière NordVPN en anglais), Pro à 1 $ pour 1 an.
+_e = _EN_FINAL
+# accueil court
+_e = _e.replace("Keep your real inbox away from spam. Use this address to sign up, receive the code, confirmation link, images and attachments here, and forget about it.", "Copy the address, or type any name you like. Messages arrive here.", 1)
+for _t in ["How it works", "Why use a temporary email address?"]:
+    _e = _re3.sub(r'<section class="c"><details class="pli"><summary><h2>' + _re3.escape(_t) + r'</h2></summary>.*?</details></section>\n?', "", _e, count=1, flags=_re3.S)
+_e = _re3.sub(r'<section class="c"><aside class="vpn">.*?</aside></section>\n?', "", _e, count=1, flags=_re3.S)
+_m = _re3.search(r'<section class="c"><h2>Frequently asked questions</h2>(.*?)</section>', _e, _re3.S)
+if _m: _e = _e.replace(_m.group(0), '<section class="c"><details class="pli"><summary><h2>Frequently asked questions</h2></summary><div>' + _m.group(1) + '</div></details></section>', 1)
+# encarts de pub en anglais, un seul 300x250
+AD468_EN = '<div class="pub pub468" data-pub="468"><span class="pubk">Ad space for rent</span><a class="pubv" href="/advertise.html?src=pub468"><b>Your banner here</b><span>468x60, €5 for 30 days</span></a></div>'
+AD300_EN = '<div class="pub pub300" data-pub="300"><span class="pubk">Ad space for rent</span><a class="pubv" href="/advertise.html?src=pub300"><b>Your banner here</b><span>300x250, €9 for 30 days</span><span class="pubs">Seen by the site\'s visitors</span></a></div>'
+_e = _re3.sub(r'<div class="pub pub468" data-pub="468">.*?</a></div>', lambda m: AD468_EN, _e, flags=_re3.S)
+_e = _re3.sub(r'<div class="pub pub300" data-pub="300">.*?</a></div>', lambda m: AD300_EN, _e, flags=_re3.S)
+_ms = list(_re3.finditer(re.escape(AD300_EN) + r'\n?', _e))
+for _m in reversed(_ms[1:]): _e = _e[:_m.start()] + _e[_m.end():]
+if '<div class="pub pub300"' not in _e:
+    _k = _e.find('<div class="iban"'); _e = _e[:_k] + AD300_EN + "\n" + _e[_k:]
+# « façon Yopmail » : champ toujours visible, Actualiser et Tout supprimer
+_m = _re3.search(r'  <form id="pickform">.*?</form>\n', _e, _re3.S)
+_form = _m.group(0); _e = _e.replace(_form, "", 1)
+_form = _form.replace(">Use</button>", ">Open inbox</button>").replace('placeholder="name-of-your-choice"', 'placeholder="type a name"')
+_e = _e.replace('<div class="addr"><label for="addr" id="addrl">', '<div class="addr"><!-- facon-yopmail --><p class="ouvre">Open any inbox: type a name</p>\n' + _form + '<label for="addr" id="addrl">', 1)
+_e = _e.replace('<span class="live"><i></i>', '<span class="boxa"><button class="link" id="refresh" type="button">Refresh</button><button class="link" id="delall" type="button">Delete all</button></span><span class="live"><i></i>', 1)
+_a = '$("choose").onclick=function(){'
+_e = _e.replace(_a, '$("refresh").onclick=function(){load()};$("delall").onclick=function(){if(!last.length||!confirm("Delete all messages in this inbox?"))return;var ids=last.map(function(m){return m.id});Promise.all(ids.map(function(id){return api("/del?a="+encodeURIComponent(me)+"&id="+id,{method:"POST"})})).then(function(){last=[];closeView();render([])})};' + _a, 1)
+_e = _e.replace("function setAddr(v){me=v;", 'function setAddr(v){me=v;try{$("pickin").value=v}catch(e){}', 1)
+_k = _e.rfind("</body>"); _e = _e[:_k] + '<script>try{var _pi=document.getElementById("pickin"),_v=localStorage.getItem("at_addr");if(_pi&&_v&&!_pi.value)_pi.value=_v.replace(/"/g,"")}catch(e){}</script>' + _e[_k:]
+_fy = open(os.path.join(ROOT, "index.html")).read()
+_m = _re3.search(r'<style>\nmain\.home \.ouvre\{.*?</style>', _fy, _re3.S)
+_e = _e.replace("</head>", _m.group(0) + "</head>", 1)
+# outils en cartes
+_OUT_EN = {"o-alias": ("Anonymous alias", "A second address that hides your inbox name."), "o-prive": ("Private address", "Only you can read its messages. Free."),
+  "o-alerte": ("Alerts", "Get notified as soon as an email arrives."), "o-tg": ("Telegram", "Your codes right inside Telegram."),
+  "o-app": ("App", "On your phone, no app store needed."), "o-fav": ("Bookmark", "Find the site again in one click."),
+  "o-pro": ("Pro, $1 for 1 year", "No ads, messages kept 30 days, 100 addresses.")}
+_SEC_EN = '<section class="outils" aria-labelledby="outils-t"><h2 id="outils-t">Tools</h2><div class="o-grid">' + "".join(_carte(o[0], o[1], o[2], *_OUT_EN[o[0]]) for o in _OUTILS) + '</div></section>\n'
+_SEC_EN = _SEC_EN.replace("start=src_outils", "start=src_jet_tools")
+_OJS_EN = _OJS.replace("Alertes activées ou en cours d'activation : acceptez la demande du navigateur.", "Alerts are on, or being turned on: accept the browser prompt.").replace("Votre navigateur ne permet pas les alertes ici. Sur iPhone, installez d'abord le site comme une appli.", "Your browser does not allow alerts here. On iPhone, install the site as an app first.")
+_OJS_EN = _OJS_EN.replace('$("o-fav").onclick=function(){clic("favbtn");setTimeout(function(){dit("o-fav","favmsg")},50)};', '$("o-fav").onclick=function(){$("o-fav-d").textContent=/Mobi|Android|iPhone/i.test(navigator.userAgent)?"Open your browser menu and tap the star or Add to bookmarks.":"Press Ctrl + D (Cmd + D on Mac) to bookmark this page."};')
+_j = _e.find('<aside class="tgx')
+_e = _e[:_j] + _SEC_EN + _e[_j:]
+_e = _e.replace("</head>", _OCSS + "</head>", 1)
+_k = _e.rfind("</body>"); _e = _e[:_k] + _OJS_EN + _e[_k:]
+# haut de page en un seul bloc
+_SJ_EN = _SIMPLE_JS.replace('"🔔 Alertes"', '"🔔 Alerts"').replace('n.textContent="Nouvelle"', 'n.textContent="New"').replace('b.textContent="Ouvrir"', 'b.textContent="Open"').replace('"Ouvrir la boîte":"Copier"', '"Open inbox":"Copy"').replace('pi.placeholder="votre nom"', 'pi.placeholder="your name"')
+_e = _e.replace("</head>", _SIMPLE_CSS.replace("<style>", "<style>/*simple-v2*/", 1) + "</head>", 1)
+_k = _e.rfind("</body>"); _e = _e[:_k] + _SJ_EN + _e[_k:]
+# Écrire, Répondre, alias
+_CH_EN = _COMP_HTML.replace(">Nouveau message<", ">New message<").replace(">Annuler<", ">Cancel<").replace('class="cf">À<', 'class="cf">To<').replace('placeholder="nom@adresse-temporaire.fr"', 'placeholder="name@jetboxmail.com"').replace('class="cf">Objet<', 'class="cf">Subject<').replace('placeholder="Votre message"', 'placeholder="Your message"').replace(">Envoyer<", ">Send<")
+_CJ_EN = _COMP_JS
+for _a, _b in [('"Répondre"', '"Reply"'), ('"Envoyé depuis "+me+"@adresse-temporaire.fr. Texte seul, 5 réponses par jour au maximum."', '"Sent from "+me+"@adresse-temporaire.fr. Plain text, 5 replies a day at most."'),
+               ('"Arrive directement dans sa boîte."', '"Goes straight to their inbox."'), ('"Nouveau message"', '"New message"'),
+               ('"D\'une boîte à l\'autre : seulement vers une adresse @adresse-temporaire.fr ou @jetboxmail.com."', '"Inbox to inbox: only to an @jetboxmail.com or @adresse-temporaire.fr address."'),
+               ('"Écrivez un message."', '"Write a message."'), ('"Message envoyé."', '"Message sent."'),
+               ('"Adresse refusée : seulement @adresse-temporaire.fr ou @jetboxmail.com."', '"Address refused: only @jetboxmail.com or @adresse-temporaire.fr."'), ('"Adresse invalide."', '"Invalid address."'),
+               ('"Limite atteinte, réessayez plus tard."', '"Limit reached, try again later."'), ('"La boîte du destinataire est pleine."', '"The recipient\'s inbox is full."'),
+               ('"Envoi impossible pour le moment."', '"Sending is not possible right now."'), ('"Cette boîte est privée."', '"This inbox is private."'), ('"Envoi impossible."', '"Could not send."'),
+               ('"Indisponible pour cette boîte."', '"Not available for this inbox."'), ('" : copiée. Les messages arrivent dans cette boîte."', '" copied. Its messages arrive in this inbox."')]:
+    assert _a in _CJ_EN, _a; _CJ_EN = _CJ_EN.replace(_a, _b)
+_e = _e.replace('<button class="link" id="refresh" type="button">', '<button class="link" id="write" type="button">Write</button><button class="link" id="refresh" type="button">', 1)
+_vh = _re3.search(r'<div class="vh"><button class="btn ghost" id="back" type="button">([^<]*)</button><button class="btn ghost" id="del" type="button">([^<]*)</button></div>', _e)
+_e = _e.replace(_vh.group(0), '<div class="vh"><button class="btn ghost" id="back" type="button">' + _vh.group(1) + '</button><span class="vhb"><button class="btn" id="reply" type="button">Reply</button><button class="btn ghost" id="del" type="button">' + _vh.group(2) + '</button></span></div>', 1)
+_e = _e.replace('<div id="view">', _CH_EN + '<div id="view">', 1)
+_e = _e.replace('$("back").onclick=', _CJ_EN + '$("back").onclick=', 1)
+_e = _e.replace("</head>", _COMP_CSS + "</head>", 1)
+# un site refuse l'adresse ? Signalez-le
+_BH_EN = _BLK_HTML.replace("Un site refuse l\\'adresse ? Signalez-le", "A site refuses the address? Report it").replace("Un site refuse l'adresse ? Signalez-le", "A site refuses the address? Report it").replace('placeholder="Nom du site, ex. exemple.com"', 'placeholder="Site name, e.g. example.com"').replace('aria-label="Site qui refuse l\'adresse"', 'aria-label="Site that refuses the address"').replace(">Signaler<", ">Report<")
+_BJ_EN = _BLK_JS.replace('"Indiquez le nom du site, par exemple exemple.com."', '"Enter the site name, for example example.com."').replace('"Merci ! On passe à @"', '"Thanks! Switching to @"').replace('" : copiez la nouvelle adresse et réessayez, c\'est la même boîte."', '": copy the new address and try again, it is the same inbox."').replace('"Signalement impossible pour le moment."', '"Could not report right now."')
+_e = _e.replace('<p class="keep" id="keep"></p>', _BH_EN + '<p class="keep" id="keep"></p>', 1)
+_e = _e.replace("</head>", _BLK_CSS + "</head>", 1)
+_k = _e.rfind("</body>"); _e = _e[:_k] + _BJ_EN + _e[_k:]
+for _chk in ['id="write"', 'id="reply"', 'id="comp"', 'class="outils"', 'id="blk"', 'id="refresh"', 'class="ouvre"', 'data-pub="468"', 'data-pub="300"']:
+    assert _chk in _e, _chk
+# version jetboxmail.com
+_e = jetify(_e)
+for _a, _b in _JRX: _e = _e.replace(_a, _b)
+_e = _e.replace('<meta name="google-site-verification" content="zOVKFpJBh1jvzMQHPHjjrzCtxGgENVeCLLiVSmmgdzg">', '<meta name="google-site-verification" content="YRyT8TIFGofnyG1bvcECIIZoKJFyJ_LC3cA9w4c7yek">')
+_e = _e.replace("</main><footer>", f'<section class="c"><h2>Disposable email guides</h2><ul class="gl">{"".join(chr(10) + "<li><a href=" + chr(34) + "/guides/" + a["slug"] + "/" + chr(34) + ">" + a["title"] + "</a></li>" for a in garts[:4])}</ul><p class="more"><a class="btn ghost" href="/guides/">See all guides</a></p></section></main><footer>', 1)
+open(os.path.join(ROOT, "jet/index.html"), "w").write(_e)
+shutil.copy(os.path.join(ROOT, "pub.js"), os.path.join(ROOT, "jet", "pub.js"))
+
+# 2 déc 2026 : page annonceurs en anglais sur jetboxmail.com (mêmes emplacements, mêmes bannières sur les deux sites)
+_t = open(os.path.join(ROOT, "annoncer.html")).read()
+_t = _t.replace('<html lang="fr">', '<html lang="en">', 1)
+_TT = "Advertise on Jetbox Mail: 468x60 and 300x250 banners"
+_t = _re3.sub(r'<title>.*?</title>', "<title>" + _TT + "</title>", _t, count=1)
+_t = _re3.sub(r'content="Annoncer sur adresse-temporaire\.fr : bannières 468x60 et 300x250"', 'content="' + _TT + '"', _t)
+_t = _t.replace("https://adresse-temporaire.fr/annoncer.html", "https://jetboxmail.com/advertise.html").replace('content="fr_FR"', 'content="en_US"')
+_jl = open(os.path.join(ROOT, "jet/legal.html")).read()
+_t = _re3.sub(r'<header class="top">.*?</header>', lambda m: _re3.search(r'<header class="top">.*?</header>', _jl, _re3.S).group(0), _t, count=1, flags=_re3.S)
+_t = _re3.sub(r'<footer>.*?</footer>', lambda m: _re3.search(r'<footer>.*?</footer>', _jl, _re3.S).group(0), _t, count=1, flags=_re3.S)
+_MAIN_EN = """<main><h1>Advertise on Jetbox Mail</h1>
+<p class="lead">Rent a spot for your banner for 30 days. One-time payment on Gumroad, no subscription and no renewal. Up to 3 advertisers per spot: banners rotate every 8 seconds. Your banner is shown on both sites, jetboxmail.com (English) and adresse-temporaire.fr (French). Prices include VAT for buyers in France: Gumroad shows the price before tax and adds the tax that applies in your country at checkout.</p>
+<section class="c"><h2>The ad spots</h2><ul><li><b>468x60 banner: €5 for 30 days.</b> At the top of the home page, above the inbox, and at the top of the guides.</li><li><b>300x250 banner: €9 for 30 days.</b> On the home page and at the end of each guide.</li></ul><p>Jetbox Mail is a free disposable email service launched in November 2026. Its audience is still small (a few dozen visitors a day) but growing, and interested in privacy, security and online tools. Pro accounts do not see ads.</p></section>
+<section class="c"><h2>How it works</h2><ol><li>Pick the spot, add your image and the link to your site below.</li><li>Pay on Gumroad (card or PayPal).</li><li>We check the banner, usually within 24 hours. The 30 days start when it goes live, and you get a confirmation email.</li><li>If the banner is refused, you get a refund.</li></ol></section>
+<section class="c"><h2>Ad rules</h2><p>Not accepted: scams, fake sites, adult content, gambling, crypto with promised returns, weapons, drugs, illegal or misleading content, links that redirect or install something. The banner must be a simple image, with no sound or aggressive flashing, and link to a page that matches it.</p></section>
+<section class="c ann"><h2>Your banner</h2><div class="slots"><label><input type="radio" name="slot" value="468" checked> <b>468x60, €5 for 30 days</b><small id="dispo468">Checking availability...</small></label><label><input type="radio" name="slot" value="300"> <b>300x250, €9 for 30 days</b><small id="dispo300">Checking availability...</small></label></div><label for="file">Image (PNG, JPEG, GIF or WebP, 250 KB max, exact size or double size)</label><input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp"><div id="prev"></div><label for="link">Link to your site</label><input type="url" id="link" placeholder="https://www.yoursite.com" autocomplete="url"><label for="alt">Banner text (optional, for accessibility)</label><input type="text" id="alt" maxlength="120" placeholder="E.g. MyApp, the privacy-first password manager"><label class="chk"><input type="checkbox" id="ok"> I accept the ad rules and the review before going live.</label><p id="err" role="alert"></p><button class="btn" id="go" type="button">Continue to payment</button></section><section class="c"><h2>Questions</h2><p>A question before ordering? Write to <a href="mailto:contact@adresse-temporaire.fr">contact@adresse-temporaire.fr</a>.</p></section>
+"""
+_i = _t.find("<main>"); _j = _t.find("<style>.pub{", _i)
+_t = _t[:_i] + _MAIN_EN + _t[_j:]
+for _a, _b in [('"Complet (3 sur 3) : votre bannière démarrera le "', '"Full (3 of 3): your banner will start on "'), ('" sur 3 : mise en ligne dès la validation."', '" of 3 taken: goes live as soon as it is approved."'),
+               ('"Format accepté : PNG, JPEG, GIF ou WebP."', '"Accepted formats: PNG, JPEG, GIF or WebP."'), ('"Image trop lourde : 250 Ko maximum."', '"Image too large: 250 KB max."'),
+               ('"Taille attendue : "', '"Expected size: "'), ('" pixels (ou "', '" pixels (or "'), ('"). Votre image fait "', '"). Your image is "'),
+               ('"Indiquez l\'adresse complète de votre site, en commençant par https://"', '"Enter the full address of your site, starting with https://"'),
+               ('"Ajoutez une image aux bonnes dimensions."', '"Add an image with the right size."'), ('"Merci d\'accepter les règles de diffusion."', '"Please accept the ad rules."'),
+               ('"Continuer vers le paiement"', '"Continue to payment"'), ('"Envoi impossible pour le moment. Réessayez dans quelques minutes."', '"Sending is not possible right now. Try again in a few minutes."')]:
+    _t = _t.replace(_a, _b)
+_t = _t.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1) if 'name="robots"' not in _t else _t
+open(os.path.join(ROOT, "jet/advertise.html"), "w").write(_t)
+
+# 2 déc 2026 (Jeremy : « la langue quand on choisit, c'est joli ») : bouton de langue en pastille avec drapeau, sur les deux sites
+_LNG_CSS = '<style>.nav a.lng{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid #dde2ec;border-radius:999px;background:#fff;font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;color:#16213b}.nav a.lng:hover{border-color:#2852b8;color:#2852b8}.nav a.lng{white-space:nowrap;flex:none}@media(max-width:400px){.nav a.lng{padding:4px 8px;font-size:15px}.nav a.lng .lt{display:none}}</style>'
+for _d, _s, _fs in os.walk(ROOT):
+    if "/.git" in _d: continue
+    for _f in _fs:
+        if not _f.endswith(".html"): continue
+        _pp = os.path.join(_d, _f); _t = open(_pp, encoding="utf-8").read(); _o = _t
+        _t = _t.replace('hreflang="en" lang="en">EN</a>', 'hreflang="en" lang="en" title="English version">🇬🇧<span class="lt"> EN</span></a>').replace('hreflang="fr" lang="fr">FR</a>', 'hreflang="fr" lang="fr" title="Version française">🇫🇷<span class="lt"> FR</span></a>')
+        _t = _t.replace('<a class="lng" href="/en/"', '<a class="lng" href="https://jetboxmail.com/?src=adresse-temporaire"')
+        if _t != _o and "nav a.lng{" not in _t: _t = _t.replace("</head>", _LNG_CSS + "</head>", 1)
+        if _t != _o: open(_pp, "w", encoding="utf-8").write(_t)
+# Lien Telegram (ou autre) avec ?a= ouvert sur jetboxmail.com par un téléphone en français : on bascule sur adresse-temporaire.fr,
+# comme le site français le fait déjà dans l'autre sens (sauf si la personne a choisi l'anglais elle-même).
+_p = os.path.join(ROOT, "jet/index.html"); _h = open(_p).read()
+_a = 'Array.prototype.forEach.call(document.querySelectorAll("a.lng")'
+if 'location.hostname==="jetboxmail.com"' not in _h:
+    assert _a in _h
+    _h = _h.replace(_a, 'if(location.hostname==="jetboxmail.com"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="en"&&/^fr/i.test(navigator.language||"")){location.replace("https://adresse-temporaire.fr/"+location.search);return}' + _a, 1)
+    open(_p, "w").write(_h)
