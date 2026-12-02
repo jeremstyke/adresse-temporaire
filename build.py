@@ -251,11 +251,11 @@ article.art th{background:#eef1f7}
 # 2 déc 2026 (Jeremy) : bannières Adsterra, codes tels quels. 468x60 réduite sur petit écran.
 def _pub(k, w_, h_):
     return (f'<div class="atpub" style="text-align:center;margin:18px auto;overflow:hidden"><p style="margin:0 0 4px;font-size:12px;color:#6b7280">Publicité</p>'
-            f'<div class="atpub{w_}" style="display:inline-block;width:{w_}px;height:{h_}px"><script type="text/javascript">atOptions = {{\'key\' : \'{k}\',\'format\' : \'iframe\',\'height\' : {h_},\'width\' : {w_},\'params\' : {{}}}};</script>'
+            f'<div class="atpub{w_}" style="display:block;width:{w_}px;height:{h_}px"><script type="text/javascript">atOptions = {{\'key\' : \'{k}\',\'format\' : \'iframe\',\'height\' : {h_},\'width\' : {w_},\'params\' : {{}}}};</script>'
             f'<script data-cfasync="false" src="https://bauval.org/22/{k}"></script></div></div>')
 AD300 = _pub("794a2490a97f6888822d76f2185d0bb4", 300, 250)
 AD468 = _pub("f179e49331aae78f4993c6444630cc0b", 468, 60)
-ADCSS = '<style>@media(max-width:500px){.atpub468{transform:scale(.74);transform-origin:center top;margin-bottom:-16px}}</style>'
+ADCSS = '<style>.atpub300{margin:0 auto}.atpub468{position:relative;left:50%;transform:translateX(-50%);transform-origin:center top}@media(max-width:520px){.atpub468{transform:translateX(-50%) scale(.7);margin-bottom:-18px}}</style>'
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
