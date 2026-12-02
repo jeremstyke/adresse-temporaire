@@ -1081,6 +1081,7 @@ main.home .boxh{gap:10px;flex-wrap:wrap}
 def _ico(d):
     return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'
 _OUTILS = [
+ ("o-alias", "button", _ico('<circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/>'), "Alias anonyme", "Une 2e adresse qui cache le nom de la boîte."),
  ("o-prive", "button", _ico('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), "Adresse privée", "Vous seul lisez vos messages. Gratuit."),
  ("o-alerte", "button", _ico('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>'), "Alertes", "Prévenu dès qu'un e-mail arrive."),
  ("o-tg", "a", _ico('<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/>'), "Telegram", "Vos codes directement dans Telegram."),
@@ -1165,3 +1166,57 @@ if "_SIMPLE_" not in _h and "simple-v2" not in _h:
     _h = _h.replace("</head>", _SIMPLE_CSS.replace("<style>", "<style>/*simple-v2*/", 1) + "</head>", 1)
     _k = _h.rfind("</body>"); _h = _h[:_k] + _SIMPLE_JS + _h[_k:]
     open(_p, "w").write(_h)
+
+
+# 2 déc 2026 (Jeremy, comme Yopmail) : écrire d'une boîte à l'autre, répondre à un mail reçu, alias anonyme.
+_COMP_HTML = '<div id="comp" hidden><div class="vh"><b id="ct">Nouveau message</b><button class="btn ghost" id="cx" type="button">Annuler</button></div><label class="cf">À<input id="cto" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nom@adresse-temporaire.fr"></label><label class="cf">Objet<input id="csub" maxlength="200"></label><textarea id="ctxt" rows="7" maxlength="5000" placeholder="Votre message"></textarea><p class="cn" id="cnote"></p><button class="btn" id="csend" type="button">Envoyer</button><p class="cm" id="cmsg" role="status"></p></div>'
+_COMP_CSS = """<style>
+#comp{border-top:1px solid #dde2ec;padding:16px 22px 22px}
+#comp .vh b{font-size:18px;align-self:center}
+#comp .cf{display:block;font-size:13px;color:#4a5672;margin:0 0 10px}
+#comp .cf input,#comp textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border:1px solid #dde2ec;border-radius:10px;font:16px/1.4 inherit;font-family:inherit;background:#fff;color:#16213b}
+#comp input[readonly]{background:#f3f5fa;color:#4a5672}
+#comp textarea{resize:vertical;min-height:140px}
+#comp .cn{font-size:13px;color:#4a5672;margin:8px 0 12px}
+#comp #csend{width:100%;padding:13px;font-size:16px}
+#comp .cm{margin:10px 0 0;font-weight:600;color:#2852b8;text-align:center}
+.vh .vhb{display:flex;gap:8px;flex-wrap:wrap}
+</style>"""
+_COMP_JS = r"""var cmode=null,_cv=closeView;closeView=function(){var c=$("comp");if(c)c.hidden=true;_cv()};
+function comp(m){cmode=m;$("listwrap").style.display="none";$("view").classList.remove("on");$("comp").hidden=false;$("cmsg").textContent="";$("ctxt").value="";
+if(m){var ext=!/@(adresse-temporaire\.fr|jetboxmail\.com)>?\s*$/i.test(m.from||"");$("ct").textContent="Répondre";$("cto").value=m.from||"";$("cto").readOnly=true;$("csub").value=/^re\s*:/i.test(m.subject||"")?m.subject:"Re: "+(m.subject||"");$("csub").readOnly=true;$("cnote").textContent=ext?"Envoyé depuis "+me+"@adresse-temporaire.fr. Texte seul, 5 réponses par jour au maximum.":"Arrive directement dans sa boîte."}
+else{$("ct").textContent="Nouveau message";$("cto").value="";$("cto").readOnly=false;$("csub").value="";$("csub").readOnly=false;$("cnote").textContent="D'une boîte à l'autre : seulement vers une adresse @adresse-temporaire.fr ou @jetboxmail.com."}
+setTimeout(function(){(m?$("ctxt"):$("cto")).focus()},60);window.scrollTo({top:$("comp").getBoundingClientRect().top+scrollY-90,behavior:"smooth"})}
+function compClose(){cmode=null;closeView();render(last)}
+$("write").onclick=function(){comp(null)};
+$("reply").onclick=function(){if(cur)comp(cur)};
+$("cx").onclick=compClose;
+$("csend").onclick=function(){var t=$("ctxt").value,b=this;if(!t.trim()){$("cmsg").textContent="Écrivez un message.";return}
+b.disabled=true;var o={method:"POST",headers:{"Content-Type":"application/json"}};
+o.body=JSON.stringify(cmode?{id:cmode.id,text:t,d:DOM}:{to:$("cto").value.trim(),subject:$("csub").value,text:t,d:DOM});
+api((cmode?"/reply":"/send")+"?a="+encodeURIComponent(me),o).then(function(j){b.disabled=false;
+if(j.ok){$("cmsg").textContent="Message envoyé.";setTimeout(function(){compClose();load()},1200)}
+else $("cmsg").textContent=({dest:"Adresse refusée : seulement @adresse-temporaire.fr ou @jetboxmail.com.",addr:"Adresse invalide.",limit:"Limite atteinte, réessayez plus tard.",full:"La boîte du destinataire est pleine.",send:"Envoi impossible pour le moment.",empty:"Écrivez un message.",private:"Cette boîte est privée."})[j.error]||"Envoi impossible."})
+.catch(function(){b.disabled=false;$("cmsg").textContent="Envoi impossible."})};
+if($("o-alias"))$("o-alias").onclick=function(){var d=$("o-alias-d");d.textContent="…";api("/alias?a="+encodeURIComponent(me)).then(function(j){if(!j.alias){d.textContent="Indisponible pour cette boîte.";return}var v=j.alias+"@"+DOM;var ok=function(){d.textContent=v+" : copiée. Les messages arrivent dans cette boîte."};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){d.textContent=v});else d.textContent=v})};
+"""
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+if 'id="comp"' not in _h:
+    _h = _h.replace('<button class="link" id="refresh" type="button">', '<button class="link" id="write" type="button">Écrire</button><button class="link" id="refresh" type="button">', 1)
+    _h = _h.replace('<div class="vh"><button class="btn ghost" id="back" type="button">Retour à la boîte</button><button class="btn ghost" id="del" type="button">Supprimer</button></div>',
+                    '<div class="vh"><button class="btn ghost" id="back" type="button">Retour à la boîte</button><span class="vhb"><button class="btn" id="reply" type="button">Répondre</button><button class="btn ghost" id="del" type="button">Supprimer</button></span></div>', 1)
+    _h = _h.replace('<div id="view">', _COMP_HTML + '<div id="view">', 1)
+    _h = _h.replace('$("back").onclick=', _COMP_JS + '$("back").onclick=', 1)
+    _h = _h.replace("</head>", _COMP_CSS + "</head>", 1)
+    assert 'id="write"' in _h and 'id="reply"' in _h and "comp(null)" in _h
+    open(_p, "w").write(_h)
+
+# 2 déc 2026 (21h34, Jeremy) : plus de bannière NordVPN sur le site (accueil et guides). La page /vpn et le lien du mail de bienvenue restent.
+import re as _re5
+for _dp, _dn, _fn in os.walk(ROOT):
+    if "/.git" in _dp or "/node_modules" in _dp: continue
+    for _f in _fn:
+        if not _f.endswith(".html"): continue
+        _pp = os.path.join(_dp, _f); _t = open(_pp, encoding="utf-8").read()
+        _t2 = _re5.sub(r'<aside class="vpnb?">.*?</aside>', "", _t, flags=_re5.S)
+        if _t2 != _t: open(_pp, "w", encoding="utf-8").write(_t2)
