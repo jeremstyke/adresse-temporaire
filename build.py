@@ -1011,17 +1011,10 @@ for _f in ["index.html", "en/index.html"]:
     _p = os.path.join(ROOT, _f); _h = open(_p).read()
     if "accueil refait" not in _h:
         _h = _h.replace("</head>", "<!-- accueil refait 2 déc -->" + _HOME_CSS + "</head>", 1)
-        # ordre simple : titre, outil, bannière 468, puis le reste
+        # 2 déc 2026 (Jeremy : « pas assez haut ») : 468x60 juste sous le titre, au-dessus de l'outil ; 300x250 juste sous l'outil
         _m = _re3.search(r'<div class="pub pub468" data-pub="468">.*?</a></div>\n?', _h)
         if _m:
             _blk = _m.group(0); _h = _h.replace(_blk, "", 1)
-            _i = _h.find("\n" + "{AD300}".replace("{AD300}", "") + '<div class="pub pub300"')
-            _j = _h.find('<div class="pub pub300"')
-            if _j > 0: _h = _h[:_j] + _blk + _h[_j:]
-        # le 300x250 passe après les encarts appli, favoris, Pro et Telegram, juste avant les sections
-        _m = _re3.search(r'<div class="pub pub300" data-pub="300">.*?</a></div>\n?', _h)
-        if _m:
-            _blk = _m.group(0); _h = _h.replace(_blk, "", 1)
-            _j = _h.find('<section class="c">', _h.find('class="tgx'))
+            _j = _h.find('<div class="env">')
             if _j > 0: _h = _h[:_j] + _blk + _h[_j:]
         open(_p, "w").write(_h)
