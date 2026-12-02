@@ -273,6 +273,11 @@ AD468 = _pub("f179e49331aae78f4993c6444630cc0b", 468, 60)
 ADCSS = '<style>.atpub300,.atw{margin:0 auto}.atw{width:468px;height:60px;max-width:100%;overflow:hidden;position:relative}@media(max-width:520px){.atw{width:328px;height:42px}.atw .atpub468{position:absolute;left:0;top:0;transform:scale(.7);transform-origin:0 0}}</style>'
 # 2 déc 2026 (Jeremy) : plus aucune pub sur le site. Les codes restent au-dessus pour pouvoir les remettre.
 AD300 = AD468 = ADCSS = ""
+# 2 déc 2026 (Jeremy) : vente directe des 2 emplacements (468x60 à 5 €, 300x250 à 9 €, paiement unique pour 30 jours, Gumroad).
+# Emplacement libre = encart « Votre bannière ici » vers /annoncer.html ; bannière payée et validée = affichée par /pub.js.
+AD468 = '<div class="pub pub468" data-pub="468"><span class="pubk">Emplacement à louer</span><a class="pubv" href="/annoncer.html?src=pub468"><b>Votre bannière ici</b><span>468x60, 5 € pour 30 jours</span></a></div>'
+AD300 = '<div class="pub pub300" data-pub="300"><span class="pubk">Emplacement à louer</span><a class="pubv" href="/annoncer.html?src=pub300"><b>Votre bannière ici</b><span>300x250, 9 € pour 30 jours</span><span class="pubs">Visible par les visiteurs du site</span></a></div>'
+ADCSS = '<style>.pub{margin:18px auto;text-align:center;max-width:100%}.pubk{display:block;font-size:12px;color:#6b7280;margin:0 0 4px}.pub img{max-width:100%;height:auto;display:block;margin:0 auto}.pubv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0 auto;border:2px dashed #b9c3d6;border-radius:8px;color:#2852b8;text-decoration:none;background:#fff;font-size:13px;line-height:1.3}.pubv b{font-size:15px}.pubs{color:#6b7280;font-size:12px}.pub468 .pubv{width:468px;max-width:100%;height:60px}.pub300 .pubv{width:300px;max-width:100%;height:250px}.pubv:hover{border-color:#2852b8}</style><script defer src="/pub.js"></script>'
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
@@ -573,6 +578,56 @@ CONF_FR = '<main><h1>Politique de confidentialité</h1>\n<p class="lead">Mise à
  _C("Mentions légales", '<p>Éditeur, hébergement et règles d\'usage : voir les <a href="/mentions-legales.html">mentions légales</a>.</p>'),
 ]) + '</main>'
 w("confidentialite.html", legal(T["fr"], CONF_FR, "/confidentialite.html", "Politique de confidentialité | Adresse-Temporaire.fr").replace('<meta name="robots" content="noindex,follow">', ''))
+# 2 déc 2026 (Jeremy) : page de vente des bannières et page de validation (réservée à Jeremy, lien reçu par mail)
+_ANN_JS = r"""<script>
+(function(){
+var SB="https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/",K="sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe",GUM={"468":"https://jeremstyke.gumroad.com/l/fjaqb","300":"https://jeremstyke.gumroad.com/l/wopzpd"},DIM={"468":[468,60],"300":[300,250]};
+function rpc(n,b){return fetch(SB+n,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+var $=function(i){return document.getElementById(i)},img=null;
+rpc("tm_ad_slots").then(function(s){["468","300"].forEach(function(k){var d=s&&s[k];$("dispo"+k).textContent=d?"Occupé jusqu'au "+new Date(d).toLocaleDateString("fr-FR")+" : votre bannière démarrera ensuite.":"Libre : mise en ligne dès la validation."})}).catch(function(){});
+function slot(){var r=document.querySelector('input[name=slot]:checked');return r?r.value:"468"}
+function check(){var f=$("file").files[0];$("err").textContent="";img=null;$("prev").innerHTML="";if(!f)return;
+ if(!/^image\/(png|jpeg|gif|webp)$/.test(f.type)){$("err").textContent="Format accepté : PNG, JPEG, GIF ou WebP.";return}
+ if(f.size>250000){$("err").textContent="Image trop lourde : 250 Ko maximum.";return}
+ var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var d=DIM[slot()],ok=(im.width===d[0]&&im.height===d[1])||(im.width===2*d[0]&&im.height===2*d[1]);
+  if(!ok){$("err").textContent="Taille attendue : "+d[0]+"x"+d[1]+" pixels (ou "+2*d[0]+"x"+2*d[1]+"). Votre image fait "+im.width+"x"+im.height+".";return}
+  img=rd.result;im.style.maxWidth="100%";$("prev").appendChild(im)};im.src=rd.result};rd.readAsDataURL(f)}
+$("file").onchange=check;Array.prototype.forEach.call(document.querySelectorAll("input[name=slot]"),function(r){r.onchange=check});
+$("go").onclick=function(){var link=$("link").value.trim();$("err").textContent="";
+ if(!/^https?:\/\/\S{3,}$/.test(link)){$("err").textContent="Indiquez l'adresse complète de votre site, en commençant par https://";return}
+ if(!img){$("err").textContent="Ajoutez une image aux bonnes dimensions.";return}
+ if(!$("ok").checked){$("err").textContent="Merci d'accepter les règles de diffusion.";return}
+ var b=this;b.disabled=true;b.textContent="Envoi...";
+ rpc("tm_ad_submit",{p_slot:slot(),p_link:link,p_img:img,p_alt:$("alt").value.trim()}).then(function(id){location.href=GUM[slot()]+"?wanted=true&ad="+encodeURIComponent(id)}).catch(function(){b.disabled=false;b.textContent="Continuer vers le paiement";$("err").textContent="Envoi impossible pour le moment. Réessayez dans quelques minutes."})};
+})();
+</script>"""
+_ANN_CSS = '<style>.ann label{display:block;font-weight:600;margin:14px 0 6px}.ann input[type=url],.ann input[type=text]{width:100%;padding:10px;border:1px solid #dde2ec;border-radius:8px;font:inherit}.ann .slots{display:grid;gap:10px}.ann .slots label{font-weight:400;border:1px solid #dde2ec;border-radius:8px;padding:12px;margin:0;cursor:pointer}.ann .slots b{display:block}.ann .slots small{color:#4a5672}#err{color:#c8323a;font-weight:600;min-height:1.2em}#prev{margin:10px 0}.ann .chk{font-weight:400;display:flex;gap:8px;align-items:flex-start}</style>'
+ANN_FR = '<main><h1>Annoncer sur adresse-temporaire.fr</h1>\n<p class="lead">Louez un emplacement pour votre bannière pendant 30 jours. Paiement unique sur Gumroad, sans abonnement ni renouvellement. Un seul annonceur à la fois par emplacement.</p>\n' + "".join([
+ _C("Les emplacements", '<ul><li><b>Bannière 468x60 : 5 € pour 30 jours.</b> En haut de la page d\'accueil, au-dessus de l\'outil, et en haut des pages du blog.</li><li><b>Bannière 300x250 : 9 € pour 30 jours.</b> Sur la page d\'accueil et à la fin de chaque guide.</li></ul><p>Le site est un service français de mail jetable, lancé en novembre 2026 : son audience est encore modeste (quelques dizaines de visiteurs par jour) mais en croissance, francophone, et sensible aux sujets vie privée, sécurité et outils en ligne. Les comptes Pro ne voient pas les annonces.</p>'),
+ _C("Comment ça marche", '<ol><li>Choisissez l\'emplacement, ajoutez votre image et le lien de votre site ci-dessous.</li><li>Payez sur Gumroad (carte bancaire, PayPal).</li><li>Nous vérifions la bannière, en général sous 24 heures. Les 30 jours commencent à la mise en ligne, et vous recevez un e-mail de confirmation.</li><li>Si la bannière est refusée, vous êtes remboursé.</li></ol>'),
+ _C("Règles de diffusion", '<p>Refusés : arnaques, faux sites, contenus adultes, jeux d\'argent, crypto à rendement promis, armes, drogues, contenus illégaux ou trompeurs, liens qui redirigent ou installent quelque chose. La bannière doit être une simple image, sans son ni clignotement agressif, avec un lien vers une page qui correspond à son contenu.</p>'),
+ '<section class="c ann"><h2>Votre bannière</h2><div class="slots"><label><input type="radio" name="slot" value="468" checked> <b>468x60, 5 € pour 30 jours</b><small id="dispo468">Vérification de la disponibilité...</small></label><label><input type="radio" name="slot" value="300"> <b>300x250, 9 € pour 30 jours</b><small id="dispo300">Vérification de la disponibilité...</small></label></div>'
+ '<label for="file">Image (PNG, JPEG, GIF ou WebP, 250 Ko maximum, aux dimensions exactes ou en double)</label><input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp"><div id="prev"></div>'
+ '<label for="link">Lien de votre site</label><input type="url" id="link" placeholder="https://www.votresite.fr" autocomplete="url">'
+ '<label for="alt">Texte de la bannière (facultatif, pour l\'accessibilité)</label><input type="text" id="alt" maxlength="120" placeholder="Ex. : Mon Logiciel, l\'antivirus français">'
+ '<label class="chk"><input type="checkbox" id="ok"> J\'accepte les règles de diffusion et la vérification avant mise en ligne.</label><p id="err" role="alert"></p><button class="btn" id="go" type="button">Continuer vers le paiement</button></section>',
+ _C("Questions", '<p>Une question avant de commander ? Écrivez à <a href="mailto:contact@adresse-temporaire.fr">contact@adresse-temporaire.fr</a>.</p>'),
+]) + '</main>'
+w("annoncer.html", legal(T["fr"], ANN_FR, "/annoncer.html", "Annoncer sur adresse-temporaire.fr : bannières 468x60 et 300x250").replace('<meta name="robots" content="noindex,follow">', '').replace("</head>", _ANN_CSS + "</head>", 1).replace("</body>", _ANN_JS + "</body>", 1))
+_VAL_JS = r"""<script>
+(function(){
+var SB="https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/",K="sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe",q=new URLSearchParams(location.search),id=q.get("id"),k=q.get("k"),$=function(i){return document.getElementById(i)};
+function rpc(n,b){return fetch(SB+n,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+rpc("tm_ad_preview",{p_id:id,p_key:k}).then(function(a){if(!a){$("st").textContent="Bannière introuvable.";return}
+ var im=new Image();im.src=a.img;im.style.maxWidth="100%";$("pv").appendChild(im);
+ $("inf").textContent="Emplacement "+a.slot+" ; lien : "+a.link+" ; acheteur : "+(a.email||"?")+" ; statut : "+a.status+" ; mois payés : "+a.months;
+ $("bt").hidden=a.status==="draft"}).catch(function(){$("st").textContent="Erreur de chargement."});
+function go(ok){rpc("tm_ad_approve",{p_id:id,p_key:k,p_ok:ok}).then(function(r){$("st").textContent=r==="live"?"Bannière validée : elle est en ligne (ou démarrera à la fin de la précédente). L'annonceur a reçu un e-mail.":r==="refused"?"Bannière refusée. Pense à rembourser la vente sur Gumroad.":"Réponse : "+r;$("bt").hidden=true})}
+$("yes").onclick=function(){go(true)};$("no").onclick=function(){go(false)};
+})();
+</script>"""
+VAL_FR = '<main><h1>Validation d\'une bannière</h1><section class="c"><div id="pv"></div><p id="inf"></p><p id="bt" hidden><button class="btn" id="yes" type="button">Valider et mettre en ligne</button> <button class="btn ghost" id="no" type="button">Refuser</button></p><p id="st" role="status"></p></section></main>'
+w("annonce-valider.html", legal(T["fr"], VAL_FR, "/annonce-valider.html", "Validation d'une bannière").replace("</body>", _VAL_JS + "</body>", 1))
 # ---------------- VERSION ANGLAISE (/en/) : la page d'accueil et les mentions, sans les guides (en français) ----------------
 GUM_EN = "https://jeremstyke.gumroad.com/l/jssxfa"  # offre Premium en anglais, 2,99 dollars par mois
 EN_REPL = [
@@ -791,7 +846,7 @@ w("blog/rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><ch
 
 # sitemap complet
 today = datetime.date.today().isoformat()
-urls = [(SITE + "/", today, "1.0"), (SITE + "/en/", today, "0.8"), (SITE + "/blog/", today, "0.8")] + [(f'{SITE}/blog/{a["slug"]}/', a["date"], "0.7") for a in arts] + [(SITE + "/mentions-legales.html", today, "0.2"), (SITE + "/confidentialite.html", today, "0.3")]
+urls = [(SITE + "/", today, "1.0"), (SITE + "/en/", today, "0.8"), (SITE + "/blog/", today, "0.8")] + [(f'{SITE}/blog/{a["slug"]}/', a["date"], "0.7") for a in arts] + [(SITE + "/mentions-legales.html", today, "0.2"), (SITE + "/confidentialite.html", today, "0.3"), (SITE + "/annoncer.html", today, "0.3")]
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in urls) + "</urlset>\n")
 w("404.html", head(T["fr"], "Page introuvable | Adresse-Temporaire.fr", "Page introuvable", SITE + "/", "", "", '<meta name="robots" content="noindex">') + btop() + '<main><h1>Cette page n\'existe pas.</h1><p class="lead">Elle a peut-être été déplacée. Votre adresse mail jetable vous attend sur la page d\'accueil.</p><p><a class="btn" style="display:inline-block;text-decoration:none" href="/">Aller à l\'accueil</a></p></main>' + bfoot())
 print("blog ok", len(arts))
@@ -919,3 +974,10 @@ for _d, _s, _fs in os.walk(ROOT):
             _p = os.path.join(_d, _f); _h = open(_p).read()
             _a = '<a href="/mentions-legales.html">Mentions légales et confidentialité</a>'
             if _a in _h: open(_p, "w").write(_h.replace(_a, '<a href="/mentions-legales.html">Mentions légales</a> <a href="/confidentialite.html">Confidentialité</a>'))
+
+# 2 déc 2026 : pas d'encart publicitaire sur les pages légales, de vente et de validation
+import re as _re3
+for _f in ["annoncer.html", "annonce-valider.html", "mentions-legales.html", "confidentialite.html"]:
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    _h = _re3.sub(r'<div class="pub pub(468|300)" data-pub="\1">.*?</a></div>', "", _h)
+    open(_p, "w").write(_h)
