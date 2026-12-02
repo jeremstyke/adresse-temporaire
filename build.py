@@ -514,7 +514,11 @@ def legal(t, body, path, title):
     canon = SITE + path
     return head(t, title, title, canon, SITE + "/mentions-legales.html", SITE + "/en/legal.html", '<meta name="robots" content="noindex,follow">') + topbar(t, t["other"]) + body + foot(t) + "</body></html>"
 
+AT_POP = '<script data-cfasync="false" src="https://abscloud.org/1/3793526e43ddff8feb2b6446bebaecf7"></script>'  # 2 déc 2026 : code Adsterra donné par Jeremy
+
 def w(p, s):
+    if p.endswith(".html") and not p.startswith("jet/") and "</body>" in s and 'http-equiv="refresh"' not in s and AT_POP not in s:
+        s = s.replace("</body>", AT_POP + "</body>", 1)
     p = os.path.join(ROOT, p); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
