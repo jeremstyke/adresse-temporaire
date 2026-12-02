@@ -15,11 +15,11 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible{out
 @media(min-width:1100px){.wrap:has(>main.home){max-width:1160px}
 main.home{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);column-gap:48px;align-items:start}main.home #addr{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main.home>*{grid-column:1/-1}
-main.home>h1{grid-column:1;grid-row:1;font-size:clamp(40px,4vw,56px)}main.home>.lead{grid-column:1;grid-row:2}
-main.home>.atpub:has(.atw){grid-column:1;grid-row:3;margin-left:0}main.home>.atpub:has(.atw) .atw{margin:0}main.home>.atpub:has(.atw) p{text-align:left}
-main.home>.env{grid-column:2;grid-row:1/span 8;margin-top:8px}
-main.home>.atpub:has(.atpub300),main.home>aside.tgx{grid-column:1}
-main.home>aside.tgx{margin-bottom:12px}
+main.home>h1{grid-column:1;grid-row:1;font-size:clamp(36px,3.3vw,50px)}main.home>.lead{grid-column:1;grid-row:2}
+main.home>.atpub:has(.atw){grid-row:7;margin:28px auto 0}
+main.home>.env{grid-column:2;grid-row:1/span 4;margin-top:8px;align-self:start}
+main.home>.atpub:has(.atpub300){grid-column:2;grid-row:5/span 2;margin:6px auto 0;align-self:start}
+main.home>aside.tgx{grid-column:1;margin:0 0 12px}main.home>aside.app{grid-row:3;margin-top:22px}main.home>aside.fav{grid-row:4}main.home>aside.tgx:not(.app):not(.fav){grid-row:5;align-self:start}
 main.home>section.c{max-width:860px;width:100%;margin-left:auto;margin-right:auto}}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
 .brand{font:700 18px "Familjen Grotesk",sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
