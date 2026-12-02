@@ -1000,7 +1000,7 @@ main.home .doms{justify-content:center;text-align:center}main.home .doms small{w
 main.home .keep,main.home #keep{text-align:center}
 /* encarts appli, favoris, Pro, Telegram : de simples boutons discrets sur une ligne */
 main.home>aside.tgx{grid-column:auto!important;display:block;background:none;border:0;padding:0;margin:14px 0 0!important;text-align:center}
-main.home>aside.tgx>div{display:none}
+main.home>aside.tgx{display:flex!important;flex-direction:column-reverse;align-items:stretch;gap:6px}main.home>aside.tgx>div>b,main.home>aside.tgx>div>p:not(.sm){display:none}main.home>aside.tgx p.sm{margin:0;font-size:13px;color:#4a5672;text-align:center}main.home>aside.tgx p.sm:empty{display:none}
 main.home>aside.tgx .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:8px 10px;margin:0;font-size:14px;font-weight:600;border-radius:10px;background:#fff;color:#16213b;border:1px solid #dde2ec;box-shadow:none}
 main.home>aside.tgx .btn:hover{border-color:#2852b8;color:#2852b8}
 main.home>section.c{margin:40px auto 0;width:100%}main.home details.pli{width:100%}
