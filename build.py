@@ -1420,13 +1420,13 @@ for _d, _s, _fs in os.walk(ROOT):
         _t = _t.replace('<a class="lng" href="/en/"', '<a class="lng" href="https://jetboxmail.com/?src=adresse-temporaire"')
         if _t != _o and "nav a.lng{" not in _t: _t = _t.replace("</head>", _LNG_CSS + "</head>", 1)
         if _t != _o: open(_pp, "w", encoding="utf-8").write(_t)
-# Lien Telegram (ou autre) avec ?a= ouvert sur jetboxmail.com par un téléphone en français : on bascule sur adresse-temporaire.fr,
+# 2 déc 2026 (Jeremy) : tout navigateur en français qui ouvre l'accueil de jetboxmail.com (fiche Chrome, Telegram, lien) bascule sur adresse-temporaire.fr,
 # comme le site français le fait déjà dans l'autre sens (sauf si la personne a choisi l'anglais elle-même).
 _p = os.path.join(ROOT, "jet/index.html"); _h = open(_p).read()
 _a = 'Array.prototype.forEach.call(document.querySelectorAll("a.lng")'
 if 'location.hostname==="jetboxmail.com"' not in _h:
     assert _a in _h
-    _h = _h.replace(_a, 'if(location.hostname==="jetboxmail.com"&&location.pathname==="/"&&/[?&]a=/.test(location.search)&&lg("at_lang")!=="en"&&/^fr/i.test(navigator.language||"")){location.replace("https://adresse-temporaire.fr/"+location.search);return}' + _a, 1)
+    _h = _h.replace(_a, 'if(/[?&]src=adresse-temporaire/.test(location.search))ls("at_lang","en");if(location.hostname==="jetboxmail.com"&&location.pathname==="/"&&lg("at_lang")!=="en"&&/^fr/i.test(navigator.language||"")){location.replace("https://adresse-temporaire.fr/"+location.search);return}' + _a, 1)
     open(_p, "w").write(_h)
 
 # 2 déc 2026 : mêmes emplacements de pub sur les guides anglais que sur les guides français (468x60 en haut, 300x250 à la fin)
