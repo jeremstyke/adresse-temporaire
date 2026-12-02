@@ -44,22 +44,25 @@
   var noel = Date.now() < new Date("2027-01-01T00:00:00+01:00").getTime();
   // 2 déc 2026 (Jeremy) : expliquer à quoi servent les annonces
   var st3 = document.createElement("style"); st3.textContent = ".pubf{font-size:11px;color:#8a93a8;text-align:center;margin:6px auto 14px;max-width:468px;line-height:1.4}"; document.head.appendChild(st3);
+  // 2 déc 2026 (Jeremy) : quand un emplacement montre une bannière, l'autre montre « Votre bannière ici » (vide, à acheter), et ils alternent.
   function tourne(par){
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pub]"), function(el, n){
+    var els = Array.prototype.slice.call(document.querySelectorAll("[data-pub]")), t = 0;
+    var etats = els.map(function(el){
       if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("pubf")) el.insertAdjacentHTML("afterend", '<p class="pubf">Les annonces financent le site et nous aident à acheter de nouveaux domaines.</p>');
-      var slot = el.getAttribute("data-pub"), vide = el.innerHTML;
-      var tour = (par[slot] || []).concat(noel ? ["nord", "qoaq", null] : ["nord", null]);
-      var i = (Math.floor(Math.random() * tour.length) + n) % tour.length;
-      function montre(){
-        var a = tour[i];
-        if (!a) { el.innerHTML = vide; return; }
-        if (a === "nord") { el.innerHTML = '<span class="pubk">Annonce partenaire</span>'; el.appendChild(nord(slot)); return; }
-        if (a === "qoaq") { el.innerHTML = '<span class="pubk">Nos autres sites</span>'; el.appendChild(qoaq(slot)); return; }
-        el.innerHTML = '<span class="pubk">Annonce</span>'; el.appendChild(lien(a)); vue(a.id);
-      }
-      montre();
-      setInterval(function(){ if (document.hidden) return; i = (i + 1) % tour.length; montre(); }, 8000);
+      var slot = el.getAttribute("data-pub"), tour = (par[slot] || []).concat(noel ? ["nord", "qoaq"] : ["nord"]);
+      return { el: el, slot: slot, vide: el.innerHTML, tour: tour, i: Math.floor(Math.random() * tour.length) };
     });
+    function montre(e, plein){
+      var el = e.el;
+      if (!plein) { el.innerHTML = e.vide; return; }
+      var a = e.tour[e.i]; e.i = (e.i + 1) % e.tour.length;
+      if (a === "nord") { el.innerHTML = '<span class="pubk">Annonce partenaire</span>'; el.appendChild(nord(e.slot)); return; }
+      if (a === "qoaq") { el.innerHTML = '<span class="pubk">Nos autres sites</span>'; el.appendChild(qoaq(e.slot)); return; }
+      el.innerHTML = '<span class="pubk">Annonce</span>'; el.appendChild(lien(a)); vue(a.id);
+    }
+    function pas(){ etats.forEach(function(e, n){ montre(e, (t + n) % 2 === 0); }); t++; }
+    pas();
+    setInterval(function(){ if (!document.hidden) pas(); }, 8000);
   }
   rpc("tm_ad_active").then(function(ads){
     var par = {}; (ads || []).forEach(function(a){ (par[a.slot] = par[a.slot] || []).push(a); });
