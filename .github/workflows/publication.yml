@@ -1,0 +1,23 @@
+name: Publication programmée
+# 2 déc 2026 : reconstruit le site chaque matin de semaine pour publier les guides dont la date est arrivée (articles_dec2026.py).
+on:
+  schedule:
+    - cron: '5 5 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire
+        run: |
+          python3 build.py
+          rm -rf __pycache__
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Publication programmée du $(date +%F)" && git push)

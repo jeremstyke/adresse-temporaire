@@ -3,12 +3,12 @@ Règles : la tâche automatique prend la PREMIÈRE ligne « - [ ] », écrit le 
 
 ## Faciles (à publier en premier)
 Note du 2 déc 2026 : le Premium n'existe plus depuis le 30 nov 2026 (tout est gratuit). Ignore toute mention de Premium dans les lignes ci-dessous : compte gratuit = 1 adresse réservée et privée, messages gardés 24 h ; sans compte, 1 heure ; pièces jointes jamais gardées.
-- [ ] mail-jetable-essai-gratuit | mail jetable essai gratuit / adresse mail pour essai gratuit | tester un service sans recevoir de relances commerciales, penser à résilier avant la fin de l'essai, jamais pour un abonnement payant qu'on garde
-- [ ] mail-jetable-jeu-concours | mail jetable jeu concours | participer sans finir sur des listes de diffusion, limite : il faut une vraie adresse pour être prévenu si on gagne
+- [x] mail-jetable-essai-gratuit (écrit le 2 déc 2026, programmé dans articles_dec2026.py) | mail jetable essai gratuit / adresse mail pour essai gratuit | tester un service sans recevoir de relances commerciales, penser à résilier avant la fin de l'essai, jamais pour un abonnement payant qu'on garde
+- [x] mail-jetable-jeu-concours (écrit le 2 déc 2026, programmé dans articles_dec2026.py) | mail jetable jeu concours | participer sans finir sur des listes de diffusion, limite : il faut une vraie adresse pour être prévenu si on gagne
 - [ ] adresse-mail-temporaire-gmail | adresse mail temporaire gmail (590, SD 15) / adresse mail jetable gmail (140, SD 18) | ce que Gmail permet (alias +, points) et ne permet pas, quand préférer une vraie adresse temporaire ; lien vers /blog/mail-jetable-gmail/
 - [x] mail-jetable-avec-piece-jointe | mail jetable avec pièce jointe / mail jetable pièce jointe | recevoir un fichier sur une adresse temporaire : limites, prudence, Premium (pièces jointes gardées jusqu'à 10 Mo)
-- [ ] adresse-mail-temporaire-longue-duree | adresse mail temporaire 1 mois / mail jetable durable / mail jetable 24h | quelle durée choisir, garder une adresse plusieurs semaines (compte gratuit 24 h, Premium 30 jours)
-- [ ] generateur-mail-jetable | générateur mail jetable / générer adresse mail temporaire (30, SD 6) | comment fonctionne un générateur, nom aléatoire ou personnalisé
+- [x] adresse-mail-temporaire-longue-duree (écrit le 2 déc 2026, programmé dans articles_dec2026.py) | adresse mail temporaire 1 mois / mail jetable durable / mail jetable 24h | quelle durée choisir, garder une adresse plusieurs semaines (compte gratuit 24 h, Premium 30 jours)
+- [x] generateur-mail-jetable (écrit le 2 déc 2026, programmé dans articles_dec2026.py) | générateur mail jetable / générer adresse mail temporaire (30, SD 6) | comment fonctionne un générateur, nom aléatoire ou personnalisé
 - [ ] adresse-mail-temporaire-personnalisee | adresse mail temporaire personnalisée | choisir son nom, risques d'un nom simple, réserver son adresse
 - [x] mail-jetable-gratuit-sans-inscription | mail jetable gratuit (40, SD 15) / adresse mail temporaire gratuite (140, SD 29) | ce qui est vraiment gratuit, ce qui est payant ailleurs et pourquoi (publié le 2 déc)
 - [ ] transferer-mail-jetable-boite-principale | transférer un mail jetable vers sa boîte | adresses jetables qui transfèrent vs alias, Premium (transfert ou alerte)
@@ -23,3 +23,5 @@ Note du 2 déc 2026 : le Premium n'existe plus depuis le 30 nov 2026 (tout est g
 
 ## Têtes de requêtes (travaillées par l'accueil, pas par un guide)
 e mail jetable (22 200, SD 35), mail jetable (18 100, SD 34), adresse mail jetable (9 900, SD 40), adresse mail temporaire (5 400, SD 32), adresse e mail jetable (1 300, SD 29), boîte mail jetable (390, SD 39).
+
+- [x] alternative-yopmail | yopmail alternatives (170, SD 13), alternative à yopmail, comme yopmail | écrit le 2 déc 2026, programmé le 3 déc

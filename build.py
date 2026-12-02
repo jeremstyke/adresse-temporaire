@@ -430,6 +430,13 @@ window.addEventListener("focus",function(){if(tok)refresh()});
 """
 
 from articles import ARTICLES, CTA
+# 2 déc 2026 : guides programmés, publiés un par jour ouvré (date passée, heure de Paris). Le workflow quotidien reconstruit le site.
+from articles_dec2026 import DEC2026
+from zoneinfo import ZoneInfo as _ZI
+import datetime as _dtp
+_AUJ = os.environ.get("AT_TODAY") or _dtp.datetime.now(_ZI("Europe/Paris")).date().isoformat()
+ARTICLES += [a for a in DEC2026 if a["slug"] not in {x["slug"] for x in ARTICLES}]
+ARTICLES[:] = [a for a in ARTICLES if a["date"] <= _AUJ]
 import re as _re
 MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]
 def stamp(d):
