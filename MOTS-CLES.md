@@ -26,4 +26,4 @@ e mail jetable (22 200, SD 35), mail jetable (18 100, SD 34), adresse mail jetab
 
 - [x] alternative-yopmail | yopmail alternatives (170, SD 13), alternative à yopmail, comme yopmail | écrit le 2 déc 2026, programmé le 3 déc
 
-2 déc 2026 : guides écrits d'avance et programmés (articles_dec2026b.py), un par jour ouvré du 10 au 24 déc, dont 2 nouveaux sujets : recevoir-code-verification-sans-donner-son-mail et proteger-son-adresse-mail.
+2 déc 2026 : guides écrits d'avance et programmés (articles_dec2026b.py), un par jour ouvré du 10 au 24 déc (puis 3 publiés le 2 déc à la demande de Jeremy et le reste resserré jusqu au 21 déc), dont 2 nouveaux sujets : recevoir-code-verification-sans-donner-son-mail et proteger-son-adresse-mail.

@@ -11,7 +11,7 @@ DEC2026 = [
 "slug": "alternative-yopmail",
 "title": "Alternative à Yopmail : quand et pourquoi changer de mail jetable",
 "desc": "Yopmail refusé par un site, boîte publique, adresse déjà utilisée ? Les bonnes raisons de chercher une alternative à Yopmail et ce qu'il faut comparer.",
-"date": "2026-12-03",
+"date": "2026-12-02",
 "cat": "Comparatifs",
 "body": """
 <p>Vous cherchez une <strong>alternative à Yopmail</strong> parce qu'un site refuse votre adresse, parce que vous voulez une boîte un peu plus privée, ou simplement pour avoir une solution de secours ? Yopmail est le mail jetable le plus connu en France, et c'est justement ce qui pose parfois problème. Voici ce qu'il faut savoir pour choisir un autre service sans perdre en simplicité.</p>
@@ -68,7 +68,7 @@ DEC2026 = [
 "slug": "mail-jetable-essai-gratuit",
 "title": "Mail jetable pour un essai gratuit : tester sans subir les relances",
 "desc": "Utiliser un mail jetable pour un essai gratuit : éviter les relances commerciales, ne pas oublier de résilier, et les cas où il vaut mieux donner votre vraie adresse.",
-"date": "2026-12-04",
+"date": "2026-12-03",
 "cat": "Guides pratiques",
 "body": """
 <p>Un <strong>mail jetable pour un essai gratuit</strong> permet de tester un logiciel, une application ou un service en ligne sans recevoir ensuite des semaines de relances commerciales. C'est un usage très courant et parfaitement légitime, à condition de bien comprendre ce qui se passe à la fin de l'essai.</p>
@@ -122,7 +122,7 @@ DEC2026 = [
 "slug": "mail-jetable-jeu-concours",
 "title": "Mail jetable pour un jeu concours : jouer sans finir dans les listes de pub",
 "desc": "Participer à un jeu concours avec un mail jetable : protéger votre boîte des listes publicitaires, sans rater l'annonce si vous gagnez. Nos conseils.",
-"date": "2026-12-07",
+"date": "2026-12-04",
 "cat": "Guides pratiques",
 "body": """
 <p>Utiliser un <strong>mail jetable pour un jeu concours</strong> est tentant : beaucoup de concours servent surtout à collecter des adresses e-mail pour envoyer de la publicité. Mais il y a un piège évident : si vous gagnez, il faut bien que l'organisateur puisse vous prévenir. Voici comment trouver le bon équilibre.</p>
@@ -178,7 +178,7 @@ DEC2026 = [
 "slug": "adresse-mail-temporaire-longue-duree",
 "title": "Adresse mail temporaire longue durée : 1 heure, 24 h ou plus ?",
 "desc": "Combien de temps garder une adresse mail temporaire ? Une heure, 24 heures ou un mois : quelle durée choisir selon votre usage, et les solutions pour aller plus loin.",
-"date": "2026-12-08",
+"date": "2026-12-07",
 "cat": "Les bases",
 "body": """
 <p>Une <strong>adresse mail temporaire longue durée</strong>, est-ce que ça existe vraiment ? Par définition, un mail jetable est fait pour disparaître. Mais entre une adresse qui s'efface en dix minutes et une boîte que vous gardez des semaines, il y a de vraies différences. Voici comment choisir la bonne durée selon ce que vous voulez faire.</p>
@@ -231,7 +231,7 @@ DEC2026 = [
 "slug": "generateur-mail-jetable",
 "title": "Générateur de mail jetable : comment créer une adresse temporaire",
 "desc": "Comment fonctionne un générateur de mail jetable, nom aléatoire ou personnalisé, et comment générer une adresse mail temporaire sûre en quelques secondes.",
-"date": "2026-12-09",
+"date": "2026-12-08",
 "cat": "Mode d'emploi",
 "body": """
 <p>Un <strong>générateur de mail jetable</strong> crée pour vous, en un clic, une adresse e-mail qui fonctionne tout de suite et disparaît ensuite. Pas de formulaire, pas de mot de passe : vous copiez l'adresse, vous l'utilisez, et les messages arrivent sur la page. Voici comment cela marche, et comment bien choisir le nom de votre adresse.</p>
