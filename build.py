@@ -1437,3 +1437,7 @@ for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet", "guides")):
         _t = _t[:_i + 5] + ADCSS + AD468_EN + _t[_i + 5:]
         if '<div class="rel">' in _t: _t = _t.replace('<div class="rel">', AD300_EN + '<div class="rel">', 1)
         open(_pp, "w").write(_t)
+
+# 2 déc 2026 : retour après l'achat du Pro (Gumroad pawfws, un seul produit pour les deux sites) : la page /pro.html renvoie
+# vers le bon site selon la langue du navigateur (français : adresse-temporaire.fr, sinon jetboxmail.com), compte ouvert.
+open(os.path.join(ROOT, "pro.html"), "w").write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pro activé</title><script>(function(){var fr=/^fr/i.test(navigator.language||"");location.replace(fr?"https://adresse-temporaire.fr/?pro=1":"https://jetboxmail.com/?pro=1")})()</script></head><body style="font-family:Arial,sans-serif;text-align:center;padding:40px"><p>Pro activé / Pro is active.</p><p><a href="https://adresse-temporaire.fr/">adresse-temporaire.fr</a> &middot; <a href="https://jetboxmail.com/">jetboxmail.com</a></p></body></html>')

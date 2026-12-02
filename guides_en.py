@@ -246,3 +246,7 @@ GUIDES_EN = [
 <p>You can type the same name again, but without an account anyone else could do the same. Reserve it with a free account if you want to be the only one who can read it.</p>
 """},
 ]
+
+# 10 guides written and published on Dec 2, 2026 (Jeremy)
+from guides_en_dec import GUIDES_EN_DEC
+GUIDES_EN += GUIDES_EN_DEC
