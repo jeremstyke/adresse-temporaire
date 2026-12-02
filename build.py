@@ -875,3 +875,22 @@ _p = os.path.join(ROOT, "mentions-legales.html"); _h = open(_p).read()
 _a = "Pour supprimer votre compte"; assert _a in _h
 _h = _h.replace(_a, "Le paiement du Pro est géré par Gumroad (Gumroad, Inc., États-Unis), qui nous transmet uniquement l'e-mail d'achat ; c'est un paiement unique, sans abonnement ni renouvellement. " + _a, 1)
 open(_p, "w").write(_h)
+
+# 2 déc 2026 (Jeremy) : mail de bienvenue immédiat dans chaque nouvelle boîte (la page française envoie l'adresse à /new)
+# et pas de pub pour les comptes Pro : les encarts partenaires (NordVPN, futures pubs .pub) sont masqués quand le compte est Pro.
+_PRO_HEAD = '<script>try{if(localStorage.getItem("at_pro")==="1")document.documentElement.classList.add("pro")}catch(e){}</script><style>html.pro aside.vpn,html.pro aside.vpnb,html.pro .pub,html.pro aside.pro1{display:none!important}</style>'
+for _d, _s, _fs in os.walk(ROOT):
+    if "/.git" in _d or os.sep + "jet" in _d: continue
+    for _f in _fs:
+        if not _f.endswith(".html"): continue
+        _p = os.path.join(_d, _f); _h = open(_p).read()
+        if 'http-equiv="refresh"' in _h or "</head>" not in _h or 'localStorage.getItem("at_pro")' in _h: continue
+        _h = _h.replace("</head>", _PRO_HEAD + "</head>", 1)
+        if _f == "index.html" and _d in (ROOT, os.path.join(ROOT, "en")):
+            _a = 'function ping(){try{fetch(API+"/new",{method:"POST"})}catch(e){}}'
+            assert _a in _h, _p
+            if _d == ROOT: _h = _h.replace(_a, 'function ping(){try{fetch(API+"/new?a="+encodeURIComponent(me),{method:"POST"})}catch(e){}}')
+            _a = "function setAcct(a){"
+            assert _a in _h, _p
+            _h = _h.replace(_a, _a + 'try{localStorage.setItem("at_pro",a&&a.premium?"1":"0")}catch(e){}document.documentElement.classList.toggle("pro",!!(a&&a.premium));', 1)
+        open(_p, "w").write(_h)
