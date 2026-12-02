@@ -527,6 +527,9 @@ AT_POP = ('<script>(function(){var K="at_pop",J=864e5;try{var t=+localStorage.ge
           'var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="https://abscloud.org/1/3793526e43ddff8feb2b6446bebaecf7";document.body.appendChild(s)})();</script>')  # 2 déc 2026 : code Adsterra donné par Jeremy
 
 def w(p, s):
+    # 2 déc 2026 (Jeremy) : de la pub sur toutes les pages. Les pages sans bannière (mentions, 404...) reçoivent la 300x250 en bas.
+    if p.endswith(".html") and not p.startswith("jet/") and 'http-equiv="refresh"' not in s and "bauval.org" not in s and "</main>" in s:
+        i = s.rfind("</main>"); s = s[:i] + ADCSS + AD300 + s[i:]
     # 2 déc 13h09 : popunder retiré à la demande de Jeremy (code gardé, remettre True pour le réactiver)
     if False and p.endswith(".html") and not p.startswith("jet/") and "</body>" in s and 'http-equiv="refresh"' not in s and AT_POP not in s:
         i = s.rfind("</body>"); s = s[:i] + AT_POP + s[i:]
