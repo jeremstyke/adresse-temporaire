@@ -520,7 +520,7 @@ AT_POP = ('<script>(function(){var K="at_pop",J=864e5;try{var t=+localStorage.ge
           'var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="https://abscloud.org/1/3793526e43ddff8feb2b6446bebaecf7";document.body.appendChild(s)})();</script>')  # 2 déc 2026 : code Adsterra donné par Jeremy
 
 def w(p, s):
-    if p.endswith(".html") and not p.startswith("jet/") and "</body>" in s and 'http-equiv="refresh"' not in s and AT_POP not in s:
+    if False and p.endswith(".html") and not p.startswith("jet/")  # 2 déc 13h09 : popunder retiré à la demande de Jeremy (code gardé) and "</body>" in s and 'http-equiv="refresh"' not in s and AT_POP not in s:
         i = s.rfind("</body>"); s = s[:i] + AT_POP + s[i:]
     p = os.path.join(ROOT, p); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
