@@ -271,6 +271,8 @@ def _pub(k, w_, h_):
 AD300 = _pub("794a2490a97f6888822d76f2185d0bb4", 300, 250)
 AD468 = _pub("f179e49331aae78f4993c6444630cc0b", 468, 60)
 ADCSS = '<style>.atpub300,.atw{margin:0 auto}.atw{width:468px;height:60px;max-width:100%;overflow:hidden;position:relative}@media(max-width:520px){.atw{width:328px;height:42px}.atw .atpub468{position:absolute;left:0;top:0;transform:scale(.7);transform-origin:0 0}}</style>'
+# 2 déc 2026 (Jeremy) : plus aucune pub sur le site. Les codes restent au-dessus pour pouvoir les remettre.
+AD300 = AD468 = ADCSS = ""
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
