@@ -1024,3 +1024,23 @@ for _f in ["index.html", "en/index.html"]:
             _j = _h.find('<div class="env">')
             if _j > 0: _h = _h[:_j] + _blk + _h[_j:]
         open(_p, "w").write(_h)
+
+# 2 déc 2026 (Jeremy : « page d'accueil beaucoup trop longue ») : accueil court. On garde l'outil, les emplacements,
+# les boutons, 4 guides et la FAQ repliée en un seul bloc ; « Comment ça marche », « Pourquoi » et l'encart VPN du bas disparaissent.
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+if "accueil court" not in _h:
+    _h = _h.replace("<!-- accueil refait 2 déc -->", "<!-- accueil refait 2 déc --><!-- accueil court -->", 1)
+    _h = _h.replace("Gardez votre vraie boîte loin des spams. Utilisez cette adresse pour vous inscrire, recevez ici le code, le lien de validation, les images et les pièces jointes, puis oubliez-la.", "Copiez l'adresse, collez-la où on vous la demande : les messages arrivent ici.", 1)
+    for _t in ["Comment ça marche", "Pourquoi utiliser une adresse mail jetable ?"]:
+        _h = _re3.sub(r'<section class="c"><details class="pli"><summary><h2>' + _re3.escape(_t) + r'</h2></summary>.*?</details></section>\n?', "", _h, count=1, flags=_re3.S)
+    _h = _re3.sub(r'<section class="c"><aside class="vpn">.*?</aside></section>\n?', "", _h, count=1, flags=_re3.S)
+    _m = _re3.search(r'<section class="c"><h2>Questions fréquentes</h2>(.*?)</section>', _h, _re3.S)
+    if _m:
+        _h = _h.replace(_m.group(0), '<section class="c"><details class="pli"><summary><h2>Questions fréquentes</h2></summary><div>' + _m.group(1) + '</div></details></section>', 1)
+    open(_p, "w").write(_h)
+
+# un seul 300x250 sur l'accueil (le second, en bas de page, est retiré)
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+_ms = list(_re3.finditer(r'<div class="pub pub300" data-pub="300">.*?</a></div>\n?', _h))
+for _m in reversed(_ms[1:]): _h = _h[:_m.start()] + _h[_m.end():]
+open(_p, "w").write(_h)
