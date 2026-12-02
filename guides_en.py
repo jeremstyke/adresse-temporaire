@@ -1,11 +1,12 @@
 # English guides for jetboxmail.com (built into jet/guides/ by build.py).
-# One guide per weekday, Monday to Friday, written by the scheduled task. See KEYWORDS-EN.md for the topic queue.
+# Since Dec 2, 2026 (Jeremy): ONE English guide per WEEK (Wednesday), French stays the priority. See KEYWORDS-EN.md for the topic queue.
 # RULES: 900 to 1300 words, American English, several H2 written as real questions, one table or concrete list,
 # "Frequently asked questions" block with H3, links to 1 or 2 existing guides (/guides/<slug>/), never an em dash or en dash.
-# Product facts (keep them exact): no account = public inbox, messages erased after 1 hour; free account = 1 private reserved
-# address (released after 30 days without any message), messages kept 24 hours, Telegram alerts; Premium $2.99/month =
-# up to 100 private addresses, forwarding to your real inbox or email alert (30 per day), messages kept 30 days, attachments
-# up to 10 MB. Receive only, sending is impossible. Two domains, same inbox: @jetboxmail.com and @adresse-temporaire.fr.
+# Product facts (updated Dec 2, 2026, keep them exact): no account = public inbox, messages kept 10 days; free account = 1 private reserved
+# address (released after 30 days without any message), messages kept 10 days, Telegram alerts; Pro = $1 for 1 year, one-time payment,
+# no renewal: up to 100 private addresses, forwarding to your real inbox or email alert (30 per day), messages kept 30 days, attachments
+# up to 10 MB. Each inbox has an anonymous alias (alt.xxx). You can write to another address on the site and reply to a received email
+# (plain text, 5 replies a day). Two domains, same inbox: @jetboxmail.com and @adresse-temporaire.fr.
 
 GUIDES_EN = [
 {
@@ -51,9 +52,9 @@ GUIDES_EN = [
 <h2>How long do the messages stay?</h2>
 <p>Short lives are the point of temp mail, so messages do not stay forever. Here is how it works on this site:</p>
 <ul>
-<li><strong>No account:</strong> messages are erased one hour after they arrive.</li>
-<li><strong>Free account:</strong> one private address, messages kept 24 hours, and an alert on Telegram for each new message if you want it.</li>
-<li><strong>Premium ($2.99 a month):</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox if you choose.</li>
+<li><strong>No account:</strong> messages are kept 10 days, then erased.</li>
+<li><strong>Free account:</strong> one private address, messages kept 10 days, and an alert on Telegram for each new message if you want it.</li>
+<li><strong>Pro ($1 for 1 year, one-time payment):</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox if you choose.</li>
 </ul>
 <p>If you need to come back to the same address next week, read <a href="/guides/temporary-email-with-password/">how to keep a temporary email you can return to</a>.</p>
 <h2>Why do some websites refuse disposable emails?</h2>
@@ -62,7 +63,7 @@ GUIDES_EN = [
 <p>No, and that is on purpose. An address that can send mail without any account would be a gift to spammers and scammers. Jetbox Mail addresses only receive. If you need to reply to someone, use an inbox you own.</p>
 <h2>Frequently asked questions</h2>
 <h3>Is temp mail free?</h3>
-<p>Yes. You get an address the moment the page opens, with no sign-up and no payment. A free account adds one private address. Premium is optional and only matters if you want many addresses, longer storage or forwarding.</p>
+<p>Yes. You get an address the moment the page opens, with no sign-up and no payment. A free account adds one private address. Pro is optional and only matters if you want many addresses, longer storage or forwarding.</p>
 <h3>Is temp mail legal?</h3>
 <p>Using a disposable address to protect your privacy is legal. Using any email address for fraud, harassment or to break a website's rules is not, and the address will not hide you from the consequences.</p>
 <h3>What is the difference between temp mail and an email alias?</h3>
@@ -79,13 +80,13 @@ GUIDES_EN = [
 <p>A <strong>temporary email with a password</strong> is what most people look for after their first bad surprise: they signed up somewhere with a throwaway address, came back two days later, and the inbox was gone. What you really want is not a password as such, it is a disposable address that stays yours, that nobody else can open, and that you can find again.</p>
 <p>That is possible. It just works a little differently from the "type a password" model you might expect.</p>
 <h2>Why does a normal temp mail address disappear?</h2>
-<p>A basic temp mail address has no owner. The site gives you a random name, keeps it in your browser, and erases messages after a short time (one hour on this site). If you clear your browser data, switch phones or simply forget the name, there is nothing to log back into.</p>
+<p>A basic temp mail address has no owner. The site gives you a random name, keeps it in your browser, and erases messages after a while (10 days on this site). If you clear your browser data, switch phones or simply forget the name, there is nothing to log back into.</p>
 <p>The second issue is privacy. With no owner, the inbox is public: anyone who types the exact address can read it. For a one-time download code, that is fine. For an account you plan to keep using, it is not.</p>
 <h2>How do I keep the same temporary address?</h2>
 <p>You reserve it. On Jetbox Mail, a free account lets you claim one address so that it belongs to you. From then on:</p>
 <ol>
 <li>Only you can read its messages, from any device where you are signed in.</li>
-<li>Messages are kept 24 hours instead of one hour.</li>
+<li>Nobody else can open the inbox, even if they guess the name.</li>
 <li>You can turn on a Telegram alert for each new message.</li>
 </ol>
 <p>To do it, open <strong>My account</strong>, enter your usual email, type the 6-digit code you receive, and reserve the address shown on screen or pick a name of your own.</p>
@@ -93,17 +94,17 @@ GUIDES_EN = [
 <p>Right, there is no password to create or forget. You sign in with a one-time code sent to your real email. That is the "password" part handled for you, without one more string of characters to store somewhere.</p>
 <p>It also means your real address is only used to let you in. Websites you sign up to with the temporary address never see it.</p>
 <table>
-<thead><tr><th></th><th>No account</th><th>Free account</th><th>Premium</th></tr></thead>
+<thead><tr><th></th><th>No account</th><th>Free account</th><th>Pro</th></tr></thead>
 <tbody>
 <tr><td>Who can read the inbox</td><td>Anyone with the address</td><td>Only you</td><td>Only you</td></tr>
 <tr><td>Reserved addresses</td><td>0</td><td>1</td><td>Up to 100</td></tr>
-<tr><td>How long messages stay</td><td>1 hour</td><td>24 hours</td><td>30 days</td></tr>
+<tr><td>How long messages stay</td><td>10 days</td><td>10 days</td><td>30 days</td></tr>
 <tr><td>Forward to your real inbox</td><td>No</td><td>No</td><td>Yes, up to 30 a day</td></tr>
-<tr><td>Price</td><td>$0</td><td>$0</td><td>$2.99 a month</td></tr>
+<tr><td>Price</td><td>$0</td><td>$0</td><td>$1 for 1 year</td></tr>
 </tbody>
 </table>
 <h2>How long does a reserved address last?</h2>
-<p>On the free plan, your reserved address stays yours as long as it keeps receiving mail. If it gets no message at all for 30 days, it is released so that names do not pile up unused. Premium addresses do not have that limit while your plan is active.</p>
+<p>On the free plan, your reserved address stays yours as long as it keeps receiving mail. If it gets no message at all for 30 days, it is released so that names do not pile up unused. Pro addresses do not have that limit while your plan is active.</p>
 <p>So a reserved temp address is a good fit for a trial that lasts a few weeks, a forum you visit now and then, or a newsletter you want to read without filling your main inbox. It is still not the place for your bank.</p>
 <h2>Can I choose the name of my address?</h2>
 <p>Yes. Instead of the random name, tap <strong>Pick my address</strong> and type something like <code>shop.tests</code>. A few tips:</p>
@@ -121,8 +122,8 @@ GUIDES_EN = [
 <h2>Frequently asked questions</h2>
 <h3>Can I get my old temp mail address back without an account?</h3>
 <p>Only if it is still saved in the same browser. Without an account the address is not linked to you, so there is no way to prove it is yours. Reserve it next time.</p>
-<h3>Do I need Premium to keep my address?</h3>
-<p>No. The free account already gives you one private address. Premium is for people who want several addresses, 30 days of storage, attachments or forwarding.</p>
+<h3>Do I need Pro to keep my address?</h3>
+<p>No. The free account already gives you one private address. Pro is for people who want several addresses, 30 days of storage, attachments or forwarding.</p>
 <h3>Can I use the reserved address on my phone too?</h3>
 <p>Yes. Sign in with the same email on your phone and your addresses are there. You can also link the Telegram bot to get your codes inside Telegram.</p>
 """
@@ -178,7 +179,7 @@ GUIDES_EN = [
 <p>It happens: you signed up somewhere "just to try", and now the account holds your saved work, your purchases or your followers. Do not wait until you get locked out. Sign in today, open the account settings and change the email to an address you will keep. Most services send a confirmation link to the new address and sometimes a notice to the old one, so do it while the temp inbox is still reachable.</p>
 <p>If the temp address was a public one, also change the password, since anyone who opened that inbox could have used a reset link. And if the old address is already gone, contact the service's support quickly: some can verify you another way, but many cannot.</p>
 <h2>Is the temp mail service itself trustworthy?</h2>
-<p>A fair question, since the service sees what arrives. Look for a site that says clearly how long messages are kept, that deletes them on schedule, and that does not let anyone send mail from its addresses. On Jetbox Mail, messages without an account are erased after one hour, after 24 hours on a free account and after 30 days on Premium, and addresses can only receive. Our <a href="/legal.html">legal notice and privacy page</a> explains what is stored and for how long.</p>
+<p>A fair question, since the service sees what arrives. Look for a site that says clearly how long messages are kept, that deletes them on schedule, and that does not let anyone send mail from its addresses. On Jetbox Mail, messages are erased after 10 days (30 days with Pro), and addresses cannot send new emails to outside addresses, only reply to a message they received. Our <a href="/legal.html">legal notice and privacy page</a> explains what is stored and for how long.</p>
 <p>New to all this? Start with <a href="/guides/what-is-temp-mail/">What is temp mail?</a></p>
 <h2>Frequently asked questions</h2>
 <h3>Can a temp mail address be traced back to me?</h3>
@@ -205,9 +206,9 @@ GUIDES_EN = [
 <li><strong>Tap "Copy".</strong> The full address goes to your clipboard.</li>
 <li><strong>Paste it into the website's form</strong> and submit, just as you would with your usual email.</li>
 <li><strong>Come back to the Jetbox Mail tab.</strong> The message shows up in the inbox below the address, usually within a few seconds. Open it to read the code or click the confirmation link.</li>
-<li><strong>Done.</strong> Close the tab when you no longer need it. Without an account, messages are erased after one hour.</li>
+<li><strong>Done.</strong> Close the tab when you no longer need it. Without an account, messages are erased after 10 days.</li>
 </ol>
-<p>That is the whole process. Most verification codes expire within minutes anyway, so one hour is plenty for a typical sign-up.</p>
+<p>That is the whole process. Most verification codes expire within minutes anyway, so 10 days is far more than a typical sign-up needs.</p>
 <h2>Should you use a random name or pick your own?</h2>
 <p>Next to the address you will see two buttons: "New address" gives you another random name, and "Pick my address" lets you type your own, from 3 to 40 characters using letters, numbers, dots and dashes.</p>
 <table>
@@ -222,25 +223,25 @@ GUIDES_EN = [
 <h2>What if a website refuses the address?</h2>
 <p>Some sites block known temp mail domains. Jetbox Mail gives you two domains that share the same inbox: <code>@jetboxmail.com</code> and <code>@adresse-temporaire.fr</code>. Switch the domain under the address and try again. If the site still refuses both, it probably wants a long-term relationship with you, and that is often a sign you should use your real address for it.</p>
 <h2>How do you keep a temporary address longer?</h2>
-<p>A one-hour inbox is perfect for codes, less so for a trial that lasts two weeks. Here is how the options compare:</p>
+<p>A 10-day inbox is perfect for codes and short trials, less so for an account you keep for months. Here is how the options compare:</p>
 <ul>
-<li><strong>No account:</strong> public inbox, messages erased after 1 hour.</li>
-<li><strong>Free account:</strong> one private, reserved address, messages kept 24 hours, plus alerts on Telegram. The address is released after 30 days without any message.</li>
-<li><strong>Premium ($2.99 a month):</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox or an email alert, up to 30 per day.</li>
+<li><strong>No account:</strong> public inbox, messages kept 10 days.</li>
+<li><strong>Free account:</strong> one private, reserved address, messages kept 10 days, plus alerts on Telegram. The address is released after 30 days without any message.</li>
+<li><strong>Pro ($1 for 1 year, one-time payment):</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox or an email alert, up to 30 per day.</li>
 </ul>
 <p>We cover the account side in more detail in <a href="/guides/temporary-email-with-password/">temporary email with a password</a>.</p>
 <h2>Can you get an alert when a message arrives?</h2>
 <p>Yes. Under the address you will find an "Alert me for every email" button. Turn it on and your browser tells you as soon as a new message lands, so you do not have to keep the tab in view while you finish the sign-up elsewhere. With a free account you can also link Telegram and receive the alerts there. This is handy when a site takes a few minutes to send its code, or when you are waiting for a reply to a form and want to get on with something else.</p>
-<p>A practical tip: if you use temp mail often, keep the page pinned in a browser tab or add it to your home screen. The address you were using stays on screen until you ask for a new one, so you can come back to it within the hour without losing the inbox.</p>
+<p>A practical tip: if you use temp mail often, keep the page pinned in a browser tab or add it to your home screen. The address you were using stays on screen until you ask for a new one, so you can come back to it days later without losing the inbox.</p>
 <h2>Can you send email from a temporary address?</h2>
-<p>No. A temp mail address on Jetbox Mail is receive only. That is deliberate: it keeps the service from being used for spam and keeps the domains trusted by the sites you sign up on. If you need to reply to someone, use an address you own.</p>
+<p>Partly. You can write to any other Jetbox Mail address, and you can reply to an email you received, in plain text and up to 5 replies a day. You cannot send new emails to outside addresses: that keeps the service from being used for spam and keeps the domains trusted by the sites you sign up on. For real conversations, use an address you own.</p>
 <h2>When should you not use a temporary email?</h2>
 <p>Use your real address for anything you will need to recover later: your bank, taxes, health insurance, a job application, an online order you may need to return, or any account protected by a password you might forget. Password resets go to the email on file, and a temporary inbox will not be there in three months.</p>
 <h2>Frequently asked questions</h2>
 <h3>Is making a temporary email free?</h3>
-<p>Yes. Getting an address, receiving messages and reading them is free, with no sign-up. Only the optional Premium plan is paid.</p>
+<p>Yes. Getting an address, receiving messages and reading them is free, with no sign-up. Only the optional Pro plan is paid: $1 for a full year, with no renewal.</p>
 <h3>How long does a temporary email address last?</h3>
-<p>Without an account, messages are erased after one hour. A free account keeps them 24 hours on one reserved address, and Premium keeps them 30 days.</p>
+<p>Messages are kept 10 days, with or without a free account. Pro keeps them 30 days.</p>
 <h3>Can I use the same temporary address again tomorrow?</h3>
 <p>You can type the same name again, but without an account anyone else could do the same. Reserve it with a free account if you want to be the only one who can read it.</p>
 """},

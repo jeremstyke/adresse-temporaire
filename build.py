@@ -861,14 +861,16 @@ for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet")):
 
 # 30 nov 2026 (Jeremy) : JetboxMail fermé comme site, jetboxmail.com redirige vers adresse-temporaire.fr/en/
 # (le domaine mail @jetboxmail.com continue de fonctionner, même boîte)
-_JR = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"><title>Adresse-Temporaire.fr</title><script>location.replace("{u}"+location.search)</script></head><body><a href="{u}">adresse-temporaire.fr</a></body></html>'
-for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet")):
-    if os.sep + "vpn" in _d: continue
-    for _f in _fs:
-        if _f.endswith(".html"):
-            _u = SITE + "/en/legal.html" if _f == "legal.html" else SITE + "/en/"
-            open(os.path.join(_d, _f), "w").write(_JR.replace("{u}", _u))
-w("jet/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n')
+# 2 déc 2026 (22h44, Jeremy) : jetboxmail.com ROUVERT en version anglaise minimale (accueil + guides, 1 guide anglais par semaine) : la redirection ci-dessous est désactivée.
+if False:
+    _JR = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"><title>Adresse-Temporaire.fr</title><script>location.replace("{u}"+location.search)</script></head><body><a href="{u}">adresse-temporaire.fr</a></body></html>'
+    for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet")):
+        if os.sep + "vpn" in _d: continue
+        for _f in _fs:
+            if _f.endswith(".html"):
+                _u = SITE + "/en/legal.html" if _f == "legal.html" else SITE + "/en/"
+                open(os.path.join(_d, _f), "w").write(_JR.replace("{u}", _u))
+    w("jet/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n')
 
 # 30 nov 2026 (Jeremy) : plus d'offre payante (0 vente). Tout reste gratuit, le code Premium reste en place mais n'est plus proposé.
 import re as _re2
@@ -1242,3 +1244,43 @@ if 'id="blk"' not in _h:
     _k = _h.rfind("</body>"); _h = _h[:_k] + _BLK_JS + _h[_k:]
     assert 'id="blk"' in _h and "vsyop\">" in _h
     open(_p, "w").write(_h)
+
+# 2 déc 2026 (22h44, Jeremy) : jetboxmail.com rouvert en version anglaise minimale. Faits à jour (10 jours, Pro 1 an
+# en paiement unique, Gumroad pawfws), pas d'encarts de pub (la page annonceurs est en français), adresse-temporaire.fr/en/
+# redirige vers jetboxmail.com pour éviter le doublon.
+import re as _re6
+_JRX = [
+ ("then everything is erased after one hour.", "then everything is erased after 10 days."),
+ ("Messages are erased automatically after one hour.", "Messages are erased automatically after 10 days."),
+ ("<li>Messages erased after 1 hour</li>", "<li>Messages kept 10 days</li>"),
+ ("<li>Messages kept 24 hours</li>", "<li>Messages kept 10 days</li>"),
+ ('(acct.premium?"30 days":"24 hours")', '(acct.premium?"30 days":"10 days")'),
+ ('{"@type": "Offer", "price": "2.99", "priceCurrency": "USD", "name": "Premium"}', '{"@type": "Offer", "price": "1.00", "priceCurrency": "USD", "name": "Pro, 1 year"}'),
+ ("<h2>Free or Premium</h2>", "<h2>Free or Pro</h2>"),
+ ('<h3>Premium</h3><p class="pr">$2.99 <small>per month</small></p>', '<h3>Pro</h3><p class="pr">$1 <small>for 1 year</small></p>'),
+ ("<li>Cancel anytime</li>", "<li>One-time payment, no renewal</li>"),
+ (">Go Premium</button>", ">Go Pro</button>"),
+ ("Go Premium, $2.99 per month", "Go Pro, $1 for 1 year"),
+ ('"My Premium account"', '"My Pro account"'),
+ ('acct.premium?"Premium":"Free account"', 'acct.premium?"Pro":"Free account"'),
+ ('acct.premium?"Premium":"Free"', 'acct.premium?"Pro":"Free"'),
+ ("Go Premium for up to 100.", "Go Pro for up to 100."),
+ (" Premium subscription: remember to cancel it on Gumroad too.", ""),
+ ('GUM="https://jeremstyke.gumroad.com/l/jssxfa"', 'GUM="https://jeremstyke.gumroad.com/l/pawfws"'),
+ ("Manage my Premium subscription", "Manage my Pro purchase"),
+]
+for _d, _s, _fs in os.walk(os.path.join(ROOT, "jet")):
+    for _f in _fs:
+        if not _f.endswith(".html"): continue
+        _pp = os.path.join(_d, _f); _t = open(_pp, encoding="utf-8").read(); _o = _t
+        for _a, _b in _JRX: _t = _t.replace(_a, _b)
+        _t = _re6.sub(r'<div class="pub pub(?:468|300)" data-pub="\d+">.*?</a></div>', "", _t, flags=_re6.S)
+        _t = _t.replace('<script defer src="/pub.js"></script>', "")
+        if _t != _o: open(_pp, "w", encoding="utf-8").write(_t)
+_EN_R = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"><title>Jetbox Mail</title><script>location.replace("{u}"+location.search)</script></head><body><a href="{u}">jetboxmail.com</a></body></html>'
+open(os.path.join(ROOT, "en/index.html"), "w").write(_EN_R.replace("{u}", "https://jetboxmail.com/"))
+open(os.path.join(ROOT, "en/legal.html"), "w").write(_EN_R.replace("{u}", "https://jetboxmail.com/legal.html"))
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+_h = _h.replace('hreflang="en" href="https://adresse-temporaire.fr/en/"', 'hreflang="en" href="https://jetboxmail.com/"')
+_h = _h.replace('href="/en/" hreflang="en" lang="en">EN', 'href="https://jetboxmail.com/?src=adresse-temporaire" hreflang="en" lang="en">EN')
+open(_p, "w").write(_h)
