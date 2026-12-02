@@ -717,10 +717,14 @@ def bfoot():
     return foot(T["fr"]) + "</body></html>"
 
 arts = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
-cards = "".join(card(a) for a in arts)
+_cl = [card(a) for a in arts]
+# 2 déc 2026 (Jeremy) : pub aussi sur la page des guides et entre les guides (après la 6e carte, sur toute la largeur)
+if len(_cl) > 6: _cl.insert(6, '<div style="grid-column:1/-1">' + AD300 + '</div>')
+cards = "".join(_cl)
 bl_schema = [{"@context": "https://schema.org", "@type": "Blog", "name": "Guides du mail jetable", "url": SITE + "/blog/", "inLanguage": "fr", "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f'{SITE}/blog/{a["slug"]}/', "datePublished": a["date"]} for a in arts]},
              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/blog/"}]}]
 w("blog/index.html", bhead("Guides du mail jetable et de l'adresse mail temporaire", "Nos guides pour bien utiliser un mail jetable : créer une adresse mail temporaire, éviter les spams, alias Gmail, sécurité et réponses aux questions fréquentes.", SITE + "/blog/", bl_schema) + btop() + f"""<main><div class="bh"><p class="kick">Le blog d'adresse-temporaire.fr</p><h1>Guides du mail jetable</h1><p class="lead">Comment protéger votre vraie boîte mail, quand utiliser une adresse temporaire, et les réponses aux questions qu'on nous pose le plus.</p></div>
+{ADCSS}{AD468}
 <div class="posts">{cards}</div>{CTA}</main>""" + bfoot())
 
 for a in arts:
