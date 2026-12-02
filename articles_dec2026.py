@@ -1,8 +1,8 @@
 # Guides programmés (2 déc 2026, demande de Jeremy : « faire tout de suite les recherches précises »).
 # Écrits d'avance, publiés automatiquement un par jour ouvré : build.py ne garde que les articles dont la date est passée
 # (heure de Paris), et le workflow « Publication programmée » reconstruit le site chaque matin.
-# Faits du site utilisés ici (vérifiés le 2 déc 2026) : sans compte, messages effacés au bout d'une heure ; compte gratuit
-# (connexion par code, sans mot de passe) = une adresse réservée et privée, messages gardés 24 heures, alertes Telegram
+# Faits du site utilisés ici (vérifiés le 2 déc 2026) : sans compte, messages effacés au bout de 10 jours ; compte gratuit
+# (connexion par code, sans mot de passe) = une adresse réservée et privée, messages gardés 10 jours, alertes Telegram
 # gratuites ; deux domaines au choix (@adresse-temporaire.fr et @jetboxmail.com) ; images et pièces jointes reçues jusqu'à 10 Mo (depuis le 2 déc) ;
 # on peut choisir le nom de son adresse. Pas de prix ni de Premium dans ces textes.
 
@@ -34,16 +34,16 @@ DEC2026 = [
 <li><strong>La publicité</strong> : certains services sont envahis de pubs qui rendent la boîte difficile à lire.</li>
 </ul>
 <h2>Comment fonctionne adresse-temporaire.fr</h2>
-<p><a href="/">adresse-temporaire.fr</a> est un service français de mail jetable pensé pour répondre à ces points. Sans compte, vous obtenez une adresse tout de suite et les messages sont effacés au bout d'une heure. Vous pouvez aussi choisir le nom de votre adresse au lieu d'un nom aléatoire.</p>
+<p><a href="/">adresse-temporaire.fr</a> est un service français de mail jetable pensé pour répondre à ces points. Sans compte, vous obtenez une adresse tout de suite et les messages sont effacés au bout de 10 jours. Vous pouvez aussi choisir le nom de votre adresse au lieu d'un nom aléatoire.</p>
 <p>Deux domaines sont proposés pour la même boîte : <strong>@adresse-temporaire.fr</strong> et <strong>@jetboxmail.com</strong>. Si un site refuse l'un, vous passez à l'autre en un clic, sans changer de boîte. C'est souvent la solution la plus rapide quand un formulaire bloque une adresse jetable trop connue.</p>
-<p>Avec le compte gratuit, qui se crée sans mot de passe grâce à un code reçu par e-mail, vous réservez une adresse : elle devient privée, vous seul pouvez lire ses messages, et ils restent 24 heures au lieu d'une heure. Vous pouvez aussi recevoir chaque message sur Telegram, gratuitement.</p>
+<p>Avec le compte gratuit, qui se crée sans mot de passe grâce à un code reçu par e-mail, vous réservez une adresse : elle devient privée, vous seul pouvez lire ses messages, et ils restent 10 jours. Vous pouvez aussi recevoir chaque message sur Telegram, gratuitement.</p>
 <h2>Yopmail ou une alternative : que choisir selon votre cas ?</h2>
 <h3>Pour une inscription rapide sans enjeu</h3>
 <p>Si vous voulez juste lire un article réservé aux inscrits ou télécharger un guide, n'importe quel service fera l'affaire. Prenez celui que le site accepte, avec un nom d'adresse aléatoire plutôt qu'un prénom.</p>
 <h3>Quand le site refuse votre adresse</h3>
 <p>Changez de domaine avant de changer de service. Si le site refuse aussi le deuxième domaine, c'est qu'il bloque toutes les adresses jetables : mieux vaut alors utiliser un alias de votre vraie boîte, comme expliqué dans notre comparatif <a href="/blog/mail-jetable-ou-alias/">mail jetable, alias ou deuxième adresse</a>.</p>
 <h3>Quand vous attendez un code ou un lien important</h3>
-<p>Préférez une adresse réservée et privée. Un code de vérification lu par quelqu'un d'autre peut suffire à prendre la main sur un compte. Et une conservation de 24 heures vous laisse le temps si le message arrive en retard.</p>
+<p>Préférez une adresse réservée et privée. Un code de vérification lu par quelqu'un d'autre peut suffire à prendre la main sur un compte. Et une conservation de 10 jours vous laisse le temps si le message arrive en retard.</p>
 <h3>Pour un compte que vous allez garder</h3>
 <p>N'utilisez aucun mail jetable. Si vous perdez l'accès à l'adresse, vous ne pourrez plus réinitialiser votre mot de passe. Pour une banque, une administration, un achat ou un compte que vous comptez utiliser longtemps, gardez votre vraie adresse.</p>
 <h2>Les bons réflexes, quel que soit le service</h2>
@@ -59,7 +59,7 @@ DEC2026 = [
 <h3>Pourquoi mon adresse Yopmail n'est-elle pas acceptée ?</h3>
 <p>Le site a probablement bloqué les domaines des mails jetables les plus utilisés. Essayez un autre domaine, moins connu, ou un alias de votre vraie boîte si le site refuse toutes les adresses temporaires.</p>
 <h3>Peut-on garder la même adresse plusieurs jours ?</h3>
-<p>Sur adresse-temporaire.fr, sans compte, les messages sont effacés au bout d'une heure. Avec une adresse réservée sur le compte gratuit, ils restent 24 heures. Pour un usage plus long, une vraie adresse secondaire reste plus adaptée.</p>
+<p>Sur adresse-temporaire.fr, sans compte, les messages sont effacés au bout de 10 jours. Avec une adresse réservée sur le compte gratuit, ils restent 10 jours. Pour un usage plus long, une vraie adresse secondaire reste plus adaptée.</p>
 <h3>Une alternative à Yopmail est-elle plus sûre ?</h3>
 <p>Elle l'est si elle permet de rendre la boîte privée. Une boîte publique, quel que soit le service, peut être lue par toute personne qui connaît l'adresse.</p>
 """
@@ -88,7 +88,7 @@ DEC2026 = [
 <li>Revenez sur l'onglet de votre adresse temporaire : le message de confirmation arrive en général en quelques secondes.</li>
 <li>Cliquez sur le lien ou recopiez le code, puis commencez votre essai.</li>
 </ol>
-<p>Sans compte, les messages sont effacés au bout d'une heure. Si vous voulez retrouver les e-mails de l'essai pendant la journée, réservez votre adresse avec le compte gratuit : elle devient privée et les messages restent 24 heures.</p>
+<p>Sans compte, les messages sont effacés au bout de 10 jours. Si vous voulez retrouver les e-mails de l'essai pendant la journée, réservez votre adresse avec le compte gratuit : elle devient privée et les messages restent 10 jours.</p>
 <h2>Le point crucial : la fin de l'essai</h2>
 <p>C'est ici que beaucoup de gens se font piéger. De nombreux essais gratuits demandent une carte bancaire dès l'inscription et basculent automatiquement en abonnement payant à la fin de la période. Le mail jetable ne change rien à cette règle : il protège votre boîte, pas votre compte bancaire.</p>
 <h3>Résiliez avant la date</h3>
@@ -135,7 +135,7 @@ DEC2026 = [
 </ul>
 <p>Résultat : après quelques concours, la boîte principale se remplit de messages que vous n'avez jamais vraiment voulus. Lisez toujours les cases à cocher avant de valider, c'est la première protection.</p>
 <h2>Le vrai problème : être prévenu si vous gagnez</h2>
-<p>Une adresse temporaire disparaît vite. Sur <a href="/">adresse-temporaire.fr</a>, sans compte, les messages sont effacés au bout d'une heure, et 24 heures sur une adresse réservée avec le compte gratuit. Or le tirage d'un concours a souvent lieu des jours, voire des semaines après votre participation.</p>
+<p>Une adresse temporaire disparaît vite. Sur <a href="/">adresse-temporaire.fr</a>, sans compte, les messages sont effacés au bout de 10 jours, avec ou sans compte. Or le tirage d'un concours a souvent lieu des jours, voire des semaines après votre participation.</p>
 <p>Si le message « Félicitations, vous avez gagné » arrive sur une adresse qui n'existe plus, vous ne le lirez jamais. Beaucoup de règlements prévoient qu'un gagnant qui ne répond pas dans un délai donné perd son lot, qui revient alors à un autre participant.</p>
 <h2>Trois façons de participer selon le concours</h2>
 <h3>Le concours à résultat immédiat</h3>
@@ -176,8 +176,8 @@ DEC2026 = [
 },
 {
 "slug": "adresse-mail-temporaire-longue-duree",
-"title": "Adresse mail temporaire longue durée : 1 heure, 24 h ou plus ?",
-"desc": "Combien de temps garder une adresse mail temporaire ? Une heure, 24 heures ou un mois : quelle durée choisir selon votre usage, et les solutions pour aller plus loin.",
+"title": "Adresse mail temporaire longue durée : 10 jours, 30 jours ou plus ?",
+"desc": "Combien de temps garder une adresse mail temporaire ? Quelques minutes, 10 jours ou un mois : quelle durée choisir selon votre usage, et les solutions pour aller plus loin.",
 "date": "2026-12-02",
 "cat": "Les bases",
 "body": """
@@ -187,18 +187,18 @@ DEC2026 = [
 <h2>Les durées que l'on rencontre</h2>
 <h3>Une dizaine de minutes</h3>
 <p>Certains services suppriment l'adresse au bout de dix minutes. C'est suffisant pour un code de vérification qui arrive tout de suite, mais trop court si le message est en retard ou si vous êtes interrompu. Nous détaillons ce cas dans <a href="/blog/mail-jetable-10-minutes/">mail jetable 10 minutes</a>.</p>
-<h3>Une heure</h3>
-<p>C'est la durée par défaut sur <a href="/">adresse-temporaire.fr</a> sans compte : les messages sont effacés au bout d'une heure. Elle couvre l'immense majorité des usages : confirmer une inscription, recevoir un lien de téléchargement, lire un code.</p>
-<h3>24 heures</h3>
-<p>Avec le compte gratuit, vous pouvez réserver une adresse. Elle devient privée, vous seul pouvez la lire, et ses messages restent 24 heures. C'est utile quand vous attendez plusieurs messages au cours de la journée, par exemple une confirmation puis un récapitulatif.</p>
-<h3>Une semaine, un mois</h3>
-<p>Au-delà d'une journée, on sort de l'usage « jetable ». Si vous avez besoin de recevoir des messages pendant des semaines, une adresse temporaire n'est plus le bon outil : il vous faut une adresse qui vous appartient, même secondaire.</p>
+<h3>10 jours</h3>
+<p>C'est la durée par défaut sur <a href="/">adresse-temporaire.fr</a>, avec ou sans compte : les messages sont gardés 10 jours, plus que la plupart des services (Yopmail : 8 jours). Les pièces jointes, elles, sont effacées au bout de 24 heures. Elle couvre l'immense majorité des usages : confirmer une inscription, recevoir un lien de téléchargement, lire un code.</p>
+<h3>Une adresse privée</h3>
+<p>Avec le compte gratuit, vous pouvez réserver une adresse. Elle devient privée et vous seul pouvez la lire. C'est utile quand vous attendez plusieurs messages sur quelques jours, par exemple une confirmation puis un récapitulatif.</p>
+<h3>Un mois et plus</h3>
+<p>Le Pro garde les messages 30 jours. Au-delà d'un mois, on sort de l'usage « jetable ». Si vous avez besoin de recevoir des messages pendant des semaines, une adresse temporaire n'est plus le bon outil : il vous faut une adresse qui vous appartient, même secondaire.</p>
 <h2>Quelle durée pour quel usage ?</h2>
 <ul>
-<li><strong>Lire un article ou télécharger un guide</strong> : une heure suffit largement.</li>
-<li><strong>Créer un compte que vous n'utiliserez qu'une fois</strong> : une heure, en notant bien votre mot de passe.</li>
-<li><strong>Suivre une commande ou un échange sur une journée</strong> : 24 heures avec une adresse réservée.</li>
-<li><strong>Tester un essai gratuit de plusieurs jours</strong> : 24 heures pour l'inscription, puis un rappel dans votre agenda pour la fin de l'essai. Voir notre guide <a href="/blog/mail-jetable-essai-gratuit/">mail jetable pour un essai gratuit</a>.</li>
+<li><strong>Lire un article ou télécharger un guide</strong> : quelques minutes suffisent.</li>
+<li><strong>Créer un compte que vous n'utiliserez qu'une fois</strong> : quelques minutes, en notant bien votre mot de passe.</li>
+<li><strong>Suivre une commande ou un échange sur quelques jours</strong> : 10 jours, avec ou sans compte.</li>
+<li><strong>Tester un essai gratuit de plusieurs jours</strong> : 10 jours suffisent souvent, avec un rappel dans votre agenda pour la fin de l'essai. Voir notre guide <a href="/blog/mail-jetable-essai-gratuit/">mail jetable pour un essai gratuit</a>.</li>
 <li><strong>Recevoir des messages pendant des semaines</strong> : une adresse secondaire ou un alias de votre vraie boîte.</li>
 </ul>
 <h2>Les solutions quand vous avez besoin de plus longtemps</h2>
@@ -218,11 +218,11 @@ DEC2026 = [
 <p>Le jour où vous oubliez votre mot de passe, le lien de réinitialisation sera envoyé à l'adresse du compte. Si elle n'existe plus, vous risquez de perdre définitivement l'accès.</p>
 <h2>Questions fréquentes</h2>
 <h3>Combien de temps dure une adresse sur adresse-temporaire.fr ?</h3>
-<p>Sans compte, les messages sont effacés au bout d'une heure. Avec une adresse réservée sur le compte gratuit, ils restent 24 heures.</p>
+<p>10 jours, avec ou sans compte, et 30 jours avec le Pro. Les pièces jointes sont effacées au bout de 24 heures (30 jours en Pro).</p>
 <h3>Peut-on récupérer un message effacé ?</h3>
 <p>Non. Une fois effacé, un message ne peut pas être récupéré. Lisez votre code ou cliquez sur votre lien dès qu'il arrive.</p>
 <h3>Existe-t-il un mail jetable valable un mois ?</h3>
-<p>Certains services le proposent, mais à ce stade une vraie adresse secondaire est plus fiable : elle ne disparaît pas et vous pourrez toujours récupérer vos comptes.</p>
+<p>Oui : le Pro d'adresse-temporaire.fr garde les messages 30 jours. Mais pour un compte important, une vraie adresse secondaire reste plus fiable : elle ne disparaît pas et vous pourrez toujours récupérer vos comptes.</p>
 <h3>Une adresse réservée est-elle vraiment privée ?</h3>
 <p>Oui : une fois réservée avec votre compte, seul votre compte peut lire ses messages, contrairement à une adresse publique que n'importe qui peut ouvrir en tapant le même nom.</p>
 """
@@ -251,14 +251,14 @@ DEC2026 = [
 <li><strong>Choisir mon adresse</strong> vous laisse taper le nom que vous voulez ;</li>
 <li>le <strong>domaine</strong> peut être changé entre @adresse-temporaire.fr et @jetboxmail.com, pour la même boîte.</li>
 </ul>
-<p>Les messages reçus s'affichent automatiquement, sans recharger la page. Sans compte, ils sont effacés au bout d'une heure.</p>
+<p>Les messages reçus s'affichent automatiquement, sans recharger la page. Sans compte, ils sont effacés au bout de 10 jours.</p>
 <h2>Nom aléatoire ou nom personnalisé ?</h2>
 <h3>Le nom aléatoire, le plus sûr</h3>
 <p>Une suite de caractères au hasard est très difficile à deviner. Sur une boîte publique, c'est votre meilleure protection : personne d'autre ne tombera sur votre adresse par hasard. Pour un code de vérification ou un lien de connexion, c'est le choix à privilégier.</p>
 <h3>Le nom personnalisé, plus pratique</h3>
 <p>Un nom que vous choisissez est plus facile à retenir et à retaper, par exemple sur un autre appareil. Mais un nom simple comme « marie » ou « test » est sûrement déjà utilisé par d'autres personnes, qui peuvent voir la même boîte que vous. Si vous choisissez votre nom, rendez-le peu courant.</p>
 <h3>La solution intermédiaire : réserver son adresse</h3>
-<p>Avec le compte gratuit, vous pouvez réserver une adresse, même avec un nom choisi : elle devient privée, vous seul pouvez lire ses messages, et ils restent 24 heures. Vous avez à la fois un nom facile à retenir et la confidentialité.</p>
+<p>Avec le compte gratuit, vous pouvez réserver une adresse, même avec un nom choisi : elle devient privée, vous seul pouvez lire ses messages, et ils restent 10 jours. Vous avez à la fois un nom facile à retenir et la confidentialité.</p>
 <h2>Pourquoi un générateur plutôt qu'une vraie boîte ?</h2>
 <p>Créer une vraie adresse prend plusieurs minutes, demande souvent un numéro de téléphone, et laisse une boîte de plus à gérer. Le générateur, lui, répond à un besoin ponctuel :</p>
 <ul>

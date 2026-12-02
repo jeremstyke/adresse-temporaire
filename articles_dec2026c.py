@@ -4,8 +4,8 @@
 # Faits Yopmail utilisés (presse et descriptions publiques, vérifiés le 2 déc 2026) : service lancé en 2004, sans inscription
 # ni mot de passe, toute personne qui tape le même nom lit la même boîte, messages gardés 8 jours, domaines alternatifs
 # ajoutés pour éviter les blocages. On reste factuel et respectueux : pas de dénigrement, pas d'imitation de leur site.
-# Faits du site : sans compte, messages effacés au bout d'une heure ; compte gratuit (code par e-mail, sans mot de passe) =
-# adresse réservée et privée, messages gardés 24 heures ; Pro = jusqu'à 100 adresses, messages gardés 30 jours ;
+# Faits du site : sans compte, messages effacés au bout de 10 jours ; compte gratuit (code par e-mail, sans mot de passe) =
+# adresse réservée et privée, messages gardés 10 jours ; Pro = jusqu'à 100 adresses, messages gardés 30 jours ;
 # deux domaines (@adresse-temporaire.fr et @jetboxmail.com) ; choix du nom ; images et pièces jointes jusqu'à 10 Mo.
 
 DEC2026C = [
@@ -64,10 +64,10 @@ DEC2026C = [
 <ul>
 <li><strong>Choisissez un nom long et sans logique</strong>, comme « k7mx2pqr9a » plutôt que « marie » : personne ne tombera dessus par hasard.</li>
 <li><strong>Ne recevez rien de sensible</strong> sur une boîte publique : pas de banque, pas d'impôts, pas de documents d'identité.</li>
-<li><strong>Réservez votre adresse</strong> si le service le permet. Sur <a href="/">adresse-temporaire.fr</a>, un compte gratuit (un simple code reçu par e-mail, sans mot de passe) rend votre adresse privée : vous seul pouvez lire ses messages, gardés 24 heures.</li>
+<li><strong>Réservez votre adresse</strong> si le service le permet. Sur <a href="/">adresse-temporaire.fr</a>, un compte gratuit (un simple code reçu par e-mail, sans mot de passe) rend votre adresse privée : vous seul pouvez lire ses messages, gardés 10 jours.</li>
 </ul>
 <h2>Et sur adresse-temporaire.fr ?</h2>
-<p>Sans compte, le principe est le même que chez Yopmail : une adresse est générée au hasard dès l'ouverture de la page, et la boîte s'affiche directement, sans connexion. Les messages sont effacés au bout d'une heure. Avec un compte gratuit, vous pouvez réserver une adresse et la rendre privée. Vous pouvez aussi choisir le nom de votre adresse et basculer entre deux domaines si un site en refuse un.</p>
+<p>Sans compte, le principe est le même que chez Yopmail : une adresse est générée au hasard dès l'ouverture de la page, et la boîte s'affiche directement, sans connexion. Les messages sont effacés au bout de 10 jours. Avec un compte gratuit, vous pouvez réserver une adresse et la rendre privée. Vous pouvez aussi choisir le nom de votre adresse et basculer entre deux domaines si un site en refuse un.</p>
 <h2>En résumé</h2>
 <ul>
 <li>Sur Yopmail, il n'y a pas de connexion : on tape un nom, la boîte s'ouvre.</li>
@@ -103,7 +103,7 @@ DEC2026C = [
 <li>Ne cliquez pas sur les pièces jointes ou liens douteux reçus dans une boîte jetable, comme ailleurs.</li>
 </ul>
 <h2>Une option plus privée</h2>
-<p>Si vous voulez la simplicité d'un mail jetable avec une boîte que vous seul pouvez lire, <a href="/">adresse-temporaire.fr</a> propose un compte gratuit, sans mot de passe (un code reçu par e-mail suffit), qui réserve votre adresse et la rend privée. Sans compte, l'adresse est générée au hasard et les messages sont effacés au bout d'une heure.</p>
+<p>Si vous voulez la simplicité d'un mail jetable avec une boîte que vous seul pouvez lire, <a href="/">adresse-temporaire.fr</a> propose un compte gratuit, sans mot de passe (un code reçu par e-mail suffit), qui réserve votre adresse et la rend privée. Sans compte, l'adresse est générée au hasard et les messages sont effacés au bout de 10 jours.</p>
 <h2>En résumé</h2>
 <p>Yopmail est sûr pour protéger votre vraie adresse lors d'inscriptions sans importance. Il ne l'est pas pour des comptes personnels ou des informations sensibles, parce que la boîte est publique et temporaire. Utilisé avec ces réflexes, un mail jetable reste l'un des meilleurs outils contre le spam.</p>
 """,
@@ -125,7 +125,7 @@ DEC2026C = [
 <h2>Les différences</h2>
 <table>
 <tr><th></th><th>Yopmail</th><th>adresse-temporaire.fr</th></tr>
-<tr><td>Durée des messages</td><td>8 jours</td><td>1 heure sans compte, 24 heures avec un compte gratuit, 30 jours avec le Pro</td></tr>
+<tr><td>Durée des messages</td><td>8 jours</td><td>10 jours sans compte comme avec un compte gratuit, 30 jours avec le Pro</td></tr>
 <tr><td>Boîte privée</td><td>Non, la boîte est lisible par quiconque connaît le nom</td><td>Oui, avec un compte gratuit (adresse réservée)</td></tr>
 <tr><td>Création de l'adresse</td><td>Vous inventez le nom</td><td>Générée au hasard, ou nom choisi par vous</td></tr>
 <tr><td>Domaines</td><td>Domaine principal très connu, plus des domaines alternatifs</td><td>Deux domaines moins répandus, au choix en un clic</td></tr>
@@ -134,11 +134,11 @@ DEC2026C = [
 </table>
 <h2>Quand choisir Yopmail</h2>
 <ul>
-<li>Vous avez besoin de relire un message plusieurs jours plus tard, sans créer de compte : ses 8 jours de conservation sont un vrai avantage.</li>
-<li>Le site où vous vous inscrivez accepte les adresses Yopmail.</li>
+<li>Vous êtes habitué à son interface et le site où vous vous inscrivez accepte ses adresses.</li>
 </ul>
 <h2>Quand choisir adresse-temporaire.fr</h2>
 <ul>
+<li>Vous voulez garder vos messages plus longtemps : 10 jours ici, contre 8 chez Yopmail, et 30 jours avec le Pro.</li>
 <li>Le site refuse Yopmail : nos domaines sont beaucoup moins bloqués, et vous pouvez passer de l'un à l'autre.</li>
 <li>Vous voulez que personne d'autre ne puisse lire vos messages : réservez votre adresse avec un compte gratuit, sans mot de passe.</li>
 <li>Vous voulez être prévenu dès qu'un message arrive, au lieu d'actualiser la page.</li>
@@ -165,7 +165,7 @@ DEC2026C = [
 <li>Après un certain temps, les messages sont effacés. Votre vraie boîte n'a rien reçu.</li>
 </ol>
 <h2>Combien de temps dure-t-il ?</h2>
-<p>Ça dépend du service. Certains effacent tout au bout de 10 minutes, d'autres au bout de quelques jours. Sur adresse-temporaire.fr, les messages restent une heure sans compte, 24 heures avec un compte gratuit qui réserve votre adresse, et 30 jours avec le Pro. Notre guide <a href="/blog/adresse-mail-temporaire-longue-duree/">adresse mail temporaire longue durée</a> compare les options.</p>
+<p>Ça dépend du service. Certains effacent tout au bout de 10 minutes, d'autres au bout de quelques jours. Sur adresse-temporaire.fr, les messages restent 10 jours sans compte comme avec un compte gratuit qui réserve votre adresse, et 30 jours avec le Pro. Notre guide <a href="/blog/adresse-mail-temporaire-longue-duree/">adresse mail temporaire longue durée</a> compare les options.</p>
 <h2>Quand l'utiliser</h2>
 <ul>
 <li>Recevoir un <a href="/blog/recevoir-code-verification-sans-donner-son-mail/">code de vérification</a> sans donner son adresse.</li>
@@ -194,7 +194,7 @@ DEC2026C = [
 "body": """
 <p>Un <strong>mail éphémère</strong> est une adresse e-mail faite pour ne pas durer. Vous l'utilisez le temps de recevoir un message, puis tout s'efface : les messages, et parfois l'adresse elle-même. Aucun compte à créer, aucune donnée personnelle à donner, aucun spam qui vous suit ensuite.</p>
 <h2>Pourquoi « éphémère » ?</h2>
-<p>Parce que tout est prévu pour disparaître. Sur <a href="/">adresse-temporaire.fr</a>, sans compte, chaque message est supprimé définitivement au bout d'une heure. Le site qui vous a écrit peut continuer à envoyer des publicités : elles atterriront dans une boîte que plus personne ne regarde.</p>
+<p>Parce que tout est prévu pour disparaître. Sur <a href="/">adresse-temporaire.fr</a>, sans compte, chaque message est supprimé définitivement au bout de 10 jours. Le site qui vous a écrit peut continuer à envoyer des publicités : elles atterriront dans une boîte que plus personne ne regarde.</p>
 <h2>Comment créer un mail éphémère</h2>
 <ol>
 <li>Ouvrez <a href="/">adresse-temporaire.fr</a> : une adresse est déjà générée pour vous.</li>
@@ -213,7 +213,7 @@ DEC2026C = [
 <ul>
 <li>Un mail éphémère est fait pour <strong>recevoir</strong> : il ne sert pas à écrire à quelqu'un.</li>
 <li>Ne l'utilisez pas pour un compte que vous voudrez récupérer dans six mois.</li>
-<li>Sans compte, la boîte n'est pas protégée par un mot de passe : n'y recevez rien de sensible. Pour une boîte privée, un compte gratuit réserve votre adresse, et les messages y restent 24 heures.</li>
+<li>Sans compte, la boîte n'est pas protégée par un mot de passe : n'y recevez rien de sensible. Pour une boîte privée, un compte gratuit réserve votre adresse, et les messages y restent 10 jours.</li>
 </ul>
 <h2>Mail éphémère ou alias ?</h2>
 <p>Un alias (comme ceux de Gmail, Outlook ou Apple) renvoie les messages vers votre vraie boîte : pratique pour trier, moins pour s'isoler du spam. Le mail éphémère, lui, coupe complètement le lien. Notre comparatif <a href="/blog/mail-jetable-ou-alias/">mail jetable ou alias</a> vous aide à choisir.</p>
@@ -236,9 +236,9 @@ DEC2026C = [
 <li>Les messages reçus apparaissent sur la page, en direct, images et pièces jointes comprises.</li>
 </ol>
 <h2>Pour quelques heures</h2>
-<p>Sans compte, les messages restent une heure. C'est parfait pour recevoir un code de vérification, un lien de confirmation ou un document à télécharger tout de suite.</p>
+<p>Sans compte, les messages restent 10 jours. C'est parfait pour recevoir un code de vérification, un lien de confirmation ou un document à télécharger tout de suite.</p>
 <h2>Pour quelques jours</h2>
-<p>Si vous avez besoin de recevoir plusieurs messages sur la durée, créez un compte gratuit : il suffit d'un code reçu par e-mail, sans mot de passe. Votre adresse est alors réservée et privée, et les messages restent 24 heures. Le Pro garde les messages 30 jours et permet jusqu'à 100 adresses.</p>
+<p>Si vous avez besoin de recevoir plusieurs messages sur la durée, créez un compte gratuit : il suffit d'un code reçu par e-mail, sans mot de passe. Votre adresse est alors réservée et privée, et les messages restent 10 jours. Le Pro garde les messages 30 jours et permet jusqu'à 100 adresses.</p>
 <h2>Bien choisir son adresse</h2>
 <ul>
 <li>Vous pouvez garder l'adresse générée au hasard, la plus discrète.</li>

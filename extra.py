@@ -15,7 +15,7 @@ EXTRA = {
 </ul>
 <h2>Questions fréquentes</h2>
 <h3>Un mail jetable est-il vraiment gratuit ?</h3>
-<p>Oui. Sur adresse-temporaire.fr, l'adresse, la réception et la lecture des messages sont gratuites, sans inscription. Le compte, facultatif, est gratuit lui aussi : il réserve une adresse privée dont les messages sont gardés 24 heures.</p>
+<p>Oui. Sur adresse-temporaire.fr, l'adresse, la réception et la lecture des messages sont gratuites, sans inscription. Le compte, facultatif, est gratuit lui aussi : il réserve une adresse privée dont les messages sont gardés 10 jours.</p>
 <h3>Peut-on recevoir des pièces jointes ?</h3>
 <p>Oui : les images s'affichent dans le message et les pièces jointes (PDF, photos, documents) se téléchargent d'un clic, jusqu'à 10 Mo par message, avec ou sans compte. Les fichiers exécutables sont refusés.</p>
 <h3>Le site que j'utilise saura-t-il que c'est une adresse jetable ?</h3>
@@ -26,13 +26,13 @@ EXTRA = {
 <p>Le site fonctionne de la même façon sur mobile. L'astuce la plus pratique : ouvrez adresse-temporaire.fr dans un onglet, copiez l'adresse, passez à l'application ou au site qui la demande, puis revenez sur l'onglet pour lire le message. Sur iPhone comme sur Android, l'adresse reste gardée dans le navigateur tant que vous ne videz pas ses données.</p>
 <p>Vous pouvez aussi ajouter le site à votre écran d'accueil, depuis le menu de partage du navigateur. Il s'ouvrira alors comme une petite application, en un geste.</p>
 <h2>Générer une nouvelle adresse</h2>
-<p>Le bouton <strong>Nouvelle adresse</strong> crée une autre adresse aléatoire. C'est utile si vous voulez séparer deux inscriptions, ou si vous avez partagé l'ancienne par erreur. L'ancienne adresse n'est pas supprimée pour autant : ses messages s'effacent simplement au bout d'une heure.</p>
+<p>Le bouton <strong>Nouvelle adresse</strong> crée une autre adresse aléatoire. C'est utile si vous voulez séparer deux inscriptions, ou si vous avez partagé l'ancienne par erreur. L'ancienne adresse n'est pas supprimée pour autant : ses messages s'effacent simplement au bout de 10 jours.</p>
 <h2>Trois exemples concrets</h2>
 <p><strong>Le Wi-Fi d'un hôtel.</strong> La page de connexion demande un e-mail. Vous collez l'adresse temporaire, vous êtes connecté. Personne ne vous enverra d'offres pendant les six prochains mois.</p>
 <p><strong>Un guide PDF gratuit.</strong> Le site envoie le lien de téléchargement par e-mail. Il arrive dans la boîte temporaire, vous téléchargez le fichier, et c'est terminé.</p>
 <p><strong>Un essai d'application.</strong> Vous voulez juste voir à quoi ressemble un service. Vous créez le compte avec l'adresse temporaire et validez le code. Si l'application vous plaît, vous changerez l'adresse du compte pour votre vraie adresse dans ses réglages.</p>
 <h2>Garder la même adresse plusieurs jours</h2>
-<p>Sans compte, l'adresse est gardée dans votre navigateur, mais les messages ne restent qu'une heure. Si vous voulez retrouver vos messages le lendemain, ou utiliser l'adresse depuis un autre appareil, créez un compte gratuit : l'adresse réservée est conservée sur votre compte et ses messages pendant 24 heures. Nous détaillons ce fonctionnement dans <a href="/blog/adresse-mail-temporaire-avec-mot-de-passe/">garder sa boîte privée</a>.</p>
+<p>Sans compte, l'adresse est gardée dans votre navigateur, mais les messages ne restent que 10 jours. Si vous voulez retrouver vos messages le lendemain, ou utiliser l'adresse depuis un autre appareil, créez un compte gratuit : l'adresse réservée est conservée sur votre compte et ses messages pendant 10 jours. Nous détaillons ce fonctionnement dans <a href="/blog/adresse-mail-temporaire-avec-mot-de-passe/">garder sa boîte privée</a>.</p>
 """,
 "mail-jetable-gmail": """
 <h2>Comment créer un filtre pour un alias Gmail</h2>
@@ -59,7 +59,7 @@ EXTRA = {
 "mail-jetable-10-minutes": """
 <h2>Pourquoi les codes arrivent parfois en retard</h2>
 <p>La plupart des e-mails de vérification arrivent en quelques secondes. Mais certains sites les envoient par lots, toutes les quelques minutes, ou les retardent quand beaucoup de monde s'inscrit en même temps. D'autres attendent que vous ayez rempli tout votre profil avant d'envoyer le lien de confirmation. Avec une boîte limitée à dix minutes, ces cas tournent vite à la course contre la montre.</p>
-<p>Une heure laisse de la marge, sans que les messages ne traînent indéfiniment.</p>
+<p>Dix jours laissent de la marge, sans que les messages ne traînent indéfiniment.</p>
 <h2>Que se passe-t-il quand la durée est écoulée ?</h2>
 <p>Les messages sont supprimés automatiquement de nos serveurs. L'adresse, elle, reste utilisable : si vous la gardez dans votre navigateur, de nouveaux messages pourront encore y arriver. C'est pratique si vous devez recevoir un deuxième code plus tard, par exemple pour une connexion depuis un nouvel appareil.</p>
 <h2>Durée de conservation et vie privée</h2>
@@ -72,7 +72,7 @@ EXTRA = {
 </ul>
 <h2>Questions fréquentes</h2>
 <h3>Peut-on prolonger la durée d'une boîte sans compte ?</h3>
-<p>Non, sans compte les messages restent une heure. Pour une durée plus longue, réservez l'adresse avec un compte gratuit (24 heures).</p>
+<p>Sans compte, les messages restent 10 jours. Pour aller jusqu'à 30 jours, passez Pro ; pour une adresse privée, réservez-la avec un compte gratuit.</p>
 <h3>Mon adresse disparaît-elle si je ferme le navigateur ?</h3>
 <p>Non, elle est gardée dans votre navigateur. Elle ne disparaît que si vous effacez ses données, ou si vous étiez en navigation privée.</p>
 """,

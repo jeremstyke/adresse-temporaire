@@ -1,7 +1,7 @@
 # Deuxième série de guides programmés (2 déc 2026, demande de Jeremy : « plein de guides » avant l'extension Chrome).
 # Un guide par jour ouvré du 10 au 24 déc 2026, à la suite de articles_dec2026.py.
-# Faits du site utilisés ici (vérifiés le 2 déc 2026) : sans compte, messages effacés au bout d'une heure ; compte gratuit
-# (connexion par code reçu par e-mail, sans mot de passe) = adresse réservée et privée, messages gardés 24 heures ;
+# Faits du site utilisés ici (vérifiés le 2 déc 2026) : sans compte, messages effacés au bout de 10 jours ; compte gratuit
+# (connexion par code reçu par e-mail, sans mot de passe) = adresse réservée et privée, messages gardés 10 jours ;
 # alertes à chaque e-mail (notifications du navigateur, bot Telegram) ; deux domaines au choix (@adresse-temporaire.fr et
 # @jetboxmail.com) ; on peut choisir le nom de son adresse ; images et pièces jointes reçues jusqu'à 10 Mo (fichiers
 # exécutables refusés) ; appli installable. Pas de prix ni de Premium dans ces textes. Jamais de plateforme précise
@@ -96,7 +96,7 @@ DEC2026B = [
 <li><strong>Réservez l'adresse</strong> si vous comptez la réutiliser.</li>
 </ul>
 <h2>Réserver son adresse pour qu'elle soit privée</h2>
-<p>Avec le compte gratuit, qui se crée sans mot de passe grâce à un code reçu par e-mail, vous réservez votre adresse personnalisée : plus personne d'autre ne peut ouvrir sa boîte, et les messages sont gardés 24 heures au lieu d'une heure. Vous pouvez aussi être alerté à chaque nouveau message.</p>
+<p>Avec le compte gratuit, qui se crée sans mot de passe grâce à un code reçu par e-mail, vous réservez votre adresse personnalisée : plus personne d'autre ne peut ouvrir sa boîte, et les messages sont gardés 10 jours. Vous pouvez aussi être alerté à chaque nouveau message.</p>
 <h2>Quels noms choisir selon l'usage</h2>
 <ul>
 <li><strong>Une boutique</strong> : nom-de-la-boutique-2026, pour repérer d'où viennent les messages.</li>
@@ -150,7 +150,7 @@ DEC2026B = [
 <h2>Une interface entièrement en français</h2>
 <p>Pas de boutons traduits approximativement ni de pubs en anglais : tout est clair du premier coup, y compris l'aide et les guides. C'est utile quand on dépanne un parent ou un enfant qui crée son premier compte.</p>
 <h2>Le RGPD et un éditeur identifiable</h2>
-<p>Un service édité en France applique le règlement européen sur les données personnelles et affiche des mentions légales avec un éditeur identifiable. Vous savez qui gère le service et comment ses données sont traitées. Sur adresse-temporaire.fr, les messages sont effacés automatiquement : au bout d'une heure sans compte, 24 heures sur une adresse réservée.</p>
+<p>Un service édité en France applique le règlement européen sur les données personnelles et affiche des mentions légales avec un éditeur identifiable. Vous savez qui gère le service et comment ses données sont traitées. Sur adresse-temporaire.fr, les messages sont effacés automatiquement : au bout de 10 jours, avec ou sans compte.</p>
 <h2>Un domaine en .fr</h2>
 <p>Une adresse en @adresse-temporaire.fr inspire davantage confiance dans un formulaire français qu'un nom de domaine étranger obscur. Et comme ce domaine est récent, il est moins souvent bloqué que ceux des grands services historiques. En cas de refus, un second domaine, @jetboxmail.com, est disponible en un clic.</p>
 <h2>Des usages pensés pour la France</h2>
@@ -181,13 +181,13 @@ DEC2026B = [
 <h2>Rouvrir la boîte</h2>
 <p>Une fois l'adresse retrouvée, touchez <strong>Choisir mon adresse</strong> sur <a href="/">adresse-temporaire.fr</a> et tapez exactement le même nom et le même domaine. Les nouveaux messages arriveront dans cette boîte.</p>
 <h2>Et les anciens messages ?</h2>
-<p>Un mail jetable n'est pas fait pour garder : les messages sont effacés automatiquement, au bout d'une heure sans compte, ou de 24 heures sur une adresse réservée. Un message plus ancien ne peut pas être récupéré, par personne. C'est justement ce qui protège votre vie privée.</p>
+<p>Un mail jetable n'est pas fait pour garder : les messages sont effacés automatiquement, au bout de 10 jours, avec ou sans compte. Un message plus ancien ne peut pas être récupéré, par personne. C'est justement ce qui protège votre vie privée.</p>
 <h3>La solution si vous avez besoin d'un nouveau message</h3>
 <p>Demandez au site de renvoyer le message : « renvoyer le code », « mot de passe oublié », « renvoyer l'e-mail de confirmation ». Il arrivera dans la boîte rouverte.</p>
 <h2>Ne plus perdre une adresse importante</h2>
 <ol>
 <li><strong>Réservez l'adresse</strong> avec le compte gratuit : elle est à vous, privée, et vous la retrouvez dans Mon compte depuis n'importe quel appareil.</li>
-<li><strong>Activez les alertes</strong> pour ne pas rater un message pendant les 24 heures.</li>
+<li><strong>Activez les alertes</strong> pour ne pas rater un message pendant ces 10 jours.</li>
 <li><strong>Changez d'adresse sur le site</strong> si le compte devient important : mettez votre vraie adresse dans ses paramètres.</li>
 </ol>
 <p>Pour un compte que vous garderez des mois, une adresse jetable n'est pas le bon choix. Notre guide <a href="/blog/adresse-mail-temporaire-longue-duree/">adresse temporaire longue durée</a> aide à choisir.</p>
@@ -313,7 +313,7 @@ DEC2026B = [
 </ul>
 <p>Certains sites refusent toutes les adresses temporaires. Notre guide <a href="/blog/site-refuse-mail-jetable/">pourquoi un site refuse votre mail jetable</a> explique pourquoi et quoi faire.</p>
 <h2>Attention au délai</h2>
-<p>Sans compte, les messages sont effacés au bout d'une heure. Si vous aurez besoin de revenir (mot de passe oublié, nouveau code), réservez l'adresse avec le compte gratuit : elle devient privée et garde les messages 24 heures. Activez aussi l'alerte à chaque e-mail pour ne rien rater.</p>
+<p>Sans compte, les messages sont effacés au bout de 10 jours. Si vous aurez besoin de revenir (mot de passe oublié, nouveau code), réservez l'adresse avec le compte gratuit : elle devient privée et garde les messages 10 jours. Activez aussi l'alerte à chaque e-mail pour ne rien rater.</p>
 <h2>Quand ne pas utiliser d'adresse jetable</h2>
 <p>Pour la banque, l'administration, un achat important ou un compte que vous garderez, donnez votre vraie adresse : vous en aurez besoin pour récupérer le compte ou recevoir une facture plus tard.</p>
 """,

@@ -20,13 +20,13 @@ ARTICLES = [
 <li>les messages arrivent en quelques secondes, avec leurs liens cliquables ;</li>
 <li>aucune inscription, aucun nom, aucune carte bancaire.</li>
 </ul>
-<p>Sans compte, les messages restent une heure, puis ils sont effacés définitivement. C'est largement assez pour une inscription ou un code de vérification.</p>
+<p>Sans compte, les messages restent 10 jours, puis ils sont effacés définitivement. C'est largement assez pour une inscription ou un code de vérification.</p>
 <h2>Le compte gratuit : pour qui, pour quoi</h2>
 <p>Un compte gratuit est utile seulement si vous voulez garder une adresse plus longtemps. Il vous donne :</p>
 <ul>
 <li><strong>une adresse réservée</strong>, à votre nom ou au nom de votre choix, que personne d'autre ne peut utiliser ;</li>
 <li><strong>une boîte privée</strong> : vous seul lisez ses messages ;</li>
-<li><strong>24 heures de conservation</strong> au lieu d'une heure.</li>
+<li><strong>une adresse à vous</strong>, que personne d'autre ne peut prendre.</li>
 </ul>
 <p>Le compte se crée avec un simple code envoyé par e-mail, sans mot de passe à retenir. Pour en savoir plus, lisez notre guide <a href="/blog/adresse-mail-temporaire-avec-mot-de-passe/">adresse mail temporaire avec mot de passe</a>.</p>
 <h2>Gratuit ailleurs : les pièges à éviter</h2>
@@ -78,7 +78,7 @@ ARTICLES = [
 <p>Dans tous ces cas, votre vraie boîte reste propre. Si le site revend ses fichiers ou subit une fuite de données, c'est l'adresse jetable qui circule, pas la vôtre.</p>
 <h2>Comment ça marche, concrètement</h2>
 <p>Sur <a href="/">adresse-temporaire.fr</a>, une adresse est créée automatiquement dès que vous ouvrez la page. Vous la copiez, vous la collez dans le formulaire du site, et le message arrive en quelques secondes dans la boîte affichée sous l'adresse. Rien à installer, aucun mot de passe.</p>
-<p>Sans compte, les messages sont effacés au bout d'une heure. C'est largement suffisant pour recevoir un code de vérification, qui expire de toute façon en quelques minutes.</p>
+<p>Sans compte, les messages sont effacés au bout de 10 jours. C'est largement suffisant pour recevoir un code de vérification, qui expire de toute façon en quelques minutes.</p>
 <h2>Les limites à connaître</h2>
 <p>Un mail jetable n'est pas une boîte mail classique, et c'est voulu :</p>
 <ul>
@@ -113,7 +113,7 @@ ARTICLES = [
 <h2>Les erreurs à éviter</h2>
 <ul>
 <li><strong>Utiliser l'adresse pour un compte important.</strong> Si vous perdez l'accès, vous ne pourrez pas réinitialiser votre mot de passe. Voir <a href="/blog/mail-jetable/">quand ne pas utiliser de mail jetable</a>.</li>
-<li><strong>Attendre trop longtemps.</strong> Sans compte, les messages disparaissent au bout d'une heure.</li>
+<li><strong>Attendre trop longtemps.</strong> Sans compte, les messages disparaissent au bout de 10 jours.</li>
 <li><strong>Fermer l'onglet avant d'avoir copié l'adresse.</strong> Elle reste dans votre navigateur, mais si vous utilisez la navigation privée, elle sera perdue à la fermeture.</li>
 </ul>
 <h2>Et si le message n'arrive pas ?</h2>
@@ -145,27 +145,27 @@ ARTICLES = [
 {
 "slug": "mail-jetable-10-minutes",
 "title": "Mail jetable 10 minutes : combien de temps garder son adresse ?",
-"desc": "10 minutes, 1 heure, 24 heures, 30 jours : quelle durée choisir pour une adresse mail temporaire selon votre usage.",
+"desc": "10 minutes, 10 jours, 30 jours : quelle durée choisir pour une adresse mail temporaire selon votre usage.",
 "date": "2026-11-21",
 "cat": "Les bases",
 "body": """
 <p>L'expression <strong>mail jetable 10 minutes</strong> vient des premiers services qui supprimaient l'adresse au bout de dix minutes. Aujourd'hui, la bonne durée dépend surtout de ce que vous voulez faire.</p>
 <h2>10 minutes : trop court dans bien des cas</h2>
 <p>Dix minutes suffisent pour un code de vérification reçu immédiatement. Mais certains sites envoient leur e-mail avec du retard, ou demandent de confirmer l'adresse puis de revenir plus tard. Une boîte qui disparaît trop vite vous oblige alors à tout recommencer.</p>
-<h2>1 heure : le bon réglage par défaut</h2>
-<p>Sur <a href="/">adresse-temporaire.fr</a>, sans compte, les messages sont gardés une heure. C'est assez pour recevoir un code, confirmer une inscription ou télécharger un fichier, et assez court pour que rien ne traîne.</p>
-<h2>24 heures : pour les inscriptions en plusieurs étapes</h2>
-<p>Avec un compte gratuit, vous réservez une adresse qui devient privée, et ses messages sont gardés 24 heures. Utile pour un essai gratuit qui envoie plusieurs messages dans la journée, ou une commande dont la confirmation arrive plus tard.</p>
-<h2>Plus de 24 heures : votre vraie adresse</h2>
+<h2>10 jours : le réglage par défaut ici</h2>
+<p>Sur <a href="/">adresse-temporaire.fr</a>, sans compte, les messages sont gardés 10 jours (les pièces jointes 24 heures). C'est assez pour recevoir un code en retard, un rappel ou un suivi, sans que rien ne traîne indéfiniment.</p>
+<h2>Une adresse privée : pour les inscriptions en plusieurs étapes</h2>
+<p>Avec un compte gratuit, vous réservez une adresse qui devient privée : personne d'autre ne peut lire ses messages, toujours gardés 10 jours. Utile pour un essai gratuit qui envoie plusieurs messages dans la journée, ou une commande dont la confirmation arrive plus tard.</p>
+<h2>Plus d'un mois : votre vraie adresse</h2>
 <p>Si vous testez un service pendant plusieurs semaines ou attendez le suivi d'un colis, une adresse jetable n'est plus le bon outil : utilisez votre adresse habituelle, ou un alias de votre messagerie que vous pourrez couper plus tard.</p>
 <h2>Quelle durée pour quel usage</h2>
 <table>
 <thead><tr><th>Usage</th><th>Durée conseillée</th></tr></thead>
 <tbody>
-<tr><td>Code de vérification, Wi-Fi public</td><td>1 heure</td></tr>
-<tr><td>Téléchargement d'un guide, newsletter à tester</td><td>1 heure</td></tr>
-<tr><td>Inscription avec plusieurs e-mails dans la journée</td><td>24 heures</td></tr>
-<tr><td>Essai gratuit de quelques jours, suivi de commande</td><td>30 jours</td></tr>
+<tr><td>Code de vérification, Wi-Fi public</td><td>Quelques minutes</td></tr>
+<tr><td>Téléchargement d'un guide, newsletter à tester</td><td>Quelques jours</td></tr>
+<tr><td>Inscription avec plusieurs e-mails sur quelques jours</td><td>10 jours</td></tr>
+<tr><td>Essai gratuit d'un mois, suivi de commande</td><td>30 jours (Pro)</td></tr>
 </tbody></table>
 <p>Pour un compte que vous garderez des mois, aucune adresse jetable n'est adaptée : utilisez votre vraie adresse ou un alias, comme expliqué dans <a href="/blog/mail-jetable-ou-alias/">ce comparatif</a>.</p>
 """},
@@ -206,7 +206,7 @@ ARTICLES = [
 <ul>
 <li>elle devient <strong>privée</strong> : vous seul pouvez lire ses messages, même si quelqu'un tape exactement la même adresse ;</li>
 <li>elle est <strong>gardée sur votre compte</strong>, vous la retrouvez depuis n'importe quel appareil ;</li>
-<li>ses messages sont conservés <strong>24 heures</strong>.</li>
+<li>ses messages sont conservés <strong>10 jours</strong>.</li>
 </ul>
 <h2>Et sans mot de passe à retenir</h2>
 <p>Plutôt qu'un mot de passe de plus, la connexion se fait avec un code à 6 chiffres envoyé sur votre adresse e-mail. Vous tapez le code, vous êtes connecté. Rien à retenir, rien qui puisse fuiter.</p>
@@ -340,7 +340,7 @@ ARTICLES = [
 <h3>La taille</h3>
 <p>Un message peut peser jusqu'à 10 Mo, pièces jointes comprises. Pour un fichier plus gros, l'expéditeur passe souvent par un lien de téléchargement : ce lien apparaît dans le texte du message et fonctionne normalement sur une adresse jetable.</p>
 <h3>La durée</h3>
-<p>Sans compte, les messages sont effacés au bout d'une heure. Avec le compte gratuit, ils restent 24 heures. Les pièces jointes sont effacées en même temps que le message : téléchargez le fichier dès qu'il arrive et rangez-le sur votre appareil.</p>
+<p>Sans compte, les messages sont effacés au bout de 10 jours. Avec le compte gratuit, ils restent 10 jours. Les pièces jointes sont effacées en même temps que le message : téléchargez le fichier dès qu'il arrive et rangez-le sur votre appareil.</p>
 <h3>La confidentialité</h3>
 <p>Sans compte, une boîte temporaire est publique : toute personne qui tape exactement la même adresse voit les mêmes messages. Avec un nom généré au hasard, le risque est très faible, mais il n'est pas nul. Les adresses réservées avec un compte sont privées : vous seul y avez accès.</p>
 <h2>Les précautions à prendre avec un fichier reçu</h2>
@@ -367,7 +367,7 @@ ARTICLES = [
 <h3>Adresse-temporaire.fr garde-t-il les pièces jointes ?</h3>
 <p>Oui, pour tout le monde, avec ou sans compte : jusqu'à 10 Mo par message, effacés en même temps que le message. Les fichiers exécutables sont refusés.</p>
 <h3>Combien de temps un lien de téléchargement reste-t-il visible ?</h3>
-<p>Aussi longtemps que le message : une heure sans compte, 24 heures avec le compte gratuit. Ouvrez-le dès réception.</p>
+<p>Aussi longtemps que le message, soit 10 jours, mais les pièces jointes sont effacées au bout de 24 heures. Ouvrez-le dès réception.</p>
 <h3>Puis-je envoyer une pièce jointe depuis une adresse jetable ?</h3>
 <p>Non. Une adresse temporaire sert uniquement à recevoir. Cela évite que le service soit détourné pour envoyer du spam.</p>
 """},

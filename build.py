@@ -22,7 +22,7 @@ T = {
   "inbox": "Boîte de réception", "live": "Actualisation auto", "waiting": "En attente de messages...", "waiting_sub": "Les nouveaux messages arrivent ici automatiquement.",
   "back": "Retour à la boîte", "delete": "Supprimer", "from": "De", "imgs": "Afficher les images",
   "imgs_note": "Images masquées pour protéger votre vie privée.",
-  "kept": "Les messages sont effacés automatiquement au bout d'une heure.",
+  "kept": "Les messages sont effacés automatiquement au bout de 10 jours.",
   "err": "Connexion impossible pour le moment. Nouvel essai dans quelques secondes.",
   "how_h": "Comment ça marche",
   "how": [["Copiez l'adresse", "Une adresse est créée pour vous dès l'ouverture de la page. Aucune inscription, aucun mot de passe."],
@@ -33,7 +33,7 @@ T = {
   "faq_h": "Questions fréquentes",
   "faq": [["C'est vraiment gratuit ?", "Oui. Sans compte, c'est gratuit et sans inscription. Le compte gratuit ajoute une adresse réservée et privée. Le Premium, à 2,99 € par mois, en permet jusqu'à 100, garde les messages 30 jours et transfère vos messages vers votre vraie boîte."],
           ["Peut-on recevoir des images et des pièces jointes ?", "Oui, gratuitement et sans compte. Les images s'affichent dans le message et les pièces jointes (PDF, photos, documents) se téléchargent d'un clic, jusqu'à 10 Mo par message. Elles sont effacées avec le message. Les fichiers exécutables (.exe, .bat...) sont refusés pour votre sécurité."],
-          ["Combien de temps les messages restent-ils ?", "Une heure sans compte, 24 heures sur une adresse réservée avec le compte gratuit, 30 jours en Premium. Ensuite, ils sont supprimés définitivement."],
+          ["Combien de temps les messages restent-ils ?", "10 jours, avec ou sans compte, et 30 jours en Pro. Les pièces jointes sont gardées 24 heures (30 jours en Pro). Ensuite, ils sont supprimés définitivement."],
           ["Puis-je recevoir mes e-mails sur Telegram ?", "Oui. Le bot @JetboxMailBot vous donne une adresse jetable dans Telegram et affiche les messages reçus. Si vous avez un compte sur le site, ouvrez « Mon compte » puis « Recevoir mes e-mails sur Telegram » : chaque message reçu sur vos adresses réservées vous arrive aussi dans Telegram, gratuitement."],
           ["Puis-je envoyer des e-mails ?", "Non. L'adresse sert uniquement à recevoir, ce qui évite qu'elle soit utilisée pour envoyer du spam."],
           ["Quelqu'un d'autre peut-il lire mes messages ?", "Sans compte, toute personne qui connaît exactement l'adresse peut voir sa boîte : préférez une adresse générée au hasard. Avec un compte, vos adresses réservées sont privées : vous seul pouvez lire leurs messages. Dans tous les cas, ne l'utilisez pas pour des informations sensibles (banque, santé, administration)."],
@@ -350,7 +350,7 @@ function render(ms){var ul=$("list");ul.innerHTML="";$("empty").style.display=ms
   b.onclick=function(){open(m.id)};li.appendChild(b);ul.appendChild(li)})}
 var last=[];
 function keep(){var k=$("keep");k.innerHTML="";
- if(mine(me)){k.appendChild(el("b",null,"Adresse privée"));k.appendChild(txt(" : réservée à votre compte, messages gardés "+(acct.premium?"30 jours":"24 heures")+"."));$("knote").textContent="Seul votre compte peut lire cette boîte.";return}
+ if(mine(me)){k.appendChild(el("b",null,"Adresse privée"));k.appendChild(txt(" : réservée à votre compte, messages gardés "+(acct.premium?"30 jours":"10 jours")+"."));$("knote").textContent="Seul votre compte peut lire cette boîte.";return}
  $("knote").textContent=L.kept;
  var b=el("button","link",acct?"Réserver cette adresse":"Garder cette adresse et la rendre privée");b.type="button";
  b.onclick=function(){if(!acct){openDlg();return}reserve(me)};
@@ -394,7 +394,7 @@ $("f2").onsubmit=function(e){e.preventDefault();$("e2").textContent="";$("b2").d
 var acct0=false; // 22 nov 2026 (Jeremy): a signed-in visitor with a reserved address lands on it, not on a random one
 function setAcct(a){if(a&&!acct&&lg("at_push")==="1")setTimeout(function(){pushSub(false)},0);acct=a;$("acct").textContent=a?(a.premium?"Mon compte Premium":"Mon compte"):"Mon compte";$("acct").classList.toggle("on",!!a);var first=!!a&&!acct0;acct0=!!a;if(first&&!qa&&a.addrs&&a.addrs.length&&!mine(me)){setAddr(a.addrs[0]);return}keep()}
 function fill(){if(!acct)return;$("pn").textContent=acct.premium?"Premium":"Compte gratuit";
- $("pd").textContent=acct.addrs.length+" / "+acct.max+" adresse"+(acct.max>1?"s":"")+" réservée"+(acct.max>1?"s":"")+", messages gardés "+(acct.premium?"30 jours":"24 heures")+(acct.premium&&acct.premium_until?", jusqu'au "+new Date(acct.premium_until).toLocaleDateString("fr-FR"):"");
+ $("pd").textContent=acct.addrs.length+" / "+acct.max+" adresse"+(acct.max>1?"s":"")+" réservée"+(acct.max>1?"s":"")+", messages gardés "+(acct.premium?"30 jours":"10 jours")+(acct.premium&&acct.premium_until?", jusqu'au "+new Date(acct.premium_until).toLocaleDateString("fr-FR"):"");
  $("ptag").textContent=acct.premium?"Premium":"Gratuit";$("ptag").className="tag"+(acct.premium?" p":"");
  var ul=$("my");ul.innerHTML="";$("mye").textContent=acct.addrs.length?"":"Aucune adresse réservée pour l'instant.";
  acct.addrs.forEach(function(a){var li=document.createElement("li");var s=el("span","a"+(a===me?" cur":""),a+"@"+DOM);s.appendChild(document.createElement("br"));s.appendChild(document.createTextNode(a+"@"+(DOM===DOMS[0]?DOMS[1]:DOMS[0])));
@@ -506,8 +506,8 @@ def index(t):
 {AD300}
 <aside class="vpnb"><div><span class="sp">Partenaire recommandé</span><b>Votre adresse est cachée. Et votre connexion ?</b><p>Sur un Wi-Fi public, à l'hôtel ou au café, n'importe qui peut espionner ce que vous faites. NordVPN chiffre tout votre trafic et masque votre adresse IP, sur téléphone comme sur ordinateur.</p></div><a class="btn vb" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire-accueil" target="_blank" rel="sponsored noopener">Protéger ma connexion avec NordVPN</a><small>Lien affilié, sans surcoût pour vous.</small></aside>
 <section class="c" id="offres"><h2>Gratuit ou Premium</h2><div class="plans">
- <div><h3>Sans compte</h3><p class="pr">0 €</p><ul><li>Une adresse jetable tout de suite</li><li>Messages effacés après 1 heure</li><li>Boîte publique : toute personne qui connaît l'adresse peut la lire</li></ul></div>
- <div><h3>Compte gratuit</h3><p class="pr">0 €</p><ul><li>1 adresse réservée à votre nom (libérée après 30 jours sans aucun message reçu)</li><li>Privée : vous seul lisez ses messages</li><li>Messages gardés 24 heures</li><li>Alerte sur Telegram à chaque message</li></ul><button class="btn ghost" type="button" data-acct>Créer mon compte</button></div>
+ <div><h3>Sans compte</h3><p class="pr">0 €</p><ul><li>Une adresse jetable tout de suite</li><li>Messages gardés 10 jours</li><li>Boîte publique : toute personne qui connaît l'adresse peut la lire</li></ul></div>
+ <div><h3>Compte gratuit</h3><p class="pr">0 €</p><ul><li>1 adresse réservée à votre nom (libérée après 30 jours sans aucun message reçu)</li><li>Privée : vous seul lisez ses messages</li><li>Messages gardés 10 jours</li><li>Alerte sur Telegram à chaque message</li></ul><button class="btn ghost" type="button" data-acct>Créer mon compte</button></div>
  <div class="hi"><h3>Premium</h3><p class="pr">2,99 € <small>par mois</small></p><ul><li>Jusqu'à 100 adresses réservées et privées</li><li>Messages transférés vers votre vraie boîte, ou simple alerte par e-mail (30 par jour)</li><li>Messages gardés 30 jours</li><li>Pièces jointes reçues aussi sur Telegram</li><li>Sans engagement</li></ul><button class="btn" type="button" data-acct>Passer Premium</button></div>
 </div></section>
 <div class="iban" id="iban" hidden role="region" aria-label="{esc(t['ban_t'])}"><img src="/icon-192.png" alt="" width="44" height="44"><div><b>{esc(t['ban_t'])}</b><span>{esc(t['ban_p'])}</span></div><button class="btn" id="ibanb" type="button">{esc(t['ban_b'])}</button><button class="x" id="ibanx" type="button" aria-label="{esc(t['ban_x'])}">&times;</button></div>
@@ -524,12 +524,12 @@ def index(t):
 LEGAL_FR = f"""<main><h1>Mentions légales et confidentialité</h1>
 <section class="c"><h2>Éditeur</h2><p>Le site adresse-temporaire.fr est édité par Jérémy Dacier-Jury, entrepreneur individuel (immatriculation en cours). Contact : <a href="mailto:contact@{DOMAIN}">contact@{DOMAIN}</a>.</p></section>
 <section class="c"><h2>Hébergement</h2><p>Pages du site : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Réception des e-mails : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Stockage temporaire des messages : Supabase, Inc., 970 Toa Payoh North #07-04, Singapour.</p></section>
-<section class="c"><h2>Fonctionnement et conservation</h2><p>Les adresses servent uniquement à recevoir des messages. Sans compte, chaque message est conservé une heure au maximum. Sur une adresse réservée, il est conservé 24 heures (compte gratuit) ou 30 jours (Premium), puis supprimé définitivement. Avec le compte gratuit, une adresse réservée qui ne reçoit aucun message pendant 30 jours est libérée et peut être reprise par quelqu'un d'autre ; en Premium, vos adresses restent à vous tant que l'abonnement est actif. En Premium, les pièces jointes sont conservées avec le message, et si vous l'activez, chaque message reçu est transféré (ou signalé) à l'adresse e-mail de votre compte, via Resend, dans la limite de 30 transferts par jour. Si vous reliez votre compte à notre bot Telegram (@JetboxMailBot), chaque message reçu sur vos adresses réservées vous est aussi envoyé dans Telegram (Telegram FZ-LLC), qui conserve alors une copie dans votre conversation avec le bot. L'adresse que vous utilisez et votre session sont gardées dans votre navigateur (stockage local).</p></section>
+<section class="c"><h2>Fonctionnement et conservation</h2><p>Les adresses servent uniquement à recevoir des messages. Sans compte, chaque message est conservé 10 jours au maximum. Sur une adresse réservée, il est conservé 10 jours (compte gratuit) ou 30 jours (Premium), puis supprimé définitivement. Avec le compte gratuit, une adresse réservée qui ne reçoit aucun message pendant 30 jours est libérée et peut être reprise par quelqu'un d'autre ; en Premium, vos adresses restent à vous tant que l'abonnement est actif. En Premium, les pièces jointes sont conservées avec le message, et si vous l'activez, chaque message reçu est transféré (ou signalé) à l'adresse e-mail de votre compte, via Resend, dans la limite de 30 transferts par jour. Si vous reliez votre compte à notre bot Telegram (@JetboxMailBot), chaque message reçu sur vos adresses réservées vous est aussi envoyé dans Telegram (Telegram FZ-LLC), qui conserve alors une copie dans votre conversation avec le bot. L'adresse que vous utilisez et votre session sont gardées dans votre navigateur (stockage local).</p></section>
 <section class="c"><h2>Comptes</h2><p>Si vous créez un compte, nous conservons votre adresse e-mail, vos adresses réservées et la date de fin de votre Premium, tant que le compte existe. Les codes de connexion sont envoyés par Resend (Resend, Inc., États-Unis). Le paiement du Premium est géré par Gumroad (Gumroad, Inc., États-Unis), qui nous transmet uniquement l'e-mail d'achat et le statut de l'abonnement. Si vous reliez Telegram, nous conservons aussi votre identifiant Telegram et la langue de votre application. Le Premium acheté dans le bot est payé en étoiles Telegram, géré par Telegram. Pour supprimer votre compte, écrivez à <a href="mailto:contact@{DOMAIN}">contact@{DOMAIN}</a>.</p></section>
 <section class="c"><h2>Liens affiliés</h2><p>Certains liens du site sont des liens affiliés (NordVPN) : si vous vous abonnez via ces liens, nous touchons une commission, sans surcoût pour vous. Ils sont signalés par la mention « Partenaire » ou « Lien affilié ».</p></section>
 <section class="c"><h2>Cookies et statistiques</h2><p>Le site n'utilise pas de cookies. Un compteur anonyme du nombre d'adresses créées et de messages reçus par jour est tenu, sans adresse IP. Une mesure d'audience anonyme compte aussi les pages vues, avec un numéro tiré au hasard gardé sur votre appareil (jamais votre adresse IP ni vos messages).</p></section>
 <section class="c"><h2>Usage interdit et signalement</h2><p>Il est interdit d'utiliser ce service pour une fraude, du harcèlement, l'usurpation d'identité ou toute activité illégale. Pour signaler un abus ou un contenu illicite, écrivez à <a href="mailto:contact@{DOMAIN}">contact@{DOMAIN}</a> en indiquant l'adresse concernée. Les contenus signalés sont supprimés sans délai.</p></section>
-<section class="c"><h2>Vos droits</h2><p>Conformément au RGPD, vous pouvez demander l'accès ou la suppression de données vous concernant à l'adresse de contact ci-dessus. Si vous avez un compte, vous pouvez aussi le supprimer vous-même à tout moment depuis « Mon compte », bouton « Supprimer mon compte » : votre adresse e-mail, vos adresses réservées et leurs messages sont effacés immédiatement. Les messages étant effacés au bout d'une heure, il est en général impossible d'en fournir une copie après ce délai.</p></section></main>"""
+<section class="c"><h2>Vos droits</h2><p>Conformément au RGPD, vous pouvez demander l'accès ou la suppression de données vous concernant à l'adresse de contact ci-dessus. Si vous avez un compte, vous pouvez aussi le supprimer vous-même à tout moment depuis « Mon compte », bouton « Supprimer mon compte » : votre adresse e-mail, vos adresses réservées et leurs messages sont effacés immédiatement. Les messages étant effacés au bout de 10 jours, il est en général impossible d'en fournir une copie après ce délai.</p></section></main>"""
 
 LEGAL_EN = f"""<main><h1>Legal notice and privacy</h1>
 <section class="c"><h2>Publisher</h2><p>adresse-temporaire.fr is published by Jérémy Dacier-Jury, sole trader (registration in progress), France. Contact: <a href="mailto:contact@{DOMAIN}">contact@{DOMAIN}</a>.</p></section>
@@ -566,8 +566,8 @@ w("mentions-legales.html", legal(T["fr"], LEGAL_FR, "/mentions-legales.html", "M
 _C = lambda h, p: f'<section class="c"><h2>{h}</h2>{p}</section>\n'
 CONF_FR = '<main><h1>Politique de confidentialité</h1>\n<p class="lead">Mise à jour le 2 décembre 2026. Cette page explique quelles données utilisent le site adresse-temporaire.fr, son compte gratuit, l\'offre Pro et l\'extension Chrome « Adresse temporaire », pourquoi, et combien de temps.</p>\n' + "".join([
  _C("Qui est responsable", '<p>Jérémy Dacier-Jury, éditeur d\'adresse-temporaire.fr. Contact pour toute question sur vos données : <a href="mailto:contact@adresse-temporaire.fr">contact@adresse-temporaire.fr</a>.</p>'),
- _C("En bref", '<ul><li>Pas d\'inscription obligatoire, pas de cookies, pas de pub ciblée.</li><li>Nous ne vendons et ne louons aucune donnée.</li><li>Les messages reçus sont effacés automatiquement : 1 heure sans compte, 24 heures avec le compte gratuit, 30 jours avec le Pro.</li><li>Vous pouvez supprimer votre compte vous-même, à tout moment.</li></ul>'),
- _C("Sans compte", '<p>Le site vous attribue une adresse au hasard. Cette adresse et vos réglages sont gardés dans votre navigateur (stockage local), pas sur nos serveurs. Les messages reçus sur l\'adresse sont stockés sur notre serveur pour pouvoir vous les afficher, puis supprimés au bout d\'une heure. Toute personne qui connaît une adresse non réservée peut lire sa boîte : ne l\'utilisez pas pour des informations sensibles.</p>'),
+ _C("En bref", '<ul><li>Pas d\'inscription obligatoire, pas de cookies, pas de pub ciblée.</li><li>Nous ne vendons et ne louons aucune donnée.</li><li>Les messages reçus sont effacés automatiquement : 10 jours sans compte comme avec le compte gratuit, 30 jours avec le Pro.</li><li>Vous pouvez supprimer votre compte vous-même, à tout moment.</li></ul>'),
+ _C("Sans compte", '<p>Le site vous attribue une adresse au hasard. Cette adresse et vos réglages sont gardés dans votre navigateur (stockage local), pas sur nos serveurs. Les messages reçus sur l\'adresse sont stockés sur notre serveur pour pouvoir vous les afficher, puis supprimés au bout de 10 jours (les pièces jointes au bout de 24 heures). Toute personne qui connaît une adresse non réservée peut lire sa boîte : ne l\'utilisez pas pour des informations sensibles.</p>'),
  _C("Avec un compte gratuit ou Pro", '<p>Nous conservons votre adresse e-mail (pour vous envoyer un code de connexion), vos adresses réservées, et la date de fin de votre Pro si vous l\'avez pris. Une adresse réservée n\'est lisible que par vous. Si vous activez le transfert (Pro), les messages reçus sont envoyés à l\'e-mail de votre compte. Si vous reliez Telegram, nous gardons votre identifiant Telegram et la langue de votre application pour vous envoyer vos messages dans le bot @JetboxMailBot. Ces données sont gardées tant que le compte existe.</p>'),
  _C("Paiement du Pro", '<p>Le Pro (1 € TTC pour 1 an, paiement unique sans renouvellement) est payé sur Gumroad. Nous ne voyons jamais votre carte bancaire : Gumroad nous transmet seulement l\'e-mail d\'achat et la confirmation du paiement.</p>'),
  _C("L\'extension Chrome", '<p>L\'extension garde sur votre ordinateur (stockage de Chrome) l\'adresse temporaire créée, le domaine choisi et la liste des messages déjà vus. Pour afficher vos messages, elle envoie seulement cette adresse temporaire à notre serveur, une fois par minute. Elle ne lit pas les pages que vous visitez, ne collecte pas votre historique, votre vraie adresse e-mail ni aucune autre donnée personnelle. Quand vous l\'installez ou ouvrez un lien vers le site, la page s\'ouvre avec la mention « extension » pour nos statistiques de visites.</p>'),
@@ -643,9 +643,9 @@ EN_REPL = [
  ('<p class="pr">0 €</p>', '<p class="pr">$0</p>'),
  ('<a class="brand" href="/">', '<a class="brand" href="/en/">'),
  ("<h3>Sans compte</h3>", "<h3>No account</h3>"),
- ("<li>Une adresse jetable tout de suite</li><li>Messages effacés après 1 heure</li><li>Boîte publique : toute personne qui connaît l'adresse peut la lire</li>", "<li>A disposable address right away</li><li>Messages erased after 1 hour</li><li>Public inbox: anyone who knows the address can read it</li>"),
+ ("<li>Une adresse jetable tout de suite</li><li>Messages gardés 10 jours</li><li>Boîte publique : toute personne qui connaît l'adresse peut la lire</li>", "<li>A disposable address right away</li><li>Messages erased after 1 hour</li><li>Public inbox: anyone who knows the address can read it</li>"),
  ("<h3>Compte gratuit</h3>", "<h3>Free account</h3>"),
- ("<li>1 adresse réservée à votre nom (libérée après 30 jours sans aucun message reçu)</li><li>Privée : vous seul lisez ses messages</li><li>Messages gardés 24 heures</li><li>Alerte sur Telegram à chaque message</li>", "<li>1 address reserved for you (released after 30 days without any message)</li><li>Private: only you can read its messages</li><li>Messages kept 24 hours</li><li>Telegram alert for every message</li>"),
+ ("<li>1 adresse réservée à votre nom (libérée après 30 jours sans aucun message reçu)</li><li>Privée : vous seul lisez ses messages</li><li>Messages gardés 10 jours</li><li>Alerte sur Telegram à chaque message</li>", "<li>1 address reserved for you (released after 30 days without any message)</li><li>Private: only you can read its messages</li><li>Messages kept 24 hours</li><li>Telegram alert for every message</li>"),
  ("Créer mon compte", "Create my account"),
  ('2,99 € <small>par mois</small>', '$2.99 <small>per month</small>'),
  ("<li>Jusqu'à 100 adresses réservées et privées</li><li>Messages transférés vers votre vraie boîte, ou simple alerte par e-mail (30 par jour)</li><li>Messages gardés 30 jours</li><li>Pièces jointes reçues aussi sur Telegram</li><li>Sans engagement</li>", "<li>Up to 100 reserved, private addresses</li><li>Messages forwarded to your real inbox, or a simple email alert (30 per day)</li><li>Messages kept 30 days</li><li>Attachments kept (10 MB per message), also delivered on Telegram</li><li>Cancel anytime</li>"),
@@ -678,7 +678,7 @@ EN_REPL = [
  # textes du script
  ('"il y a "+Math.floor(d/1440)+" j"', 'Math.floor(d/1440)+" d ago"'),
  ('"Adresse privée"', '"Private address"'),
- ('" : réservée à votre compte, messages gardés "+(acct.premium?"30 jours":"24 heures")+"."', '": reserved for your account, messages kept "+(acct.premium?"30 days":"24 hours")+"."'),
+ ('" : réservée à votre compte, messages gardés "+(acct.premium?"30 jours":"10 jours")+"."', '": reserved for your account, messages kept "+(acct.premium?"30 days":"24 hours")+"."'),
  ('"Seul votre compte peut lire cette boîte."', '"Only your account can read this inbox."'),
  ('"Réserver cette adresse":"Garder cette adresse et la rendre privée"', '"Reserve this address":"Keep this address and make it private"'),
  ('" (compte gratuit)"', '" (free account)"'),
@@ -691,7 +691,7 @@ EN_REPL = [
  ('"Erreur, réessayez."', '"Error, try again."'), ('"Connexion impossible."', '"Can\'t connect."'),
  ('"My account Premium"', '"My Premium account"'),
  ('"Premium":"Compte gratuit"', '"Premium":"Free account"'),
- ('" adresse"+(acct.max>1?"s":"")+" réservée"+(acct.max>1?"s":"")+", messages gardés "+(acct.premium?"30 jours":"24 heures")+(acct.premium&&acct.premium_until?", jusqu\'au "+new Date(acct.premium_until).toLocaleDateString("fr-FR"):"")',
+ ('" adresse"+(acct.max>1?"s":"")+" réservée"+(acct.max>1?"s":"")+", messages gardés "+(acct.premium?"30 jours":"10 jours")+(acct.premium&&acct.premium_until?", jusqu\'au "+new Date(acct.premium_until).toLocaleDateString("fr-FR"):"")',
   '" reserved address"+(acct.max>1?"es":"")+", messages kept "+(acct.premium?"30 days":"24 hours")+(acct.premium&&acct.premium_until?", until "+new Date(acct.premium_until).toLocaleDateString("en-GB"):"")'),
  ('"Premium":"Gratuit"', '"Premium":"Free"'),
  ('>Gérer mon abonnement Premium</a> (carte bancaire, arrêt)', '>Manage my Premium subscription</a> (card, cancel)'),
@@ -1044,3 +1044,34 @@ _p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
 _ms = list(_re3.finditer(r'<div class="pub pub300" data-pub="300">.*?</a></div>\n?', _h))
 for _m in reversed(_ms[1:]): _h = _h[:_m.start()] + _h[_m.end():]
 open(_p, "w").write(_h)
+
+# 2 déc 2026 (Jeremy : « les mêmes fonctions que Yopmail », « copie un peu la page sans trop ») :
+# en haut de l'outil, un grand champ « tapez un nom, ouvrez la boîte » toujours visible ; boutons Actualiser et Tout supprimer.
+_p = os.path.join(ROOT, "index.html"); _h = open(_p).read()
+if "facon-yopmail" not in _h:
+    _m = _re3.search(r'  <form id="pickform">.*?</form>\n', _h, _re3.S)
+    assert _m, "pickform"
+    _form = _m.group(0); _h = _h.replace(_form, "", 1)
+    _form = _form.replace(">Utiliser</button>", ">Ouvrir la boîte</button>").replace('placeholder="nom-de-votre-choix"', 'placeholder="tapez un nom"')
+    _a = '<div class="addr"><label for="addr" id="addrl">'
+    assert _a in _h
+    _h = _h.replace(_a, '<div class="addr"><!-- facon-yopmail --><p class="ouvre">Ouvrir n\'importe quelle boîte : tapez un nom</p>\n' + _form + '<label for="addr" id="addrl">', 1)
+    _h = _h.replace('<span class="live"><i></i>', '<span class="boxa"><button class="link" id="refresh" type="button">Actualiser</button><button class="link" id="delall" type="button">Tout supprimer</button></span><span class="live"><i></i>', 1)
+    _a = '$("choose").onclick=function(){'
+    assert _a in _h
+    _h = _h.replace(_a, '$("refresh").onclick=function(){load()};$("delall").onclick=function(){if(!last.length||!confirm("Supprimer tous les messages de cette boîte ?"))return;var ids=last.map(function(m){return m.id});Promise.all(ids.map(function(id){return api("/del?a="+encodeURIComponent(me)+"&id="+id,{method:"POST"})})).then(function(){last=[];closeView();render([])})};' + _a, 1)
+    _h = _h.replace("function setAddr(v){me=v;", 'function setAddr(v){me=v;try{$("pickin").value=v}catch(e){}', 1)
+    _k = _h.rfind("</body>"); _h = _h[:_k] + '<script>try{var _pi=document.getElementById("pickin"),_v=localStorage.getItem("at_addr");if(_pi&&_v&&!_pi.value)_pi.value=_v.replace(/"/g,"")}catch(e){}</script>' + _h[_k:]
+    _h = _h.replace("</head>", """<style>
+main.home .ouvre{margin:0 0 8px;font-weight:600;text-align:center;color:#16213b}
+main.home #pick{display:flex!important;flex-wrap:nowrap;margin:0 0 18px;gap:0;border:2px solid #2852b8;border-radius:12px;overflow:hidden;background:#fff}
+main.home #pick input{flex:1;min-width:0;width:auto;border:0;border-radius:0;padding:14px 12px;font-size:17px;outline:none}
+main.home #pick .dom{padding:0 10px;font-size:14px;align-self:center;white-space:nowrap}
+main.home #pick button{border:0;border-radius:0;background:#2852b8;color:#fff;padding:0 18px;font-weight:600;white-space:nowrap;align-self:stretch;margin:0;min-height:48px}
+main.home #pickerr{position:absolute}
+main.home #choose{display:none}
+main.home .boxa{display:flex;gap:14px;font-size:13px;font-weight:500}
+main.home .boxh{gap:10px;flex-wrap:wrap}
+@media(max-width:640px){main.home #pick{flex-wrap:wrap}main.home #pick input{flex:1 1 100%;border-bottom:1px solid #dde2ec}main.home #pick .dom{padding:10px}main.home #pick button{flex:1;padding:12px}}
+</style></head>""", 1)
+    open(_p, "w").write(_h)
