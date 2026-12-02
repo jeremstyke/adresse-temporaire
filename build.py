@@ -12,7 +12,7 @@ T = {
   "title": "Mail jetable gratuit : adresse mail temporaire en 1 clic",
   "desc": "Mail jetable gratuit, sans inscription : votre adresse mail jetable est prête en un clic. Recevez codes et liens de validation, puis tout s'efface.",
   "h1": "Votre mail jetable, prêt tout de suite.",
-  "lead": "Gardez votre vraie boîte loin des spams. Utilisez cette adresse pour vous inscrire, recevez le code ou le lien de validation ici, et oubliez-la.",
+  "lead": "Gardez votre vraie boîte loin des spams. Utilisez cette adresse pour vous inscrire, recevez ici le code, le lien de validation, les images et les pièces jointes, puis oubliez-la.",
   "your": "Votre adresse temporaire",
   "copy": "Copier", "copied": "Copiée", "new": "Nouvelle adresse", "choose": "Choisir mon adresse",
   "choose_ph": "nom-de-votre-choix", "choose_ok": "Utiliser", "choose_bad": "3 à 40 caractères : lettres, chiffres, point, tiret.",
@@ -31,7 +31,8 @@ T = {
   "why_h": "Pourquoi utiliser une adresse mail jetable ?",
   "why": "Chaque fois que vous donnez votre vraie adresse, vous prenez le risque de recevoir des pubs pendant des années, ou de la voir fuiter lors d'un piratage. Une adresse jetable vous protège : vous testez un service, téléchargez un livre blanc ou accédez à un Wi-Fi sans rien laisser derrière vous. Ce générateur d'e-mail jetable crée une nouvelle adresse à chaque clic, gratuitement et sans inscription, sur un domaine français.",
   "faq_h": "Questions fréquentes",
-  "faq": [["C'est vraiment gratuit ?", "Oui. Sans compte, c'est gratuit et sans inscription. Le compte gratuit ajoute une adresse réservée et privée. Le Premium, à 2,99 € par mois, en permet jusqu'à 100, garde les messages 30 jours, transfère vos messages vers votre vraie boîte et garde les pièces jointes."],
+  "faq": [["C'est vraiment gratuit ?", "Oui. Sans compte, c'est gratuit et sans inscription. Le compte gratuit ajoute une adresse réservée et privée. Le Premium, à 2,99 € par mois, en permet jusqu'à 100, garde les messages 30 jours, et transfère vos messages vers votre vraie boîte."],
+          ["Peut-on recevoir des images et des pièces jointes ?", "Oui, gratuitement et sans compte. Les images s'affichent dans le message et les pièces jointes (PDF, photos, documents) se téléchargent d'un clic, jusqu'à 10 Mo par message. Elles sont effacées avec le message. Les fichiers exécutables (.exe, .bat...) sont refusés pour votre sécurité."],
           ["Combien de temps les messages restent-ils ?", "Une heure sans compte, 24 heures sur une adresse réservée avec le compte gratuit, 30 jours en Premium. Ensuite, ils sont supprimés définitivement."],
           ["Puis-je recevoir mes e-mails sur Telegram ?", "Oui. Le bot @JetboxMailBot vous donne une adresse jetable dans Telegram et affiche les messages reçus. Si vous avez un compte sur le site, ouvrez « Mon compte » puis « Recevoir mes e-mails sur Telegram » : chaque message reçu sur vos adresses réservées vous arrive aussi dans Telegram, gratuitement."],
           ["Puis-je envoyer des e-mails ?", "Non. L'adresse sert uniquement à recevoir, ce qui évite qu'elle soit utilisée pour envoyer du spam."],
@@ -51,7 +52,7 @@ T = {
   "title": "Free temporary email address, disposable inbox | Adresse-Temporaire.fr",
   "desc": "Get a free temporary email address in one click, no sign-up. Receive verification codes and links, then everything is erased after one hour.",
   "h1": "A disposable email address, ready right now.",
-  "lead": "Keep your real inbox away from spam. Use this address to sign up, receive the code or confirmation link here, and forget about it.",
+  "lead": "Keep your real inbox away from spam. Use this address to sign up, receive the code, confirmation link, images and attachments here, and forget about it.",
   "your": "Your temporary address",
   "copy": "Copy", "copied": "Copied", "new": "New address", "choose": "Pick my address",
   "choose_ph": "name-of-your-choice", "choose_ok": "Use", "choose_bad": "3 to 40 characters: letters, numbers, dot, dash.",
@@ -73,6 +74,7 @@ T = {
   "faq": [["Is it really free?", "Yes, completely, with no sign-up."],
           ["How long are messages kept?", "One hour after they arrive, then they are permanently deleted. Nothing is kept."],
           ["Can I send emails?", "No. The address can only receive, so it can't be used to send spam."],
+          ["Can I receive images and attachments?", "Yes, for free and without an account. Images show inside the message and attachments (PDF, photos, documents) download in one tap, up to 10 MB per message. They are erased with the message. Executable files (.exe, .bat...) are refused for your safety."],
           ["Can someone else read my messages?", "Anyone who knows the exact address can see its inbox. Don't use it for anything sensitive (banking, health, government) and prefer a randomly generated address."],
           ["Will I get my address back if I come back?", "Yes, it's kept in your browser. You can also create a new one at any time."],
           ["Why do some sites reject the address?", "Some services block disposable addresses. In that case, use your usual address."]],
@@ -489,7 +491,7 @@ def index(t):
 <section class="c" id="offres"><h2>Gratuit ou Premium</h2><div class="plans">
  <div><h3>Sans compte</h3><p class="pr">0 €</p><ul><li>Une adresse jetable tout de suite</li><li>Messages effacés après 1 heure</li><li>Boîte publique : toute personne qui connaît l'adresse peut la lire</li></ul></div>
  <div><h3>Compte gratuit</h3><p class="pr">0 €</p><ul><li>1 adresse réservée à votre nom (libérée après 30 jours sans aucun message reçu)</li><li>Privée : vous seul lisez ses messages</li><li>Messages gardés 24 heures</li><li>Alerte sur Telegram à chaque message</li></ul><button class="btn ghost" type="button" data-acct>Créer mon compte</button></div>
- <div class="hi"><h3>Premium</h3><p class="pr">2,99 € <small>par mois</small></p><ul><li>Jusqu'à 100 adresses réservées et privées</li><li>Messages transférés vers votre vraie boîte, ou simple alerte par e-mail (30 par jour)</li><li>Messages gardés 30 jours</li><li>Pièces jointes conservées (10 Mo par message), reçues aussi sur Telegram</li><li>Sans engagement</li></ul><button class="btn" type="button" data-acct>Passer Premium</button></div>
+ <div class="hi"><h3>Premium</h3><p class="pr">2,99 € <small>par mois</small></p><ul><li>Jusqu'à 100 adresses réservées et privées</li><li>Messages transférés vers votre vraie boîte, ou simple alerte par e-mail (30 par jour)</li><li>Messages gardés 30 jours</li><li>Pièces jointes reçues aussi sur Telegram</li><li>Sans engagement</li></ul><button class="btn" type="button" data-acct>Passer Premium</button></div>
 </div></section>
 <div class="iban" id="iban" hidden role="region" aria-label="{esc(t['ban_t'])}"><img src="/icon-192.png" alt="" width="44" height="44"><div><b>{esc(t['ban_t'])}</b><span>{esc(t['ban_p'])}</span></div><button class="btn" id="ibanb" type="button">{esc(t['ban_b'])}</button><button class="x" id="ibanx" type="button" aria-label="{esc(t['ban_x'])}">&times;</button></div>
 <aside class="tgx app" id="appx"><div><b>{esc(t['app_t'])}</b><p>{esc(t['app_p'])}</p><p class="sm" id="appmsg" role="status"></p></div><button class="btn" id="appbtn" type="button">{esc(t['app_b'])}</button></aside>
@@ -563,7 +565,7 @@ EN_REPL = [
  ("<li>1 adresse réservée à votre nom (libérée après 30 jours sans aucun message reçu)</li><li>Privée : vous seul lisez ses messages</li><li>Messages gardés 24 heures</li><li>Alerte sur Telegram à chaque message</li>", "<li>1 address reserved for you (released after 30 days without any message)</li><li>Private: only you can read its messages</li><li>Messages kept 24 hours</li><li>Telegram alert for every message</li>"),
  ("Créer mon compte", "Create my account"),
  ('2,99 € <small>par mois</small>', '$2.99 <small>per month</small>'),
- ("<li>Jusqu'à 100 adresses réservées et privées</li><li>Messages transférés vers votre vraie boîte, ou simple alerte par e-mail (30 par jour)</li><li>Messages gardés 30 jours</li><li>Pièces jointes conservées (10 Mo par message), reçues aussi sur Telegram</li><li>Sans engagement</li>", "<li>Up to 100 reserved, private addresses</li><li>Messages forwarded to your real inbox, or a simple email alert (30 per day)</li><li>Messages kept 30 days</li><li>Attachments kept (10 MB per message), also delivered on Telegram</li><li>Cancel anytime</li>"),
+ ("<li>Jusqu'à 100 adresses réservées et privées</li><li>Messages transférés vers votre vraie boîte, ou simple alerte par e-mail (30 par jour)</li><li>Messages gardés 30 jours</li><li>Pièces jointes reçues aussi sur Telegram</li><li>Sans engagement</li>", "<li>Up to 100 reserved, private addresses</li><li>Messages forwarded to your real inbox, or a simple email alert (30 per day)</li><li>Messages kept 30 days</li><li>Attachments kept (10 MB per message), also delivered on Telegram</li><li>Cancel anytime</li>"),
  ("Passer Premium, 2,99 € par mois", "Go Premium, $2.99 per month"),
  ('<p class="sm" id="gonote" style="margin:6px 0 0;color:#4a5672">Paiement sécurisé par Gumroad, débité en dollars (l\'équivalent de 2,99 €, au taux du jour).</p>', ""),
  ("Passer Premium", "Go Premium"),
@@ -792,7 +794,7 @@ for _f in ["index.html", "en/index.html"]:
     _h = _re2.sub(r'\n <div class="hi"><h3>Premium</h3>.*?</div>\n', "\n", _h, count=1, flags=_re2.S)
     _h = _h.replace("<h2>Gratuit ou Premium</h2>", "<h2>Sans compte ou avec un compte gratuit</h2>").replace("<h2>Free or Premium</h2>", "<h2>With or without a free account</h2>")
     _h = _re2.sub(r', \{"@type": "Offer", "price": "2.99", "priceCurrency": "[A-Z]+", "name": "Premium"\}', "", _h)
-    _h = _h.replace(" Le Premium, à 2,99 € par mois, en permet jusqu'à 100, garde les messages 30 jours, transfère vos messages vers votre vraie boîte et garde les pièces jointes.", "")
+    _h = _h.replace(" Le Premium, à 2,99 € par mois, en permet jusqu'à 100, garde les messages 30 jours et transfère vos messages vers votre vraie boîte.", "")
     _h = _h.replace(", 30 jours en Premium.", ".").replace(", 30 days with Premium.", ".")
     _h = _re2.sub(r'<a class="btn prem" id="gopro"[^>]*>[^<]*</a>(<p class="sm" id="gonote"[^>]*>[^<]*</p>)?', '<a id="gopro" href="#" hidden></a>', _h)
     _h = _h.replace('g.style.display=acct.premium?"none":"block";if($("gonote"))$("gonote").style.display=acct.premium?"none":"block";', 'g.style.display="none";')

@@ -17,7 +17,7 @@ EXTRA = {
 <h3>Un mail jetable est-il vraiment gratuit ?</h3>
 <p>Oui. Sur adresse-temporaire.fr, l'adresse, la réception et la lecture des messages sont gratuites, sans inscription. Le compte, facultatif, est gratuit lui aussi : il réserve une adresse privée dont les messages sont gardés 24 heures.</p>
 <h3>Peut-on recevoir des pièces jointes ?</h3>
-<p>Non : seul le texte du message s'affiche, avec ses liens. Les fichiers joints ne sont pas conservés.</p>
+<p>Oui : les images s'affichent dans le message et les pièces jointes (PDF, photos, documents) se téléchargent d'un clic, jusqu'à 10 Mo par message, avec ou sans compte. Les fichiers exécutables sont refusés.</p>
 <h3>Le site que j'utilise saura-t-il que c'est une adresse jetable ?</h3>
 <p>Certains sites le détectent et la refusent. La plupart ne vérifient pas. Si l'inscription échoue, consultez <a href="/blog/site-refuse-mail-jetable/">notre guide sur les refus</a>.</p>
 """,

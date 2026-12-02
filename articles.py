@@ -319,13 +319,14 @@ ARTICLES = [
 "body": """
 <p>Vous attendez un fichier, un bon de réduction en PDF ou un document envoyé après une inscription, et vous ne voulez pas donner votre vraie adresse ? Un <strong>mail jetable avec pièce jointe</strong> peut faire l'affaire, à condition de savoir ce que le service garde, combien de temps, et ce qu'il vaut mieux ne jamais recevoir sur une adresse temporaire.</p>
 <h2>Peut-on recevoir une pièce jointe sur un mail jetable ?</h2>
-<p>Oui, mais pas sur tous les services. Beaucoup de sites de mail temporaire n'affichent que le texte du message et ignorent les fichiers joints. C'est un choix volontaire : stocker des fichiers coûte cher et attire les abus, comme l'envoi de fichiers douteux.</p>
+<p>Oui, mais pas sur tous les services. Beaucoup de sites de mail temporaire n'affichent que le texte du message et ignorent les fichiers joints : stocker des fichiers coûte cher et attire les abus, comme l'envoi de fichiers douteux.</p>
 <p>Sur <a href="/">adresse-temporaire.fr</a>, voici comment cela fonctionne :</p>
 <ul>
-<li>le texte du message s'affiche normalement, avec ses liens ;</li>
-<li>les pièces jointes, elles, ne sont pas conservées, avec ou sans compte.</li>
+<li>le texte du message s'affiche normalement, avec ses liens et ses images ;</li>
+<li>les pièces jointes (PDF, photos, documents) sont gardées avec le message et se téléchargent d'un clic, jusqu'à 10 Mo par message, avec ou sans compte ;</li>
+<li>les fichiers exécutables (.exe, .bat, .js...) sont refusés, pour votre sécurité.</li>
 </ul>
-<p>Pour la plupart des usages courants, un code de vérification ou un lien de confirmation, cela suffit largement, puisque ces informations sont dans le texte du mail.</p>
+<p>Vous pouvez donc recevoir un bon de réduction en PDF, un guide ou une photo sans donner votre vraie adresse.</p>
 <h2>Les situations où une pièce jointe sur une adresse jetable a du sens</h2>
 <p>Quelques cas typiques où un fichier joint arrive sur une adresse de passage :</p>
 <ul>
@@ -337,9 +338,9 @@ ARTICLES = [
 <p>Dans tous ces cas, le fichier n'a rien de personnel et vous n'aurez pas besoin de le retrouver dans six mois. C'est exactement le terrain du mail jetable.</p>
 <h2>Les limites à connaître</h2>
 <h3>La taille</h3>
-<p>Pour un gros fichier, l'expéditeur passe souvent par un lien de téléchargement plutôt que par une pièce jointe. Bonne nouvelle : ce lien apparaît dans le texte du message et fonctionne normalement sur une adresse jetable.</p>
+<p>Un message peut peser jusqu'à 10 Mo, pièces jointes comprises. Pour un fichier plus gros, l'expéditeur passe souvent par un lien de téléchargement : ce lien apparaît dans le texte du message et fonctionne normalement sur une adresse jetable.</p>
 <h3>La durée</h3>
-<p>Sans compte, les messages sont effacés au bout d'une heure. Avec le compte gratuit, ils restent 24 heures. Si le lien de téléchargement compte pour vous, téléchargez-le dès qu'il arrive et rangez-le sur votre appareil.</p>
+<p>Sans compte, les messages sont effacés au bout d'une heure. Avec le compte gratuit, ils restent 24 heures. Les pièces jointes sont effacées en même temps que le message : téléchargez le fichier dès qu'il arrive et rangez-le sur votre appareil.</p>
 <h3>La confidentialité</h3>
 <p>Sans compte, une boîte temporaire est publique : toute personne qui tape exactement la même adresse voit les mêmes messages. Avec un nom généré au hasard, le risque est très faible, mais il n'est pas nul. Les adresses réservées avec un compte sont privées : vous seul y avez accès.</p>
 <h2>Les précautions à prendre avec un fichier reçu</h2>
@@ -360,13 +361,11 @@ ARTICLES = [
 <li>un contrat de travail ou une réponse à une candidature.</li>
 </ul>
 <p>Pour ces envois, utilisez votre vraie adresse. Et si vous devez vous-même envoyer des pièces justificatives à la CAF, à l'ANTS ou aux impôts, <a href="https://pdfdemarches.fr/">PDF Démarches</a> vous aide à les mettre au bon format et à la bonne taille.</p>
-<h2>Si vous avez vraiment besoin du fichier</h2>
-<p>Si le site n'envoie le document qu'en pièce jointe et que vous en avez besoin, donnez-lui plutôt votre vraie adresse, ou un alias de votre messagerie que vous pourrez désactiver ensuite.</p>
 <h2>En résumé</h2>
-<p>Recevoir une pièce jointe sur un mail jetable est possible pour les fichiers de passage : guides, bons de réduction, modèles. Sur adresse-temporaire.fr, vous voyez le texte et les liens, mais pas les fichiers joints. Pour tout document personnel ou important, gardez votre vraie adresse. Et si vous vous demandez s'il est possible de répondre depuis une adresse temporaire, lisez <a href="/blog/envoyer-mail-jetable/">peut-on envoyer un mail avec une adresse jetable</a>.</p>
+<p>Recevoir une pièce jointe sur un mail jetable est possible pour les fichiers de passage : guides, bons de réduction, modèles. Sur adresse-temporaire.fr, vous voyez le texte, les liens et les images, et vous téléchargez les fichiers joints jusqu'à 10 Mo. Pour tout document personnel ou important, gardez votre vraie adresse. Et si vous vous demandez s'il est possible de répondre depuis une adresse temporaire, lisez <a href="/blog/envoyer-mail-jetable/">peut-on envoyer un mail avec une adresse jetable</a>.</p>
 <h2>Questions fréquentes</h2>
 <h3>Adresse-temporaire.fr garde-t-il les pièces jointes ?</h3>
-<p>Non. Seul le texte du message s'affiche, avec ses liens. Les fichiers joints ne sont pas conservés, avec ou sans compte.</p>
+<p>Oui, pour tout le monde, avec ou sans compte : jusqu'à 10 Mo par message, effacés en même temps que le message. Les fichiers exécutables sont refusés.</p>
 <h3>Combien de temps un lien de téléchargement reste-t-il visible ?</h3>
 <p>Aussi longtemps que le message : une heure sans compte, 24 heures avec le compte gratuit. Ouvrez-le dès réception.</p>
 <h3>Puis-je envoyer une pièce jointe depuis une adresse jetable ?</h3>
