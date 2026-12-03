@@ -1453,3 +1453,36 @@ _t = _re3.sub(r'(<h2>How it works and retention</h2>).*?(?=<h2>)', lambda m: m.g
 _t = _t.replace("your reserved addresses and your Premium end date", "your reserved addresses and your Pro end date").replace("Premium payment is handled by Gumroad (Gumroad, Inc., USA), which only sends us the purchase email and the subscription status.", "Pro ($1 for 1 year, one-time payment, no renewal) is paid on Gumroad (Gumroad, Inc., USA), which only sends us the purchase email.").replace("Premium bought in the bot is paid in Telegram Stars, handled by Telegram. ", "").replace("To delete your account, email", "You can delete your account yourself from My account, or email")
 _t = _t.replace("Some links on the site are affiliate links (NordVPN): if you subscribe through them, we earn a commission at no extra cost to you. They are marked “Partner” or “Affiliate link”.", "Some links and banners on the site are affiliate links (NordVPN): if you subscribe through them, we earn a commission at no extra cost to you. Banners sold to advertisers are shown in the ad spaces and marked “Ad”.")
 open(_p, "w").write(_t)
+
+# 3 déc 2026 (Jeremy : « la page d'accueil est encore trop longue ») : accueil plus court sur les 2 sites.
+# Une seule phrase d'intro (Yopmail dedans), boîte vide plus basse, outils en tuiles compactes 2 par ligne
+# (la phrase de chaque outil ne s'affiche qu'après un clic, pour les messages de retour).
+_COURT_CSS = """<style>
+main.home .vsyop{display:none}
+main.home .empty{padding:14px 16px 16px}
+main.home>.outils{margin:22px 0 0}
+main.home>.outils h2{font-size:18px;margin:0 0 10px}
+main.home .o-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+main.home .outil{flex-direction:column;justify-content:center;gap:6px;padding:10px 6px;text-align:center;border-radius:12px}
+main.home .o-ic{width:36px;height:36px;border-radius:10px}main.home .o-ic svg{width:22px;height:22px}
+main.home .o-tx{align-items:center}main.home .o-tx b{font-size:13px;line-height:1.25}
+main.home .o-tx span{display:none;font-size:12px}main.home .o-tx span.vu{display:block}
+main.home .o-fl{display:none}
+main.home .gl li a{font-size:15px;line-height:1.35}main.home .gl li{padding:9px 0}main.home .gl li:nth-child(n+4){display:none}
+@media(max-width:640px){main.home .o-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>"""
+_COURT_JS = '<script>document.querySelectorAll(".outil").forEach(function(o){o.addEventListener("click",function(){setTimeout(function(){var s=o.querySelector(".o-tx span");if(s)s.classList.add("vu")},80)})})</script>'
+_COURT = {
+ "index.html": ('<p class="lead">Copiez l\'adresse, ou tapez le nom de votre choix. Les messages arrivent ici.</p>',
+                '<p class="lead">Copiez l\'adresse ou tapez un nom. Comme Yopmail, en mieux : messages gardés 10 jours.</p>'),
+ "jet/index.html": ('<p class="lead">Copy the address, or type any name you like. Messages arrive here.</p>',
+                    '<p class="lead">Copy the address or type any name. Like Yopmail, but better: messages kept 10 days.</p>'),
+}
+for _f, (_a, _b) in _COURT.items():
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    if "/*court*/" in _h: continue
+    assert _a in _h, _f
+    _h = _h.replace(_a, _b, 1)
+    _h = _h.replace("</head>", _COURT_CSS.replace("<style>", "<style>/*court*/", 1) + "</head>", 1)
+    _k = _h.rfind("</body>"); _h = _h[:_k] + _COURT_JS + _h[_k:]
+    open(_p, "w").write(_h)
