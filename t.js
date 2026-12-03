@@ -11,5 +11,25 @@
   var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
   var ref = document.referrer ? (document.referrer.indexOf(location.host) > -1 ? 'interne' : document.referrer.split('/')[2] || '') : '';
   var p = location.pathname + (/[?&]src=/.test(location.search) ? '?src=' + (location.search.match(/[?&]src=([^&]*)/) || [])[1] : '');
-  try { fetch(SB, {method: 'POST', keepalive: true, headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}, body: JSON.stringify({site: SITE, kind: 'view', path: p.slice(0, 290), ref: ref.slice(0, 290), dev: dev, vid: vid, target: ''})}); } catch(e){}
+  function hit(kind, target){ try { fetch(SB, {method: 'POST', keepalive: true, headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}, body: JSON.stringify({site: SITE, kind: kind, path: p.slice(0, 290), ref: ref.slice(0, 290), dev: dev, vid: vid, target: (target || '').slice(0, 100)})}); } catch(e){} }
+  hit('view');
+  // 3 déc 2026 (Jeremy) : on compte aussi ce que les gens font vraiment, pour comparer avec PDF Démarches.
+  // copie (copier l'adresse), nouvelle, ouvre (ouvrir un message), recu (un message arrive, une fois par visite),
+  // envoi (écrire ou répondre), alias, alerte, prive (garder l'adresse), choisir (taper un nom).
+  var faits = {};
+  function une(kind, target){ if (faits[kind]) return; faits[kind] = 1; hit(kind, target); }
+  var CLIC = {copy: 'copie', 'new': 'nouvelle', csend: 'envoi', 'o-alias': 'alias', push: 'alerte', 'o-alerte': 'alerte', 'o-prive': 'prive', 'o-pro': 'pro', 'o-tg': 'telegram', 'o-fav': 'favoris'};
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button,a,li') : null; if (!t) return;
+    if (CLIC[t.id]) return une(CLIC[t.id]);
+    if (t.closest('#list') && t.tagName === 'LI') return une('ouvre');
+    if (t.closest('#keep')) return une('prive');
+  }, true);
+  document.addEventListener('submit', function(e){ if (e.target && e.target.id === 'pickform') une('choisir'); }, true);
+  function veille(){
+    var l = document.getElementById('list'); if (!l) return;
+    var n0 = l.children.length;
+    new MutationObserver(function(){ if (l.children.length > n0) une('recu'); n0 = Math.max(n0, l.children.length); }).observe(l, {childList: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', veille); else veille();
 })();
