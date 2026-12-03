@@ -2,11 +2,11 @@
 # Since Dec 2, 2026 (Jeremy, 22h51): one English guide per weekday, Monday to Friday (10 written at once on Dec 2). See KEYWORDS-EN.md for the topic queue.
 # RULES: 900 to 1300 words, American English, several H2 written as real questions, one table or concrete list,
 # "Frequently asked questions" block with H3, links to 1 or 2 existing guides (/guides/<slug>/), never an em dash or en dash.
-# Product facts (updated Dec 2, 2026, keep them exact): no account = public inbox, messages kept 10 days; free account = 1 private reserved
-# address (released after 30 days without any message), messages kept 10 days, Telegram alerts; Pro = $1 for 1 year, one-time payment,
-# no renewal: up to 100 private addresses, forwarding to your real inbox or email alert (30 per day), messages kept 30 days, attachments
-# up to 10 MB. Each inbox has an anonymous alias (alt.xxx). You can write to another address on the site and reply to a received email
-# (plain text, 5 replies a day). Two domains, same inbox: @jetboxmail.com and @adresse-temporaire.fr.
+# Product facts (updated Dec 3, 2026, keep them exact): EVERYTHING IS FREE, there is no Pro or paid plan anymore (never mention one).
+# No account = public inbox, messages kept 10 days, attachments kept 24 hours. Free account = up to 100 private reserved addresses
+# (released after 30 days without any message), messages kept 30 days, attachments kept, forwarding to your real inbox or email alert
+# (30 per day), Telegram alerts. Two domains, choose your own name, anonymous alias per inbox, write to another address of the site,
+# reply to a received email (plain text, 5 a day). Browser alerts (not on iPhone). No installable app, no ads for now.
 
 GUIDES_EN = [
 {

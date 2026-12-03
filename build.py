@@ -1611,3 +1611,120 @@ for _m in ("site.webmanifest", "jet/site.webmanifest"):
 for _f, _a, _b in (("index.html", "Sur iPhone : touchez Partager puis « Sur l'écran d'accueil », ouvrez l'appli et activez les alertes.", "Sur iPhone, les alertes du site ne sont pas disponibles : recevez vos codes dans Telegram avec le bot @JetboxMailBot."), ("jet/index.html", "On iPhone: tap Share, then Add to Home Screen, open the app and turn alerts on.", "On iPhone, site alerts are not available: get your codes in Telegram with the @JetboxMailBot bot.")):
     _p = os.path.join(ROOT, _f); _h = open(_p).read()
     if _a in _h: open(_p, "w").write(_h.replace(_a, _b))
+
+# 3 déc 2026 (Jeremy) : plus de Pro, tout est gratuit avec un compte gratuit (jusqu'à 100 adresses privées, messages gardés
+# 30 jours sur une adresse privée, transfert vers sa vraie boîte). Produit Gumroad pawfws dépublié. Plus tard : offre « sans pub »
+# à 1 € (fr) et 1 $ (en), quand les pubs The Moneytizer seront en place (le serveur renvoie déjà noads).
+_NOPRO = [
+ # --- accueil français
+ (', {"@type": "Offer", "price": "1", "priceCurrency": "EUR", "name": "Pro 1 an"}', ''),
+ ("Le compte gratuit ajoute une adresse réservée et privée. Le Pro, à 1 € TTC pour 1 an sans renouvellement, en permet jusqu'à 100, garde les messages 30 jours et les transfère vers votre vraie boîte.",
+  "Le compte, gratuit lui aussi, permet de réserver jusqu'à 100 adresses privées, garde leurs messages 30 jours et peut les transférer vers votre vraie boîte."),
+ ("10 jours, avec ou sans compte, et 30 jours en Pro. Les pièces jointes sont gardées 24 heures (30 jours en Pro). Ensuite, ils sont supprimés définitivement.",
+  "10 jours sur une adresse publique, 30 jours sur une adresse privée (compte gratuit). Les pièces jointes sont gardées 24 heures sur une adresse publique, et avec le message sur une adresse privée. Ensuite, ils sont supprimés définitivement."),
+ ('$("acct").textContent=a?(a.premium?"Mon compte Pro":"Mon compte"):"Mon compte"', '$("acct").textContent="Mon compte"'),
+ ('$("pn").textContent=acct.premium?"Pro":"Compte gratuit"', '$("pn").textContent="Compte gratuit"'),
+ ('$("ptag").textContent=acct.premium?"Pro":"Gratuit";$("ptag").className="tag"+(acct.premium?" p":"")', '$("ptag").textContent="Gratuit";$("ptag").className="tag"'),
+ ('"Le compte gratuit permet 1 adresse. Passez Pro (1 € TTC pour 1 an) pour en avoir jusqu\'à 100."', 'ERR.limit'),
+ ('<p class="sm" id="gerer-p" hidden><a id="gerer" href="#" target="_blank" rel="noopener">Gérer mon abonnement Premium</a> (carte bancaire, arrêt)</p>', ''),
+ # --- accueil anglais
+ ('$("acct").textContent=a?(a.premium?"My Pro account":"My account"):"My account"', '$("acct").textContent="My account"'),
+ ('$("pn").textContent=acct.premium?"Pro":"Free account"', '$("pn").textContent="Free account"'),
+ ('$("ptag").textContent=acct.premium?"Pro":"Free";$("ptag").className="tag"+(acct.premium?" p":"")', '$("ptag").textContent="Free";$("ptag").className="tag"'),
+ ('<p class="sm" id="gerer-p" hidden><a id="gerer" href="#" target="_blank" rel="noopener">Manage my Pro purchase</a> (card, cancel)</p>', ''),
+ # --- les 2 : « sans pub » réservé aux futurs acheteurs de l'offre sans pub
+ ('.toggle("pro",!!(a&&a.premium))', '.toggle("pro",!!(a&&a.noads))'),
+ ('$("o-pro").onclick=_acct;', ''),
+ # --- confidentialité (fr)
+ ("son compte gratuit, l'offre Pro et l'extension", "son compte gratuit et l'extension"),
+ ("<li>Les messages reçus sont effacés automatiquement : 10 jours sans compte comme avec le compte gratuit, 30 jours avec le Pro.</li>",
+  "<li>Les messages reçus sont effacés automatiquement : 10 jours sur une adresse publique, 30 jours sur une adresse privée (compte gratuit).</li>"),
+ ("<h2>Avec un compte gratuit ou Pro</h2>", "<h2>Avec un compte gratuit</h2>"),
+ (", et la date de fin de votre Pro si vous l'avez pris.", "."),
+ ("Si vous activez le transfert (Pro), les messages", "Si vous activez le transfert, les messages"),
+ ("<h2>Paiement du Pro</h2><p>Le Pro (1 € TTC pour 1 an, paiement unique sans renouvellement) est payé sur Gumroad. Nous ne voyons jamais votre carte bancaire : Gumroad nous transmet seulement l'e-mail d'achat et la confirmation du paiement.</p>", ""),
+ ("envoi des codes de connexion et des transferts Pro.", "envoi des codes de connexion et des transferts."),
+ ("<li>Gumroad (Gumroad Inc., États-Unis) : paiement du Pro.</li>", ""),
+ (" Les comptes Pro ne voient pas ces encarts.", ""),
+ # --- mentions légales (fr)
+ ("il est conservé 10 jours (compte gratuit) ou 30 jours (Premium), puis supprimé définitivement.", "il est conservé 30 jours, puis supprimé définitivement."),
+ ("est libérée et peut être reprise par quelqu'un d'autre ; en Premium, vos adresses restent à vous tant que l'abonnement est actif. En Premium, les pièces jointes sont conservées avec le message, et si vous l'activez,",
+  "est libérée et peut être reprise par quelqu'un d'autre. Sur une adresse réservée, les pièces jointes sont conservées avec le message, et si vous l'activez,"),
+ ("Avec le compte gratuit, une adresse réservée qui ne reçoit", "Une adresse réservée qui ne reçoit"),
+ ("vos adresses réservées et la date de fin de votre Premium, tant que le compte existe.", "vos adresses réservées, tant que le compte existe."),
+ (" Le Premium acheté dans le bot est payé en étoiles Telegram, géré par Telegram. Le paiement du Pro est géré par Gumroad (Gumroad, Inc., États-Unis), qui nous transmet uniquement l'e-mail d'achat ; c'est un paiement unique, sans abonnement ni renouvellement.", ""),
+ # --- legal (en)
+ ("Messages received on an address are kept 10 days, or 30 days for Pro accounts, then permanently deleted.", "Messages received on a public address are kept 10 days, and 30 days on a reserved address (free account), then permanently deleted."),
+ ("With a free account, one address is reserved and private; a reserved address that receives no message for 30 days is released. With Pro, you can reserve up to 100 addresses, attachments are kept",
+  "With a free account, you can reserve up to 100 private addresses; a reserved address that receives no message for 30 days is released. On a reserved address, attachments are kept"),
+ ("your reserved addresses and your Pro end date for as long", "your reserved addresses for as long"),
+ (" Pro ($1 for 1 year, one-time payment, no renewal) is paid on Gumroad (Gumroad, Inc., USA), which only sends us the purchase email.", ""),
+ # --- guides français
+ ("<p>10 jours, avec ou sans compte, et 30 jours avec le Pro. Les pièces jointes sont effacées au bout de 24 heures (30 jours en Pro).</p>",
+  "<p>10 jours sur une adresse publique, 30 jours sur une adresse privée réservée avec un compte gratuit. Sur une adresse publique, les pièces jointes sont effacées au bout de 24 heures.</p>"),
+ ("<p>Oui : le Pro d'adresse-temporaire.fr garde les messages 30 jours.", "<p>Oui : avec un compte gratuit, une adresse privée d'adresse-temporaire.fr garde ses messages 30 jours."),
+ ("les messages restent 10 jours sans compte comme avec un compte gratuit qui réserve votre adresse, et 30 jours avec le Pro.", "les messages restent 10 jours sans compte, et 30 jours sur une adresse privée réservée avec un compte gratuit."),
+ ("<p>Sans compte, les messages restent 10 jours. Pour aller jusqu'à 30 jours, passez Pro ; pour une adresse privée, réservez-la avec un compte gratuit.</p>",
+  "<p>Sans compte, les messages restent 10 jours. Pour aller jusqu'à 30 jours, réservez votre adresse avec un compte gratuit : elle devient privée.</p>"),
+ ("Votre adresse est alors réservée et privée, et les messages restent 10 jours. Le Pro garde les messages 30 jours et permet jusqu'à 100 adresses.</p>",
+  "Votre adresse est alors réservée et privée, et les messages restent 30 jours. Vous pouvez réserver jusqu'à 100 adresses, gratuitement.</p>"),
+ ("<td>10 jours sans compte comme avec un compte gratuit, 30 jours avec le Pro</td>", "<td>10 jours sans compte, 30 jours sur une adresse privée (compte gratuit)</td>"),
+ ("10 jours ici, contre 8 chez Yopmail, et 30 jours avec le Pro.</li>", "10 jours ici, contre 8 chez Yopmail, et 30 jours sur une adresse privée, gratuitement.</li>"),
+ ("<td>30 jours (Pro)</td>", "<td>30 jours (compte gratuit)</td>"),
+ # --- guides anglais
+ ("<td>Jetbox Mail Pro ($1 for 1 year)</td>", "<td>Jetbox Mail, free account, reserved address</td>"),
+ ("<td>Jetbox Mail, free account</td><td>10 days, private inbox</td>", "<td>Jetbox Mail, free account</td><td>30 days, private inbox</td>"),
+ ("A free account reserves one address; Pro ($1 for 1 year) lets you reserve up to 100.</p>", "A free account lets you reserve up to 100 addresses.</p>"),
+ ("<h2>What Pro adds</h2>\n<p>Pro costs $1 for a whole year, paid once, with no renewal. It adds up to 100 private addresses, messages kept 30 days, forwarding to your real inbox, and no ads. You do not need it to use the site.</p>",
+  "<h2>What a free account adds</h2>\n<p>A free account costs nothing either. It adds up to 100 private addresses, messages kept 30 days, and forwarding to your real inbox. You do not need it to use the site.</p>"),
+ ("<td>Pro, $1 for 1 year</td>", "<td>Free, up to 100 addresses</td>"),
+ ("Jetbox Mail shows a few banners and offers a cheap Pro plan.", "Jetbox Mail is free and may show a few banners."),
+ ("Private, reserved addresses are limited to 1 for free and 100 with Pro.</p>", "Private, reserved addresses are limited to 100 per free account.</p>"),
+ ("\n<h3>Will Pro renew automatically?</h3>\n<p>No. It is a one-time payment for one year.</p>", ""),
+ ("<li><strong>Pro ($1 for 1 year, one-time payment):</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox or an email alert, up to 30 per day.</li>",
+  "<li><strong>Free account, more:</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox or an email alert, up to 30 per day.</li>"),
+ ("Only the optional Pro plan is paid: $1 for a full year, with no renewal.</p>", "The free account is free too.</p>"),
+ ("<p>Messages are kept 10 days, with or without a free account. Pro keeps them 30 days.</p>", "<p>Messages are kept 10 days on a public address, and 30 days on a private address reserved with a free account.</p>"),
+ ("messages are erased after 10 days (30 days with Pro)", "messages are erased after 10 days (30 days on a private address)"),
+ ("<li>Go Pro ($1 for 1 year, one-time payment, no renewal).</li>\n", ""),
+ ("<tr><td>Email alert</td><td>Pro</td>", "<tr><td>Email alert</td><td>Free (account)</td>"),
+ ("<tr><td>Full forwarding</td><td>Pro</td>", "<tr><td>Full forwarding</td><td>Free (account)</td>"),
+ (" Pro addresses do not have that limit while your plan is active.</p>", "</p>"),
+ ("<h3>Do I need Pro to keep my address?</h3>\n<p>No. The free account already gives you one private address. Pro is for people who want several addresses, 30 days of storage, attachments or forwarding.</p>",
+  "<h3>Do I need to pay to keep my address?</h3>\n<p>No. The free account gives you up to 100 private addresses, 30 days of storage, attachments and forwarding.</p>"),
+ ("<li><strong>Pro ($1 for 1 year, one-time payment):</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox if you choose.</li>",
+  "<li><strong>Free account, more:</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox if you choose.</li>"),
+ ("A free account adds one private address. Pro is optional and only matters if you want many addresses, longer storage or forwarding.</p>", "A free account adds private addresses, longer storage and forwarding.</p>"),
+("avec ou sans compte. Avec le Pro (1 € TTC pour un an, sans renouvellement), ils sont gardés <strong>30 jours</strong> et vous pouvez avoir jusqu'à 100 adresses privées.</p>",
+  "sur une adresse publique. Avec un compte gratuit, ils sont gardés <strong>30 jours</strong> sur vos adresses privées, et vous pouvez en avoir jusqu'à 100.</p>"),
+ ("<p>Le Pro garde les messages 30 jours. Au-delà", "<p>Avec un compte gratuit, une adresse privée garde ses messages 30 jours. Au-delà"),
+ ("<thead><tr><th></th><th>No account</th><th>Free account</th><th>Pro</th></tr></thead>\n<tbody>\n<tr><td>Who can read the inbox</td><td>Anyone with the address</td><td>Only you</td><td>Only you</td></tr>\n<tr><td>Reserved addresses</td><td>0</td><td>1</td><td>Up to 100</td></tr>\n<tr><td>How long messages stay</td><td>10 days</td><td>10 days</td><td>30 days</td></tr>\n<tr><td>Forward to your real inbox</td><td>No</td><td>No</td><td>Yes, up to 30 a day</td></tr>\n<tr><td>Price</td><td>$0</td><td>$0</td><td>$1 for 1 year</td></tr>",
+  "<thead><tr><th></th><th>No account</th><th>Free account</th></tr></thead>\n<tbody>\n<tr><td>Who can read the inbox</td><td>Anyone with the address</td><td>Only you</td></tr>\n<tr><td>Reserved addresses</td><td>0</td><td>Up to 100</td></tr>\n<tr><td>How long messages stay</td><td>10 days</td><td>30 days</td></tr>\n<tr><td>Forward to your real inbox</td><td>No</td><td>Yes, up to 30 a day</td></tr>\n<tr><td>Price</td><td>$0</td><td>$0</td></tr>"),
+ ("<td>Free, Pro $1 for 1 year</td>", "<td>Free</td>"),
+("Le compte gratuit ajoute une adresse réservée et privée.</p>", "Le compte, gratuit lui aussi, ajoute jusqu'à 100 adresses réservées et privées.</p>"),
+ ("<li><strong>Free account:</strong> one private address, messages kept 10 days, and an alert on Telegram for each new message if you want it.</li>\n<li><strong>Free account, more:</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox if you choose.</li>",
+  "<li><strong>Free account:</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, forwarding to your real inbox if you choose, and an alert on Telegram for each new message.</li>"),
+("<li><strong>Free account:</strong> one private, reserved address, messages kept 10 days, plus alerts on Telegram. The address is released after 30 days without any message.</li>\n<li><strong>Free account, more:</strong> up to 100 private addresses, messages kept 30 days, attachments up to 10 MB, and forwarding to your real inbox or an email alert, up to 30 per day.</li>",
+  "<li><strong>Free account:</strong> up to 100 private, reserved addresses, messages kept 30 days, attachments up to 10 MB, forwarding to your real inbox or an email alert (up to 30 per day), plus alerts on Telegram. An address is released after 30 days without any message.</li>"),
+(' var g=$("gopro");g.style.display=acct.premium?"none":"block";if($("gonote"))$("gonote").style.display=acct.premium?"none":"block";g.href=GUM+"?wanted=true&uid="+encodeURIComponent(acct.uid)+"&email="+encodeURIComponent(acct.email);', ''),
+ (' var g=$("gopro");g.style.display="none";g.href=GUM+"?wanted=true&uid="+encodeURIComponent(acct.uid)+"&email="+encodeURIComponent(acct.email);', ''),
+ (' var gp=$("gerer-p");if(gp){gp.hidden=!(acct.premium&&acct.gr_sub);if(acct.gr_sub)$("gerer").href="https://app.gumroad.com/subscriptions/"+encodeURIComponent(acct.gr_sub)+"/manage"}', ''),
+ ('<a id="gopro" href="#" hidden></a>', ''),
+]
+_RX_NOPRO = [
+ _re5.compile(r'<button class="outil" id="o-pro".*?</button>', _re5.S),
+ _re5.compile(r'<aside class="tgx pro1">.*?</aside>', _re5.S),
+ _re5.compile(r'<a class="btn prem" id="gopro"[^>]*>[^<]*</a><p class="sm" id="gonote"[^>]*>.*?</p>', _re5.S),
+]
+_nopro_vus = set()
+for _f in _glob5.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
+    if "/media/" in _f: continue
+    _h = open(_f).read(); _n = _h
+    for _a, _b in _NOPRO:
+        if _a in _n: _n = _n.replace(_a, _b); _nopro_vus.add(_a)
+    for _rx in _RX_NOPRO: _n = _rx.sub("", _n)
+    if _n != _h: open(_f, "w").write(_n)
+_manque = [a[:60] for a, b in _NOPRO if a not in _nopro_vus]
+if _manque: print("NOPRO non trouvés :", _manque)
+# page de retour Gumroad du Pro : vers l'accueil dans la bonne langue
+open(os.path.join(ROOT, "pro.html"), "w").write('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><script>location.replace(/^fr/i.test(navigator.language||"")?"https://adresse-temporaire.fr/":"https://jetboxmail.com/")</script></head><body><a href="https://adresse-temporaire.fr/">adresse-temporaire.fr</a></body></html>\n')
