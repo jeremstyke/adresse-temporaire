@@ -469,7 +469,7 @@ def stamp(d):
 def rtime(html):
     n = len(_re.sub(r"<[^>]+>", " ", html).split()); return max(2, round(n/200))
 def card(a):
-    return f'<div class="post">{stamp(a["date"])}<span class="cat">{esc(a["cat"])}</span><h3 class="pt"><a href="/blog/{a["slug"]}/">{esc(a["title"])}</a></h3><p>{esc(a["desc"])}</p><span class="meta">{rtime(a["body"])} min de lecture</span></div>'
+    return f'<div class="post"><span class="cat">{esc(a["cat"])}</span><h3 class="pt"><a href="/blog/{a["slug"]}/">{esc(a["title"])}</a></h3><p>{esc(a["desc"])}</p><span class="meta">{rtime(a["body"])} min de lecture</span></div>'
 
 def index(t):
     other = t["other"]
@@ -740,7 +740,7 @@ MONTHS = ["January","February","March","April","May","June","July","August","Sep
 def edate(d):
     y, m, dd = map(int, d.split("-")); return f"{MONTHS[m-1]} {dd}, {y}"
 def jcard(a):
-    return f'<div class="post"><span class="cat">{esc(a["cat"])}</span><h3 class="pt"><a href="/guides/{a["slug"]}/">{esc(a["title"])}</a></h3><p>{esc(a["desc"])}</p><span class="meta">{edate(a["date"])}, {rtime(a["body"])} min read</span></div>'
+    return f'<div class="post"><span class="cat">{esc(a["cat"])}</span><h3 class="pt"><a href="/guides/{a["slug"]}/">{esc(a["title"])}</a></h3><p>{esc(a["desc"])}</p><span class="meta">{rtime(a["body"])} min read</span></div>'
 JCTA = '<div class="cta"><b>Need an address right now?</b><p>Your disposable address is ready on the home page, no sign-up needed.</p><a class="btn" href="/">Get my temporary email</a></div>'
 def jpage(title, desc, canon, schema, body, art=False):
     ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in schema)
@@ -771,7 +771,7 @@ for a in garts:
     sch = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"], "description": a["desc"], "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "inLanguage": "en", "mainEntityOfPage": url, "image": SITE + "/og.png", "author": {"@type": "Organization", "name": "Jetbox Mail", "url": JET + "/"}, "publisher": {"@type": "Organization", "name": "Jetbox Mail", "url": JET + "/"}}, crumb([{"@type": "ListItem", "position": 3, "name": a["title"], "item": url}])]
     w(f'jet/guides/{a["slug"]}/index.html', jpage(a["title"] if len(a["title"]) > 42 else a["title"] + " | Jetbox Mail", a["desc"], url, sch, f"""<main><article class="art">
 <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / {esc(a["cat"])}</p>
-<h1>{esc(a["title"])}</h1><p class="meta">Published {edate(a["date"])}, {rtime(body)} min read</p>
+<h1>{esc(a["title"])}</h1><p class="meta">{rtime(body)} min read</p>
 {first.replace('<p>', '<p class="lead">', 1)}</p><aside class="vpnb"><div><span class="sp">Recommended partner</span><b>Your address is hidden. What about your connection?</b><p>On public Wi-Fi, at a hotel or a café, anyone can snoop on what you do. NordVPN encrypts all your traffic and hides your IP address, on your phone and your computer.</p></div><a class="btn vb" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=jetboxmail-guide" target="_blank" rel="sponsored noopener">Protect my connection with NordVPN</a><small>Affiliate link, no extra cost for you.</small></aside>{rest}
 {JCTA}
 <div class="rel"><h2>Read next</h2><ul>{rel}</ul></div>
@@ -831,7 +831,7 @@ for a in arts:
     first, rest = body.split("</p>", 1)
     html = bhead(a["title"] if len(a["title"]) > 42 else a["title"] + " | Adresse-Temporaire.fr", a["desc"], url, sch).replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">') + btop() + f"""<main><article class="art">
 <p class="crumb"><a href="/">Accueil</a> / <a href="/blog/">Guides</a> / {esc(a["cat"])}</p>
-<h1>{esc(a["title"])}</h1><p class="meta">Publié le {fdate(a["date"])}, {rtime(body)} min de lecture</p>
+<h1>{esc(a["title"])}</h1><p class="meta">{rtime(body)} min de lecture</p>
 {ADCSS}{AD468}
 {first.replace('<p>', '<p class="lead">', 1)}</p><aside class="vpnb"><div><span class="sp">Partenaire recommandé</span><b>Votre adresse est cachée. Et votre connexion ?</b><p>Sur un Wi-Fi public, à l'hôtel ou au café, n'importe qui peut espionner ce que vous faites. NordVPN chiffre tout votre trafic et masque votre adresse IP, sur téléphone comme sur ordinateur.</p></div><a class="btn vb" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=adresse-temporaire-guide" target="_blank" rel="sponsored noopener">Protéger ma connexion avec NordVPN</a><small>Lien affilié, sans surcoût pour vous.</small></aside>{rest}
 {AD300}
