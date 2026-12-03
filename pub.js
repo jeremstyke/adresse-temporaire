@@ -1,3 +1,5 @@
+// 3 déc 2026 (Jeremy, 8h24) : plus de vente de pub en direct pour l'instant (page annonceurs et produits Gumroad en veille).
+// Le bandeau ne montre que nos annonces maison, sans lien « Mettre votre pub ici » ni encart « Votre pub ici ».
 // 3 déc 2026 (Jeremy) : les 2 bannières (468x60 et 300x250) sont remplacées par un seul bandeau collé en bas de l'écran,
 // sur toutes les pages qui chargent ce script. Format 320x50 (image 320x50 ou 640x100), affiché jusqu'à 468 px de large.
 // Un bandeau payé et validé passe en priorité (jusqu'à 3 en rotation). Sans bandeau payé, le bandeau montre au hasard
@@ -66,7 +68,7 @@
   var bar, box, lab;
   function monte(){
     bar = document.createElement("div"); bar.id = "basad"; bar.setAttribute("role", "complementary"); bar.setAttribute("aria-label", EN ? "Ad" : "Annonce");
-    bar.innerHTML = '<div class="bh"><span id="basl"></span><span class="br"><a href="' + ANN + '?src=bandeau-lien">' + (EN ? "Advertise here" : "Mettre votre pub ici") + '</a><button class="bx" type="button" aria-label="' + (EN ? "Close" : "Fermer") + '">&times;</button></span></div><div class="bc" id="basc"></div>';
+    bar.innerHTML = '<div class="bh"><span id="basl"></span><span class="br"><button class="bx" type="button" aria-label="' + (EN ? "Close" : "Fermer") + '">&times;</button></span></div><div class="bc" id="basc"></div>';
     document.body.appendChild(bar); document.body.classList.add("basad");
     box = bar.querySelector("#basc"); lab = bar.querySelector("#basl");
     bar.querySelector(".bx").onclick = function(){ bar.remove(); document.body.classList.remove("basad"); try { sessionStorage.setItem("at_bas_x", "1"); } catch(e) {} };
@@ -81,7 +83,6 @@
       if (!document.body.contains(bar)) return;
       if (ads.length) { if (ads.length > 1 || !box.querySelector("img")) montre(payee(ads[i++ % ads.length]), false); return; }
       // sans annonce payée : nos annonces ou « Votre pub ici », au hasard (jamais 2 fois la même annonce maison de suite)
-      if (Math.random() < 0.5) { montre(libre(), true); return; }
       var j = Math.floor(Math.random() * maison.length); if (maison.length > 1 && j === der) j = (j + 1) % maison.length; der = j;
       montre(maison[j] === "nord" ? nord() : qoaq(), false);
     }

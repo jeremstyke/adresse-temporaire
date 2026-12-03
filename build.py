@@ -1562,3 +1562,14 @@ def _bandeau_page(_f, en):
     open(_p, "w").write(_t)
 _bandeau_page("annoncer.html", False)
 _bandeau_page("jet/advertise.html", True)
+
+# 3 déc 2026 (Jeremy, 8h24) : plus de vente de pub en direct pour l'instant. Pages annonceurs en veille :
+# elles renvoient vers l'accueil (code gardé plus haut pour les rallumer), produits Gumroad wopzpd et fjaqb dépubliés.
+_VEILLE = '<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/"><link rel="canonical" href="{u}"><title>{t}</title></head><body><a href="/">{t}</a></body></html>\n'
+open(os.path.join(ROOT, "annoncer.html"), "w").write(_VEILLE.format(l="fr", u="https://adresse-temporaire.fr/", t="adresse-temporaire.fr"))
+open(os.path.join(ROOT, "jet/advertise.html"), "w").write(_VEILLE.format(l="en", u="https://jetboxmail.com/", t="jetboxmail.com"))
+for _sm in ("sitemap.xml", "jet/sitemap.xml"):
+    _p = os.path.join(ROOT, _sm)
+    if os.path.exists(_p):
+        _s = open(_p).read(); _n = _re5.sub(r'<url><loc>[^<]*(?:annoncer|advertise)\.html</loc>.*?</url>\s*', "", _s, flags=_re5.S)
+        if _n != _s: open(_p, "w").write(_n)
