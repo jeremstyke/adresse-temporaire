@@ -1583,7 +1583,7 @@ for _sm in ("sitemap.xml", "jet/sitemap.xml"):
 _CMP = open(os.path.join(ROOT, "cmp-snippet.txt")).read().strip()
 for _f in _glob5.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
     _r = os.path.relpath(_f, ROOT)
-    if _r.startswith(("jet/", "media/")): continue
+    if _r.startswith("media/"): continue  # 3 déc 8h31 (Jeremy) : aussi sur jetboxmail.com
     _h = open(_f).read()
     if "InMobi Choice" in _h or "<head>" not in _h: continue
     _h = _h.replace("<head>", "<head>" + _CMP, 1)
