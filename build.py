@@ -1822,3 +1822,11 @@ for _f, _a, _b in _OFF:
     _h = open(_f, encoding="utf-8").read()
     if _a not in _h: print("OFFRE non trouvée", _f)
     open(_f, "w", encoding="utf-8").write(_h.replace(_a, _b))
+
+# 3 déc 2026 : « Me déconnecter » et « Supprimer mon compte » collés : sur une ligne à part, bien séparés
+for _f, _o, _d in [("index.html", "Me déconnecter", "Supprimer mon compte"), ("jet/index.html", "Sign out", "Delete my account")]:
+    _h = open(_f, encoding="utf-8").read()
+    _a = f'<button class="link sm out" id="logout" type="button">{_o}</button><button class="link sm out" id="delacct" type="button" style="color:#b3261e">{_d}</button>'
+    _b = f'<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #dde3ef"><button class="link sm out" id="logout" type="button" style="margin:0">{_o}</button><button class="link sm out" id="delacct" type="button" style="color:#b3261e;margin:0">{_d}</button></div>'
+    if _a not in _h: print("BOUTONS non trouvés", _f)
+    open(_f, "w", encoding="utf-8").write(_h.replace(_a, _b))
