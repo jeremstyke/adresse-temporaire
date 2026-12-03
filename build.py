@@ -1925,28 +1925,31 @@ for _f, _a, _lg in [("index.html", "<p>Oui. L&#x27;extension gratuite Adresse te
 import glob as _g4, re as _re4
 _PZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
 _PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z M9 13l9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+# Icônes de marque Simple Icons (licence CC0), 3 déc 2026 : Jeremy préfère des icônes rondes façon temp-mail.org
+_ICH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg>'
+_ITG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>'
 _FT = {
  "fr": dict(nav=[("/?pro=1", "Offre Pro"), ("/blog/", "Guides"), ("/#faq", "Questions fréquentes"), (_EXT + "?hl=fr", "Extension Chrome"), ("https://t.me/JetboxMailBot?start=src_footer", "Bot Telegram"), ("mailto:contact@adresse-temporaire.fr", "Contact"), ("/confidentialite.html", "Confidentialité"), ("/mentions-legales.html", "Mentions légales"), ("mailto:contact@adresse-temporaire.fr?subject=Signalement", "Signaler un abus")],
-            apps=[(_EXT + "?hl=fr", _PZ, "Extension Chrome", "Ajouter à Chrome"), ("https://t.me/JetboxMailBot?start=src_footer", _PL, "Bot Telegram", "Ouvrir sur Telegram")],
+            apps=[(_EXT + "?hl=fr", _ICH, "Extension Chrome"), ("https://t.me/JetboxMailBot?start=src_footer", _ITG, "Bot Telegram")],
             lang='<span class="lg on">FR</span><a class="lg" href="https://jetboxmail.com/?src=at-footer" hreflang="en" lang="en">EN</a>',
             appt="Partout avec vous", c="&copy; 2026 adresse-temporaire.fr"),
  "en": dict(nav=[("/?pro=1", "Pro plan"), ("/guides/", "Guides"), ("/#faq", "FAQ"), (_EXT + "?hl=en", "Chrome extension"), ("https://t.me/JetboxMailBot?start=src_jet_footer", "Telegram bot"), ("mailto:contact@adresse-temporaire.fr", "Contact"), ("/legal.html", "Legal and privacy"), ("mailto:contact@adresse-temporaire.fr?subject=Abuse", "Report abuse")],
-            apps=[(_EXT + "?hl=en", _PZ, "Chrome extension", "Add to Chrome"), ("https://t.me/JetboxMailBot?start=src_jet_footer", _PL, "Telegram bot", "Open in Telegram")],
+            apps=[(_EXT + "?hl=en", _ICH, "Chrome extension"), ("https://t.me/JetboxMailBot?start=src_jet_footer", _ITG, "Telegram bot")],
             lang='<a class="lg" href="https://adresse-temporaire.fr/?src=jet-footer" hreflang="fr" lang="fr">FR</a><span class="lg on">EN</span>',
             appt="Take it everywhere", c="&copy; 2026 jetboxmail.com"),
 }
-_FCSS = ("footer .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 18px;font-weight:600}"
-         "footer .fnav a{color:var(--ink);text-decoration:none}footer .fnav a:hover{text-decoration:underline}"
-         "footer .fapps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 16px}"
-         "footer .fapp{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);min-width:170px}"
-         "footer .fapp svg{width:26px;height:26px;flex:none}footer .fapp small{display:block;font-size:12px;color:var(--ink2)}footer .fapp b{font-size:14px}"
+_FCSS = ("footer .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0 0 20px;font-size:14px}"
+         "footer .fnav a{color:var(--ink2);text-decoration:none}footer .fnav a:hover{text-decoration:underline}"
+         "footer .fapps{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 18px}"
+         "footer .fapp{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#2b3038;transition:transform .15s}"
+         "footer .fapp:hover{transform:translateY(-2px)}footer .fapp svg{width:30px;height:30px}"
          "footer .flang{display:flex;justify-content:center;gap:6px;margin:0 0 18px}"
          "footer .lg{padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13px}footer .lg.on{background:var(--ink);color:#fff;border-color:var(--ink)}"
          "footer .fbas{text-align:center}footer .fbas .fl{justify-content:center}")
 def _foot(lg, rules, freres):
     t = _FT[lg]
     nav = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{x}</a>' for h, x in t["nav"])
-    apps = "".join(f'<a class="fapp" href="{h}" target="_blank" rel="noopener">{ic}<span><small>{s}</small><b>{x}</b></span></a>' for h, ic, x, s in t["apps"])
+    apps = "".join(f'<a class="fapp" href="{h}" target="_blank" rel="noopener" title="{x}" aria-label="{x}">{ic}</a>' for h, ic, x in t["apps"])
     return (f'<footer><nav class="fnav" aria-label="Liens du site">{nav}</nav><div class="fapps" aria-label="{t["appt"]}">{apps}</div>'
             f'<div class="flang" aria-label="Langue">{t["lang"]}</div><div class="fbas"><div>{rules}</div>{freres}<div class="fl"><span>{t["c"]}</span></div></div></footer>')
 _nf = 0
