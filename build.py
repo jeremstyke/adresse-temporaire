@@ -1805,3 +1805,10 @@ for _f in _g1.glob("**/*.html", recursive=True):
     if _h != _h0: open(_f, "w", encoding="utf-8").write(_h)
 _manq = [a[:50] for a, b in _DIX if a not in _vu]
 if _manq: print("DIX non trouvés", _manq)
+
+# 3 déc 2026 : le lien ?pro=1 (mail de bienvenue, Gumroad, pro.html) ouvre la fenêtre du compte, comme ?compte=1
+for _f in ["index.html", "jet/index.html"]:
+    _h = open(_f, encoding="utf-8").read()
+    if "if(/[?&]compte=1/.test(location.search))openDlg();" not in _h: print("PROLIEN non trouvé", _f)
+    _h = _h.replace("if(/[?&]compte=1/.test(location.search))openDlg();", "if(/[?&](compte|pro)=1/.test(location.search))openDlg();")
+    open(_f, "w", encoding="utf-8").write(_h)

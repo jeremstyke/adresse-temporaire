@@ -647,7 +647,7 @@ window.addEventListener("appinstalled",function(){$("iban").hidden=true});
 $("favbtn").onclick=function(){var u=navigator.userAgent;$("favmsg").textContent=/iP(hone|ad|od)/.test(u)?L.fav_ios:/Android/.test(u)?L.fav_and:L.fav_pc};
 $("appbtn").onclick=function(){if(dip){dip.prompt();dip.userChoice.finally(function(){dip=null});return}$("appmsg").textContent=/iP(hone|ad|od)/.test(navigator.userAgent)?L.app_ios:mac?L.app_mac:L.app_other};
 pushUi(lg("at_push")==="1");if(lg("at_push")==="1")pushSub(false);
-refresh().then(function(){load();var qm=(location.search.match(/[?&]m=([A-Za-z0-9_-]{1,64})/)||[])[1];if(qm)open(qm);if(/[?&]compte=1/.test(location.search))openDlg();if(tok&&lg("at_push")==="1")pushSub(false)});loop();
+refresh().then(function(){load();var qm=(location.search.match(/[?&]m=([A-Za-z0-9_-]{1,64})/)||[])[1];if(qm)open(qm);if(/[?&](compte|pro)=1/.test(location.search))openDlg();if(tok&&lg("at_push")==="1")pushSub(false)});loop();
 window.addEventListener("focus",function(){if(tok)refresh()});
 })();
 </script><script>try{var _pi=document.getElementById("pickin"),_v=localStorage.getItem("at_addr");if(_pi&&_v&&!_pi.value)_pi.value=_v.replace(/"/g,"")}catch(e){}</script><script>
