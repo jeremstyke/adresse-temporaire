@@ -1979,3 +1979,39 @@ for _f in _g4.glob("**/*.html", recursive=True):
         _h = _re4.sub(r"<h2>(Questions fréquentes|Frequently asked questions|FAQ)</h2>", r'<h2 id="faq">\1</h2>', _h, count=1)
     open(_f, "w", encoding="utf-8").write(_h); _nf += 1
 print("pied de page", _nf)
+
+# 3 déc 2026 (Jeremy) : après la copie de l'adresse, sur ordinateur, proposer l'extension adaptée au navigateur (Chrome, Edge, Opera, Brave, Vivaldi)
+_XP = {
+ "fr": dict(t="Vous êtes sur {b} ? Ajoutez l'extension gratuite : votre adresse en un clic, sans ouvrir le site, et le code de vérification repéré pour vous.",
+            btn="Ajouter à {b}", x="Fermer", hl="fr",
+            note={"Edge": " Edge vous demandera d'autoriser les extensions d'autres magasins : acceptez.", "Opera": " Acceptez si Opera demande d'autoriser les extensions de Chrome."}),
+ "en": dict(t="Using {b}? Add the free extension: your address in one click, without opening the site, and the verification code spotted for you.",
+            btn="Add to {b}", x="Close", hl="en",
+            note={"Edge": " Edge will ask you to allow extensions from other stores: just accept.", "Opera": " Accept if Opera asks to allow Chrome extensions."}),
+}
+for _f, _lg in (("index.html", "fr"), ("jet/index.html", "en")):
+    _h = open(_f, encoding="utf-8").read()
+    if 'id="xprop"' in _h or 'id="nrq"' not in _h: continue
+    _t = _XP[_lg]
+    _ic = {"Chrome": _ICH, "Edge": _IED, "Opera": _IOP, "Brave": _IBR, "Vivaldi": _ICH}
+    _box = '<div id="xprop" class="xprop" hidden role="status"><span class="xpi"></span><p class="xpt"></p><a class="btn xpb" target="_blank" rel="noopener"></a><button type="button" class="xpx" aria-label="' + _t["x"] + '">×</button></div>'
+    _js = ('<script>(function(){var B=document.getElementById("xprop"),C=document.getElementById("copy");if(!B||!C)return;'
+           'var ua=navigator.userAgent;if(/Mobi|Android|iPhone|iPad/i.test(ua)||!window.matchMedia("(hover:hover)").matches)return;'
+           'var n=null;if(/Edg\\//.test(ua))n="Edge";else if(/OPR\\//.test(ua))n="Opera";else if(navigator.brave)n="Brave";else if(/Vivaldi/.test(ua))n="Vivaldi";else if(/Chrome\\//.test(ua)&&navigator.vendor==="Google Inc.")n="Chrome";if(!n)return;'
+           'var K="at_xprop",ls=function(v){try{if(v===undefined)return localStorage.getItem(K);localStorage.setItem(K,v)}catch(e){return null}};'
+           'var last=+ls()||0;if(Date.now()-last<7*864e5)return;'
+           'var IC=' + json.dumps(_ic) + ',NT=' + json.dumps(_t["note"], ensure_ascii=False) + ';'
+           'var shown=0;C.addEventListener("click",function(){if(shown)return;shown=1;setTimeout(function(){'
+           'B.querySelector(".xpi").innerHTML=IC[n];B.querySelector(".xpt").textContent=' + json.dumps(_t["t"], ensure_ascii=False) + '.replace("{b}",n)+(NT[n]||"");'
+           'var a=B.querySelector(".xpb");a.textContent=' + json.dumps(_t["btn"], ensure_ascii=False) + '.replace("{b}",n);a.href=' + json.dumps(_EXT + "?hl=" + _t["hl"]) + ';'
+           'a.onclick=function(){ls(String(Date.now()));if(window.atUne)window.atUne("ext_clic");B.hidden=true};'
+           'B.hidden=false;ls(String(Date.now()));if(window.atUne)window.atUne("ext_prop")},1200)});'
+           'B.querySelector(".xpx").onclick=function(){B.hidden=true}})();</script>')
+    _css = (".xprop{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(20,30,50,.06);position:relative}"
+            ".xprop[hidden]{display:none}.xpi svg{width:30px;height:30px;display:block}.xpt{margin:0;flex:1;font-size:14px;line-height:1.45}"
+            ".xpb{white-space:nowrap}.xpx{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--ink2)}")
+    _a = '<div id="nrq"'
+    _h = _h.replace(_a, _box + _a, 1).replace("</style>", _css + "</style>", 1)
+    _k = _h.rfind("</body>"); _h = _h[:_k] + _js + _h[_k:]
+    open(_f, "w", encoding="utf-8").write(_h)
+print("proposition extension ok")
