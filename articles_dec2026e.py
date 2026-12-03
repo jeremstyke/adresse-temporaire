@@ -35,7 +35,7 @@ DEC2026E = [
 <li>Cliquez sur « Ajouter à Chrome », puis confirmez.</li>
 <li>Épinglez l'icône : cliquez sur la pièce de puzzle en haut à droite de Chrome, puis sur l'épingle à côté d'Adresse temporaire.</li>
 </ol>
-<p>Elle fonctionne aussi dans les navigateurs qui acceptent les extensions Chrome, comme Edge, Brave ou Opera. Sur téléphone, les extensions ne s'installent pas : utilisez directement <a href="/">le site</a>, qui fait la même chose.</p>
+<p>Elle fonctionne aussi dans les navigateurs qui acceptent les extensions Chrome, comme Edge, Brave ou Opera : voyez <a href="/blog/extension-mail-jetable-edge-opera-chromium/">comment l'installer sur Edge, Opera et les autres navigateurs Chromium</a>. Sur téléphone, les extensions ne s'installent pas : utilisez directement <a href="/">le site</a>, qui fait la même chose.</p>
 <h2>Une inscription en 30 secondes</h2>
 <ol>
 <li>Sur le formulaire d'inscription, cliquez sur l'icône de l'extension, puis sur Copier.</li>

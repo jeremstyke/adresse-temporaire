@@ -298,3 +298,5 @@ DEC2026 += DEC2026D
 # 3 déc 2026 : guide de l'extension Chrome (publié le jour de sa mise en ligne sur le store)
 from articles_dec2026e import DEC2026E
 DEC2026 += DEC2026E
+from articles_dec2026f import DEC2026F
+DEC2026 += DEC2026F
