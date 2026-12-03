@@ -35,6 +35,7 @@ T = {
           ["Peut-on recevoir des images et des pièces jointes ?", "Oui, gratuitement et sans compte. Les images s'affichent dans le message et les pièces jointes (PDF, photos, documents) se téléchargent d'un clic, jusqu'à 10 Mo par message. Elles sont effacées avec le message. Les fichiers exécutables (.exe, .bat...) sont refusés pour votre sécurité."],
           ["Combien de temps les messages restent-ils ?", "10 jours, avec ou sans compte, et 30 jours en Pro. Les pièces jointes sont gardées 24 heures (30 jours en Pro). Ensuite, ils sont supprimés définitivement."],
           ["Puis-je recevoir mes e-mails sur Telegram ?", "Oui. Le bot @JetboxMailBot vous donne une adresse jetable dans Telegram et affiche les messages reçus. Si vous avez un compte sur le site, ouvrez « Mon compte » puis « Recevoir mes e-mails sur Telegram » : chaque message reçu sur vos adresses réservées vous arrive aussi dans Telegram, gratuitement."],
+          ["Y a-t-il une extension Chrome ?", "Oui. L'extension gratuite Adresse temporaire, sur le Chrome Web Store, vous donne une adresse jetable en un clic depuis la barre de Chrome, affiche les mails reçus et copie le code de vérification en un clic. Elle marche aussi dans Edge, Brave et Opera, mais pas sur téléphone : là, utilisez simplement le site."],
           ["Puis-je envoyer des e-mails ?", "Non. L'adresse sert uniquement à recevoir, ce qui évite qu'elle soit utilisée pour envoyer du spam."],
           ["Quelqu'un d'autre peut-il lire mes messages ?", "Sans compte, toute personne qui connaît exactement l'adresse peut voir sa boîte : préférez une adresse générée au hasard. Avec un compte, vos adresses réservées sont privées : vous seul pouvez lire leurs messages. Dans tous les cas, ne l'utilisez pas pour des informations sensibles (banque, santé, administration)."],
           ["Quelle différence entre e-mail jetable et adresse mail temporaire ?", "Aucune : on parle de mail jetable, d'e-mail jetable, d'adresse mail jetable ou d'adresse mail temporaire pour le même service, une boîte que l'on utilise le temps d'une inscription puis que l'on abandonne."],
@@ -77,6 +78,7 @@ T = {
           ["Can I receive images and attachments?", "Yes, for free and without an account. Images show inside the message and attachments (PDF, photos, documents) download in one tap, up to 10 MB per message. They are erased with the message. Executable files (.exe, .bat...) are refused for your safety."],
           ["Can someone else read my messages?", "Anyone who knows the exact address can see its inbox. Don't use it for anything sensitive (banking, health, government) and prefer a randomly generated address."],
           ["Will I get my address back if I come back?", "Yes, it's kept in your browser. You can also create a new one at any time."],
+          ["Is there a Chrome extension?", "Yes. The free Jetbox Mail extension, on the Chrome Web Store, gives you a disposable address in one click from the Chrome toolbar, shows incoming emails and copies verification codes in one click. It also works in Edge, Brave and Opera, but not on phones: there, just use the website."],
           ["Why do some sites reject the address?", "Some services block disposable addresses. In that case, use your usual address."]],
   "rules": "Use for fraud, harassment or any illegal activity is forbidden.",
   "freres": '',
@@ -1909,3 +1911,12 @@ for _f in _g3.glob("**/*.html", recursive=True):
     if "<head>" not in _h: continue
     open(_f, "w", encoding="utf-8").write(_h.replace("</head>", _ADS + "</head>", 1)); _n += 1
 print("adsense", _n)
+
+# 3 déc 2026 : FAQ, lien vers la fiche de l'extension dans la réponse affichée (pas dans les données structurées)
+for _f, _a, _lg in [("index.html", "<p>Oui. L&#x27;extension gratuite Adresse temporaire, sur le Chrome Web Store,", "fr"), ("jet/index.html", "<p>Yes. The free Jetbox Mail extension, on the Chrome Web Store,", "en")]:
+    _h = open(_f, encoding="utf-8").read()
+    if _a not in _h:
+        _a = _a.replace("&#x27;", "'")
+    if _a not in _h: print("FAQ EXT lien non trouvé", _f); continue
+    _b = _a.replace("Chrome Web Store", f'<a href="{_EXT}?hl={_lg}" target="_blank" rel="noopener">Chrome Web Store</a>')
+    open(_f, "w", encoding="utf-8").write(_h.replace(_a, _b, 1))
