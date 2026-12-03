@@ -1920,3 +1920,47 @@ for _f, _a, _lg in [("index.html", "<p>Oui. L&#x27;extension gratuite Adresse te
     if _a not in _h: print("FAQ EXT lien non trouvé", _f); continue
     _b = _a.replace("Chrome Web Store", f'<a href="{_EXT}?hl={_lg}" target="_blank" rel="noopener">Chrome Web Store</a>')
     open(_f, "w", encoding="utf-8").write(_h.replace(_a, _b, 1))
+
+# 3 déc 2026 (Jeremy, capture de temp-mail.org) : pied de page plus riche sur les 2 sites (liens, appli, langue)
+import glob as _g4, re as _re4
+_PZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+_PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z M9 13l9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+_FT = {
+ "fr": dict(nav=[("/?pro=1", "Offre Pro"), ("/blog/", "Guides"), ("/#faq", "Questions fréquentes"), (_EXT + "?hl=fr", "Extension Chrome"), ("https://t.me/JetboxMailBot?start=src_footer", "Bot Telegram"), ("mailto:contact@adresse-temporaire.fr", "Contact"), ("/confidentialite.html", "Confidentialité"), ("/mentions-legales.html", "Mentions légales"), ("mailto:contact@adresse-temporaire.fr?subject=Signalement", "Signaler un abus")],
+            apps=[(_EXT + "?hl=fr", _PZ, "Extension Chrome", "Ajouter à Chrome"), ("https://t.me/JetboxMailBot?start=src_footer", _PL, "Bot Telegram", "Ouvrir sur Telegram")],
+            lang='<span class="lg on">FR</span><a class="lg" href="https://jetboxmail.com/?src=at-footer" hreflang="en" lang="en">EN</a>',
+            appt="Partout avec vous", c="&copy; 2026 adresse-temporaire.fr"),
+ "en": dict(nav=[("/?pro=1", "Pro plan"), ("/guides/", "Guides"), ("/#faq", "FAQ"), (_EXT + "?hl=en", "Chrome extension"), ("https://t.me/JetboxMailBot?start=src_jet_footer", "Telegram bot"), ("mailto:contact@adresse-temporaire.fr", "Contact"), ("/legal.html", "Legal and privacy"), ("mailto:contact@adresse-temporaire.fr?subject=Abuse", "Report abuse")],
+            apps=[(_EXT + "?hl=en", _PZ, "Chrome extension", "Add to Chrome"), ("https://t.me/JetboxMailBot?start=src_jet_footer", _PL, "Telegram bot", "Open in Telegram")],
+            lang='<a class="lg" href="https://adresse-temporaire.fr/?src=jet-footer" hreflang="fr" lang="fr">FR</a><span class="lg on">EN</span>',
+            appt="Take it everywhere", c="&copy; 2026 jetboxmail.com"),
+}
+_FCSS = ("footer .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 18px;font-weight:600}"
+         "footer .fnav a{color:var(--ink);text-decoration:none}footer .fnav a:hover{text-decoration:underline}"
+         "footer .fapps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 16px}"
+         "footer .fapp{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);min-width:170px}"
+         "footer .fapp svg{width:26px;height:26px;flex:none}footer .fapp small{display:block;font-size:12px;color:var(--ink2)}footer .fapp b{font-size:14px}"
+         "footer .flang{display:flex;justify-content:center;gap:6px;margin:0 0 18px}"
+         "footer .lg{padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13px}footer .lg.on{background:var(--ink);color:#fff;border-color:var(--ink)}"
+         "footer .fbas{text-align:center}footer .fbas .fl{justify-content:center}")
+def _foot(lg, rules, freres):
+    t = _FT[lg]
+    nav = "".join(f'<a href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{x}</a>' for h, x in t["nav"])
+    apps = "".join(f'<a class="fapp" href="{h}" target="_blank" rel="noopener">{ic}<span><small>{s}</small><b>{x}</b></span></a>' for h, ic, x, s in t["apps"])
+    return (f'<footer><nav class="fnav" aria-label="Liens du site">{nav}</nav><div class="fapps" aria-label="{t["appt"]}">{apps}</div>'
+            f'<div class="flang" aria-label="Langue">{t["lang"]}</div><div class="fbas"><div>{rules}</div>{freres}<div class="fl"><span>{t["c"]}</span></div></div></footer>')
+_nf = 0
+for _f in _g4.glob("**/*.html", recursive=True):
+    if _f.startswith("media/"): continue
+    _h = open(_f, encoding="utf-8").read()
+    _m = _re4.search(r"<footer><div>(.*?)</div>(<div class=\"freres\">.*?</div>)?<div class=\"fl\">.*?</footer>", _h, _re4.S)
+    if not _m or 'class="fnav"' in _h: continue
+    _lg = "en" if (_f.startswith("jet/") or _f.startswith("en/")) else "fr"
+    _fr = _m.group(2) or ""
+    if _fr == '<div class="freres"></div>': _fr = ""
+    _h = _h[:_m.start()] + _foot(_lg, _m.group(1), _fr) + _h[_m.end():]
+    if "</style>" in _h: _h = _h.replace("</style>", _FCSS + "</style>", 1)
+    if _f in ("index.html", "jet/index.html"):
+        _h = _re4.sub(r"<h2>(Questions fréquentes|Frequently asked questions|FAQ)</h2>", r'<h2 id="faq">\1</h2>', _h, count=1)
+    open(_f, "w", encoding="utf-8").write(_h); _nf += 1
+print("pied de page", _nf)
