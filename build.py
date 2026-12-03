@@ -1462,13 +1462,13 @@ main.home .vsyop{display:none}
 main.home .empty{padding:14px 16px 16px}
 main.home>.outils{margin:22px 0 0}
 main.home>.outils h2{font-size:18px;margin:0 0 10px}
-main.home .o-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+main.home .o-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 main.home .outil{flex-direction:column;justify-content:center;gap:6px;padding:10px 6px;text-align:center;border-radius:12px}
 main.home .o-ic{width:36px;height:36px;border-radius:10px}main.home .o-ic svg{width:22px;height:22px}
 main.home .o-tx{align-items:center}main.home .o-tx b{font-size:13px;line-height:1.25}
 main.home .o-tx span{display:none!important}
 main.home #o-msg{margin:10px 0 0;padding:12px 14px;background:#eef2fa;border:1px solid #c9d5ef;border-radius:12px;font-size:14px;line-height:1.45;color:#16213b;word-break:break-word}main.home #o-msg b{display:block;margin-bottom:2px;color:#2852b8}main.home #o-msg[hidden]{display:none}
-main.home #o-pro{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;padding:10px 12px}main.home #o-pro .o-tx{flex:none}
+
 main.home .o-fl{display:none}
 main.home .gl li a{font-size:15px;line-height:1.35}main.home .gl li{padding:9px 0}main.home .gl li:nth-child(n+4){display:none}
 @media(max-width:640px){main.home .o-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1588,3 +1588,22 @@ for _f in _glob5.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
     if "InMobi Choice" in _h or "<head>" not in _h: continue
     _h = _h.replace("<head>", "<head>" + _CMP, 1)
     open(_f, "w").write(_h)
+
+# 3 déc 2026 (Jeremy, 8h33 : « pour les 2 sites supprime la PWA ») : plus d'appli installable. Plus de manifeste,
+# plus de bouton ni d'encart « Installez l'appli », plus de tuile Appli. Le service worker (sw.js, écrit à la main)
+# ne sert plus qu'aux alertes et vide les anciens caches.
+_RX_PWA = [
+    (_re5.compile(r'<link rel="manifest"[^>]*>'), ""),
+    (_re5.compile(r'<script>if\("serviceWorker"in navigator\)addEventListener\("load",function\(\)\{navigator\.serviceWorker\.register\("/sw\.js"\)\.catch\(function\(\)\{\}\)\}\)</script>'), ""),
+    (_re5.compile(r'<aside class="tgx app" id="appx">.*?</aside>', _re5.S), ""),
+    (_re5.compile(r'<div class="iban" id="iban".*?id="ibanx"[^>]*>[^<]*</button></div>', _re5.S), ""),
+    (_re5.compile(r'<button class="outil" id="o-app".*?</button>', _re5.S), ""),
+]
+for _f in _glob5.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
+    if "/media/" in _f: continue
+    _h = open(_f).read(); _n = _h
+    for _rx, _to in _RX_PWA: _n = _rx.sub(_to, _n)
+    _n = _n.replace(" Sur iPhone, installez d'abord le site comme une appli.", "").replace(" On iPhone, install the site as an app first.", "")
+    if _n != _h: open(_f, "w").write(_n)
+for _m in ("site.webmanifest", "jet/site.webmanifest"):
+    if os.path.exists(os.path.join(ROOT, _m)): os.remove(os.path.join(ROOT, _m))
