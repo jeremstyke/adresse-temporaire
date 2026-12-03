@@ -1951,7 +1951,7 @@ _FCSS = ("footer .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6p
          "footer .fnav a{color:var(--ink2);text-decoration:none}footer .fnav a:hover{text-decoration:underline}"
          "footer .fapps{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 18px}"
          "footer .fapp{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(20,30,50,.08);transition:transform .15s}"
-         "footer .fapp:hover{transform:translateY(-2px)}footer .fapp svg{width:30px;height:30px}footer .fapp:first-child{margin-right:18px}"
+         "footer .fapp:hover{transform:translateY(-2px)}footer .fapp svg{width:30px;height:30px}"
          "footer .fednote{max-width:420px;margin:-6px auto 18px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;line-height:1.5;text-align:center}footer .fednote a{color:var(--ink);font-weight:600}"
          "footer .flang{display:flex;justify-content:center;gap:6px;margin:0 0 18px}"
          "footer .lg{padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13px}footer .lg.on{background:var(--ink);color:#fff;border-color:var(--ink)}"
