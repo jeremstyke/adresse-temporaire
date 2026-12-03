@@ -1868,3 +1868,33 @@ for _f in _g2.glob("**/*.html", recursive=True):
     if _a not in _h: continue
     _h = _h.replace(_a, f'<div class="fl"><a id="f-ext" href="{_EXT}?hl={"en" if _en else "fr"}" target="_blank" rel="noopener">{"Chrome extension" if _en else "Extension Chrome"}</a>' + _a[len('<div class="fl">'):], 1)
     open(_f, "w", encoding="utf-8").write(_h)
+
+# 3 déc 2026 (Jeremy, 15h36) : si aucun mail n'arrive 2 minutes après avoir copié l'adresse, on demande si le site l'a refusée,
+# avec « Essayer l'autre domaine » et « Signaler le site ». Si un mail arrive, ça a marché : on ne demande rien. Une fois par visite.
+_NR = {
+ "index.html": dict(q="Rien reçu ? Le site a peut-être refusé l'adresse.", dom="Essayer l'autre domaine", sig="Signaler le site", x="Fermer",
+                    done="C'est fait : l'adresse est maintenant en @{d}. Copiez-la à nouveau et réessayez sur le site."),
+ "jet/index.html": dict(q="Nothing yet? The site may have refused the address.", dom="Try the other domain", sig="Report the site", x="Close",
+                        done="Done: the address now ends in @{d}. Copy it again and retry on the site."),
+}
+for _f, _t in _NR.items():
+    _h = open(_f, encoding="utf-8").read()
+    _a = '<div class="blk">'
+    if _a not in _h or 'id="nrq"' in _h: print("NR ?", _f); continue
+    _box = (f'<div id="nrq" class="nrq" hidden role="status"><p>{_t["q"]}</p><div class="nrb"><button class="btn" id="nr-dom" type="button">{_t["dom"]}</button>'
+            f'<button class="link" id="nr-sig" type="button">{_t["sig"]}</button><button class="link nrx" id="nr-x" type="button" aria-label="{_t["x"]}">&times;</button></div></div>')
+    _js = ('<script>(function(){var L=document.getElementById("list"),Q=document.getElementById("nrq");if(!L||!Q)return;'
+           'var t0=0,n0=0,done=false;try{done=sessionStorage.getItem("at_nrq")==="1"}catch(e){}'
+           'function cnt(){return L.querySelectorAll("li").length}'
+           'function fin(){done=true;try{sessionStorage.setItem("at_nrq","1")}catch(e){}}'
+           'document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("#copy");if(c&&!done&&!t0){t0=Date.now();n0=cnt()}},true);'
+           'new MutationObserver(function(){if(t0&&cnt()>n0){t0=0;Q.hidden=true}}).observe(L,{childList:true,subtree:true});'
+           'setInterval(function(){if(done||!t0||document.hidden)return;if(cnt()>n0){t0=0;return}if(Date.now()-t0>120000){Q.hidden=false;fin();if(window.atUne)window.atUne("sans_mail")}},5000);'
+           'document.getElementById("nr-x").onclick=function(){Q.hidden=true};'
+           'document.getElementById("nr-dom").onclick=function(){var on=document.querySelector(\'#doms button[aria-pressed="true"]\')||document.querySelector("#doms button"),d=on?on.getAttribute("data-d"):"",o=document.querySelector(\'#doms button:not([data-d="\'+d+\'"])\');if(o){o.click();Q.querySelector("p").textContent=' + '"' + _t["done"].split("{d}")[0] + '"+o.getAttribute("data-d")+"' + _t["done"].split("{d}")[1] + '"' + ';this.remove()}};'
+           'document.getElementById("nr-sig").onclick=function(){Q.hidden=true;var f=document.getElementById("blkf"),s=document.getElementById("blks");if(f){f.hidden=false;if(s)s.focus()}};'
+           '})();</script>')
+    _css = ".nrq{margin:10px 0 4px;padding:12px 14px;border:1px solid #f0c36d;background:#fff8e6;border-radius:6px}.nrq p{margin:0 0 8px;font-weight:600}.nrb{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.nrb .btn{padding:8px 12px;font-size:14px}.nrx{margin-left:auto;font-size:20px;text-decoration:none}"
+    _h = _h.replace(_a, _box + _a, 1).replace("</style>", _css + "</style>", 1)
+    _k = _h.rfind("</body>"); _h = _h[:_k] + _js + _h[_k:]
+    open(_f, "w", encoding="utf-8").write(_h)

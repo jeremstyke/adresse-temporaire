@@ -18,7 +18,8 @@
   // envoi (écrire ou répondre), alias, alerte, prive (garder l'adresse), choisir (taper un nom).
   var faits = {};
   function une(kind, target){ if (faits[kind]) return; faits[kind] = 1; hit(kind, target); }
-  var CLIC = {copy: 'copie', 'new': 'nouvelle', csend: 'envoi', 'o-alias': 'alias', push: 'alerte', 'o-alerte': 'alerte', 'o-prive': 'prive', 'o-pro': 'pro', 'o-tg': 'telegram', 'o-fav': 'favoris', 'o-ext': 'extension', 'f-ext': 'extension'};
+  window.atUne = une;
+  var CLIC = {copy: 'copie', 'new': 'nouvelle', csend: 'envoi', 'o-alias': 'alias', push: 'alerte', 'o-alerte': 'alerte', 'o-prive': 'prive', 'o-pro': 'pro', 'o-tg': 'telegram', 'o-fav': 'favoris', 'o-ext': 'extension', 'f-ext': 'extension', 'nr-dom': 'autre_domaine', 'nr-sig': 'refus_signale'};
   document.addEventListener('click', function(e){
     var t = e.target.closest ? e.target.closest('button,a,li') : null; if (!t) return;
     if (CLIC[t.id]) return une(CLIC[t.id]);
