@@ -1984,10 +1984,16 @@ print("pied de page", _nf)
 _XP = {
  "fr": dict(t="Vous êtes sur {b} ? Ajoutez l'extension gratuite : votre adresse en un clic, sans ouvrir le site, et le code de vérification repéré pour vous.",
             btn="Ajouter à {b}", x="Fermer", hl="fr",
-            note={"Edge": " Edge vous demandera d'autoriser les extensions d'autres magasins : acceptez.", "Opera": " Acceptez si Opera demande d'autoriser les extensions de Chrome."}),
+            note={"Edge": " Elle s'installe depuis le Chrome Web Store de Google : Edge utilise Chromium, comme Chrome, donc elle marche pareil. Si Edge demande d'autoriser les extensions d'autres magasins, acceptez.",
+                  "Opera": " Elle s'installe depuis le Chrome Web Store de Google : Opera utilise Chromium, comme Chrome, donc elle marche pareil. Si Opera demande d'autoriser les extensions de Chrome, acceptez.",
+                  "Brave": " Elle s'installe depuis le Chrome Web Store de Google : Brave utilise Chromium, comme Chrome, donc elle marche pareil.",
+                  "Vivaldi": " Elle s'installe depuis le Chrome Web Store de Google : Vivaldi utilise Chromium, comme Chrome, donc elle marche pareil."}),
  "en": dict(t="Using {b}? Add the free extension: your address in one click, without opening the site, and the verification code spotted for you.",
             btn="Add to {b}", x="Close", hl="en",
-            note={"Edge": " Edge will ask you to allow extensions from other stores: just accept.", "Opera": " Accept if Opera asks to allow Chrome extensions."}),
+            note={"Edge": " It installs from Google's Chrome Web Store: Edge runs on Chromium, just like Chrome, so it works the same. If Edge asks to allow extensions from other stores, accept.",
+                  "Opera": " It installs from Google's Chrome Web Store: Opera runs on Chromium, just like Chrome, so it works the same. If Opera asks to allow Chrome extensions, accept.",
+                  "Brave": " It installs from Google's Chrome Web Store: Brave runs on Chromium, just like Chrome, so it works the same.",
+                  "Vivaldi": " It installs from Google's Chrome Web Store: Vivaldi runs on Chromium, just like Chrome, so it works the same."}),
 }
 for _f, _lg in (("index.html", "fr"), ("jet/index.html", "en")):
     _h = open(_f, encoding="utf-8").read()
