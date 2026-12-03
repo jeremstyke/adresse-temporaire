@@ -1607,3 +1607,7 @@ for _f in _glob5.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
     if _n != _h: open(_f, "w").write(_n)
 for _m in ("site.webmanifest", "jet/site.webmanifest"):
     if os.path.exists(os.path.join(ROOT, _m)): os.remove(os.path.join(ROOT, _m))
+# Sans PWA, l'iPhone ne peut plus recevoir les alertes du site : on propose le bot Telegram à la place.
+for _f, _a, _b in (("index.html", "Sur iPhone : touchez Partager puis « Sur l'écran d'accueil », ouvrez l'appli et activez les alertes.", "Sur iPhone, les alertes du site ne sont pas disponibles : recevez vos codes dans Telegram avec le bot @JetboxMailBot."), ("jet/index.html", "On iPhone: tap Share, then Add to Home Screen, open the app and turn alerts on.", "On iPhone, site alerts are not available: get your codes in Telegram with the @JetboxMailBot bot.")):
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    if _a in _h: open(_p, "w").write(_h.replace(_a, _b))
