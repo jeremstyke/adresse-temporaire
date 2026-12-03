@@ -1486,3 +1486,42 @@ for _f, (_a, _b) in _COURT.items():
     _h = _h.replace("</head>", _COURT_CSS.replace("<style>", "<style>/*court*/", 1) + "</head>", 1)
     _k = _h.rfind("</body>"); _h = _h[:_k] + _COURT_JS + _h[_k:]
     open(_p, "w").write(_h)
+
+# 3 déc 2026 (Jeremy : « possible sur un seul écran ? fais le mieux ») : sur téléphone, l'essentiel tient
+# sur le premier écran : titre court, adresse, Copier + Nouvelle + Alertes sur une ligne, domaines et liens
+# en petit, début de la boîte. La bannière 468 passe juste sous la boîte, la 300 après les outils.
+_ECRAN_CSS = """<style>/*ecran*/
+main.home .addr{text-align:center}
+main.home .tools{flex-wrap:nowrap!important;gap:8px!important;margin:10px 0 0!important}
+main.home .tools #copy{flex:1.7 1 0!important;min-height:46px;margin:0!important}
+main.home .tools #new,main.home .tools #push{flex:1 1 0!important;min-height:46px;margin:0!important;padding:0 6px!important;white-space:nowrap}
+main.home .doms{justify-content:center;gap:6px!important;margin:10px 0 0!important}
+main.home .doms button{font-size:12.5px!important;padding:5px 10px!important}
+main.home .blk,main.home .keep{display:inline-block;margin:6px 8px 0!important;font-size:0}
+main.home .blk #blk,main.home .keep button{font-size:13px}
+main.home .blk #blkf,main.home .blk #blkm{font-size:14px}
+@media(max-width:640px){
+main.home>h1{font-size:25px;line-height:1.15;margin:4px 0 6px}
+main.home>.lead{font-size:14px;margin:0 auto 12px;line-height:1.4}
+main.home .env{margin-top:0}
+main.home .addr{padding:14px 12px 10px!important}
+main.home .boxh{padding-top:10px!important;padding-bottom:6px!important}
+main.home .boxh .live{display:none}
+main.home .tools #new,main.home .tools #push{font-size:15px!important}
+main.home .boxa{gap:12px!important;font-size:13px!important}main.home .boxa button{white-space:nowrap}main.home .tools #copy{flex:1.35 1 0!important}
+}
+</style>"""
+import re as _re4
+for _f in ("index.html", "jet/index.html"):
+    _p = os.path.join(ROOT, _f); _h = open(_p).read()
+    if "/*ecran*/" in _h: continue
+    _m = _re4.search(r'<div class="pub pub468" data-pub="468">.*?</a></div>\n?', _h, _re4.S); assert _m, _f
+    _b468 = _m.group(0); _h = _h.replace(_b468, "", 1)
+    _m = _re4.search(r'<div class="pub pub300" data-pub="300">.*?</a></div>\n?', _h, _re4.S); assert _m, _f
+    _b300 = _m.group(0); _h = _h.replace(_b300, "", 1)
+    _j = _h.find('<section class="outils"'); assert _j > 0
+    _h = _h[:_j] + _b468 + _h[_j:]          # juste après la boîte (avant les outils)
+    _j = _h.find('<section class="c"'); assert _j > 0
+    _h = _h[:_j] + _b300 + _h[_j:]          # après les outils, avant les guides
+    _h = _h.replace("</head>", _ECRAN_CSS + "</head>", 1)
+    open(_p, "w").write(_h)
