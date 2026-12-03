@@ -1577,3 +1577,14 @@ for _sm in ("sitemap.xml", "jet/sitemap.xml"):
     if os.path.exists(_p):
         _s = open(_p).read(); _n = _re5.sub(r'<url><loc>[^<]*(?:annoncer|advertise)\.html</loc>.*?</url>\s*', "", _s, flags=_re5.S)
         if _n != _s: open(_p, "w").write(_n)
+
+# 3 déc 2026 (Jeremy) : bandeau de consentement (CMP InMobi Choice fourni par The Moneytizer, TCF 2.3), obligatoire
+# pour leurs pubs. Sur toutes les pages françaises (pas jetboxmail.com), en premier dans le <head>. Code dans cmp.html.
+_CMP = open(os.path.join(ROOT, "cmp-snippet.txt")).read().strip()
+for _f in _glob5.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
+    _r = os.path.relpath(_f, ROOT)
+    if _r.startswith(("jet/", "media/")): continue
+    _h = open(_f).read()
+    if "InMobi Choice" in _h or "<head>" not in _h: continue
+    _h = _h.replace("<head>", "<head>" + _CMP, 1)
+    open(_f, "w").write(_h)
