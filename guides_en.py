@@ -250,3 +250,7 @@ GUIDES_EN = [
 # 10 guides written and published on Dec 2, 2026 (Jeremy)
 from guides_en_dec import GUIDES_EN_DEC
 GUIDES_EN += GUIDES_EN_DEC
+
+# Dec 3, 2026: Chrome extension guide
+from guides_en_ext import GUIDES_EN_EXT
+GUIDES_EN += GUIDES_EN_EXT
