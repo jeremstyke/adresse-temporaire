@@ -1466,12 +1466,16 @@ main.home .o-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 main.home .outil{flex-direction:column;justify-content:center;gap:6px;padding:10px 6px;text-align:center;border-radius:12px}
 main.home .o-ic{width:36px;height:36px;border-radius:10px}main.home .o-ic svg{width:22px;height:22px}
 main.home .o-tx{align-items:center}main.home .o-tx b{font-size:13px;line-height:1.25}
-main.home .o-tx span{display:none;font-size:12px}main.home .o-tx span.vu{display:block}
+main.home .o-tx span{display:none!important}
+main.home #o-msg{margin:10px 0 0;padding:12px 14px;background:#eef2fa;border:1px solid #c9d5ef;border-radius:12px;font-size:14px;line-height:1.45;color:#16213b;word-break:break-word}main.home #o-msg b{display:block;margin-bottom:2px;color:#2852b8}main.home #o-msg[hidden]{display:none}
+main.home #o-pro{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;padding:10px 12px}main.home #o-pro .o-tx{flex:none}
 main.home .o-fl{display:none}
 main.home .gl li a{font-size:15px;line-height:1.35}main.home .gl li{padding:9px 0}main.home .gl li:nth-child(n+4){display:none}
 @media(max-width:640px){main.home .o-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>"""
-_COURT_JS = '<script>document.querySelectorAll(".outil").forEach(function(o){o.addEventListener("click",function(){setTimeout(function(){var s=o.querySelector(".o-tx span");if(s)s.classList.add("vu")},80)})})</script>'
+# 3 déc 2026 (Jeremy : « c'est moche ») : le message de retour d'un outil (alias copié, alertes, appli, favoris) ne s'affiche
+# plus dans la tuile mais dans un encart propre sous la grille. La tuile Pro prend toute la largeur.
+_COURT_JS = '<script>(function(){var g=document.querySelector(".o-grid");if(!g)return;var m=document.createElement("div");m.id="o-msg";m.setAttribute("role","status");m.hidden=true;g.parentNode.insertBefore(m,g.nextSibling);var t;document.querySelectorAll(".outil .o-tx span").forEach(function(s){new MutationObserver(function(){var x=s.textContent.trim();if(!x)return;var b=s.parentNode.querySelector("b");m.innerHTML="";var h=document.createElement("b");h.textContent=b?b.textContent:"";var p=document.createElement("span");p.textContent=x;m.appendChild(h);m.appendChild(p);m.hidden=false;clearTimeout(t);t=setTimeout(function(){m.hidden=true},12000)}).observe(s,{childList:true,characterData:true,subtree:true})})})()</script>'
 _COURT = {
  "index.html": ('<p class="lead">Copiez l\'adresse, ou tapez le nom de votre choix. Les messages arrivent ici.</p>',
                 '<p class="lead">Copiez l\'adresse ou tapez un nom. Comme Yopmail, en mieux : messages gardés 10 jours.</p>'),
