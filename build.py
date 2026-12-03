@@ -1728,3 +1728,40 @@ _manque = [a[:60] for a, b in _NOPRO if a not in _nopro_vus]
 if _manque: print("NOPRO non trouvés :", _manque)
 # page de retour Gumroad du Pro : vers l'accueil dans la bonne langue
 open(os.path.join(ROOT, "pro.html"), "w").write('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><script>location.replace(/^fr/i.test(navigator.language||"")?"https://adresse-temporaire.fr/?pro=1":"https://jetboxmail.com/?pro=1")</script></head><body><a href="https://adresse-temporaire.fr/?pro=1">adresse-temporaire.fr</a></body></html>\n')
+
+# 3 déc 2026 (Jeremy, 11h29) : compte gratuit = 1 adresse privée (messages 30 jours) ; Pro 1 € / 1 $ = 100 adresses, transfert, sans pub.
+_UNE = [
+ ("Le compte, gratuit lui aussi, permet de réserver jusqu'à 100 adresses privées et garde leurs messages 30 jours. Le Pro, à 1 € TTC pour 1 an sans renouvellement, transfère vos messages vers votre vraie boîte mail et retire la pub.",
+  "Le compte, gratuit lui aussi, réserve une adresse privée et garde ses messages 30 jours. Le Pro, à 1 € TTC pour 1 an sans renouvellement, permet jusqu'à 100 adresses, transfère vos messages vers votre vraie boîte mail et retire la pub."),
+ ("sur vos adresses privées, et vous pouvez en avoir jusqu'à 100.", "sur votre adresse privée. Le Pro (1 € TTC pour un an) permet jusqu'à 100 adresses."),
+ ("Vous pouvez réserver jusqu'à 100 adresses, gratuitement.", "Le Pro (1 € TTC pour un an) permet jusqu'à 100 adresses."),
+ ("Le compte, gratuit lui aussi, ajoute jusqu'à 100 adresses réservées et privées.", "Le compte, gratuit lui aussi, ajoute une adresse réservée et privée (jusqu'à 100 avec le Pro, 1 € TTC pour un an)."),
+ ("With a free account, you can reserve up to 100 private addresses;", "With a free account, you can reserve one private address (up to 100 with Pro);"),
+ ("It adds up to 100 private addresses and messages kept 30 days. Pro costs $1 for a whole year, paid once, with no renewal: it adds forwarding to your real inbox and removes ads.",
+  "It adds one private address and messages kept 30 days. Pro costs $1 for a whole year, paid once, with no renewal: it adds up to 100 addresses, forwarding to your real inbox, and removes ads."),
+ ("<td>Free, up to 100 addresses</td>", "<td>1 free, up to 100 with Pro ($1 a year)</td>"),
+ ("<strong>Free account:</strong> up to 100 private, reserved addresses,", "<strong>Free account:</strong> one private, reserved address,"),
+ ("<strong>Free account:</strong> up to 100 private addresses,", "<strong>Free account:</strong> one private address,"),
+ ("The free account already gives you up to 100 private addresses, 30 days of storage and attachments. Pro only adds forwarding to your real inbox and removes ads.",
+  "The free account already gives you one private address, 30 days of storage and attachments. Pro adds up to 100 addresses, forwarding to your real inbox, and removes ads."),
+ ("A free account lets you reserve up to 100 addresses.", "A free account reserves one address; Pro ($1 for 1 year) lets you reserve up to 100."),
+ ('acct&&acct.premium?ERR.limit:ERR.limit', 'acct&&acct.premium?ERR.limit:"Le compte gratuit permet 1 adresse privée. Passez Pro (1 € TTC pour 1 an) pour en avoir jusqu\'à 100."'),
+ ('acct&&acct.premium?ERR.limit:"The free account allows 1 address."', 'acct&&acct.premium?ERR.limit:"The free account allows 1 private address. Go Pro ($1 for 1 year) for up to 100."'),
+]
+_UNE += [
+ ("<strong>Pro ($1 for 1 year, one-time payment):</strong> forwarding", "<strong>Pro ($1 for 1 year, one-time payment):</strong> up to 100 private addresses, forwarding"),
+ ("no renewal. Forwarding to your real inbox and no ads.", "no renewal. Up to 100 private addresses, forwarding to your real inbox and no ads."),
+ ("Transfert vers votre vraie boîte mail et plus aucune pub.", "Jusqu'à 100 adresses privées, transfert vers votre vraie boîte mail et plus aucune pub."),
+ ('id="o-pro-d">1 an : transfert vers votre boîte mail, sans pub.', 'id="o-pro-d">100 adresses, transfert vers votre boîte mail, sans pub.'),
+ ('id="o-pro-d">Forwarding to your real inbox, no ads.', 'id="o-pro-d">100 addresses, forwarding to your real inbox, no ads.'),
+]
+import glob as _g1
+_vu = set()
+for _f in _g1.glob("**/*.html", recursive=True):
+    if _f.startswith("media/"): continue
+    _h = open(_f, encoding="utf-8").read(); _h0 = _h
+    for _a, _b in _UNE:
+        if _a in _h: _h = _h.replace(_a, _b); _vu.add(_a)
+    if _h != _h0: open(_f, "w", encoding="utf-8").write(_h)
+_manq = [a[:50] for a, b in _UNE if a not in _vu]
+if _manq: print("UNE non trouvés", _manq)
