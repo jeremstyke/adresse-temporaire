@@ -1831,3 +1831,16 @@ for _f, _o, _d in [("index.html", "Me déconnecter", "Supprimer mon compte"), ("
     _b = f'<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #dde3ef"><button class="link sm out" id="logout" type="button" style="margin:0">{_o}</button><button class="link sm out" id="delacct" type="button" style="color:#b3261e;margin:0">{_d}</button></div>'
     if _a not in _h: print("BOUTONS non trouvés", _f)
     open(_f, "w", encoding="utf-8").write(_h.replace(_a, _b))
+
+# 3 déc 2026 (Jeremy, 13h41) : le transfert vers sa boîte mail est visible pour les comptes gratuits, mais verrouillé (Pro)
+_FWDLOCK = [
+ ("index.html", 'se.onchange=function(){post("/fwd",{addr:a,mode:se.value}).then(function(j){if(j.email){acct=j}})};li.appendChild(se)}',
+  'se.onchange=function(){post("/fwd",{addr:a,mode:se.value}).then(function(j){if(j.email){acct=j}})};li.appendChild(se)}else{var lk=document.createElement("button");lk.type="button";lk.className="fwdlock";lk.textContent="\\u{1F512} Transfert vers ma boîte mail";lk.onclick=function(){$("fwdn").textContent="Le transfert vers "+acct.email+" est réservé au Pro : 1 € TTC pour 1 an, sans renouvellement.";var g=document.getElementById("gopro");if(g&&g.scrollIntoView)g.scrollIntoView({behavior:"smooth",block:"center"})};var l2=document.createElement("li");l2.style.cssText="display:block;border:0;padding:0 0 10px;margin:0";l2.appendChild(lk);ul.appendChild(li);li=l2}'),
+ ("jet/index.html", 'se.onchange=function(){post("/fwd",{addr:a,mode:se.value}).then(function(j){if(j.email){acct=j}})};li.appendChild(se)}',
+  'se.onchange=function(){post("/fwd",{addr:a,mode:se.value}).then(function(j){if(j.email){acct=j}})};li.appendChild(se)}else{var lk=document.createElement("button");lk.type="button";lk.className="fwdlock";lk.textContent="\\u{1F512} Forward to my inbox";lk.onclick=function(){$("fwdn").textContent="Forwarding to "+acct.email+" is a Pro feature: $1 for 1 year, no renewal.";var g=document.getElementById("gopro");if(g&&g.scrollIntoView)g.scrollIntoView({behavior:"smooth",block:"center"})};var l2=document.createElement("li");l2.style.cssText="display:block;border:0;padding:0 0 10px;margin:0";l2.appendChild(lk);ul.appendChild(li);li=l2}'),
+]
+for _f, _a, _b in _FWDLOCK:
+    _h = open(_f, encoding="utf-8").read()
+    if _a not in _h: print("FWDLOCK non trouvé", _f)
+    _h = _h.replace(_a, _b).replace("</style>", ".fwdlock{display:block;width:100%;margin:0;text-align:left;font:600 13px \"Public Sans\",sans-serif;color:#4a5672;background:var(--card);border:1px dashed var(--line);border-radius:4px;padding:7px 10px;cursor:pointer}</style>", 1)
+    open(_f, "w", encoding="utf-8").write(_h)
