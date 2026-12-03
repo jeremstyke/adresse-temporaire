@@ -1899,12 +1899,12 @@ for _f, _t in _NR.items():
     _k = _h.rfind("</body>"); _h = _h[:_k] + _js + _h[_k:]
     open(_f, "w", encoding="utf-8").write(_h)
 
-# 3 déc 2026 (Jeremy) : code AdSense dans le <head> de toutes les pages d'adresse-temporaire.fr (pas jetboxmail.com)
+# 3 déc 2026 (Jeremy) : code AdSense dans le <head> de toutes les pages d'adresse-temporaire.fr, et de jetboxmail.com (15h45)
 _ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>'
 import glob as _g3
 _n = 0
 for _f in _g3.glob("**/*.html", recursive=True):
-    if _f.startswith(("media/", "jet/")) or "pub-8638687738606649" in open(_f, encoding="utf-8").read(): continue
+    if _f.startswith("media/") or "pub-8638687738606649" in open(_f, encoding="utf-8").read(): continue
     _h = open(_f, encoding="utf-8").read()
     if "<head>" not in _h: continue
     open(_f, "w", encoding="utf-8").write(_h.replace("</head>", _ADS + "</head>", 1)); _n += 1
