@@ -1525,3 +1525,40 @@ for _f in ("index.html", "jet/index.html"):
     _h = _h[:_j] + _b300 + _h[_j:]          # après les outils, avant les guides
     _h = _h.replace("</head>", _ECRAN_CSS + "</head>", 1)
     open(_p, "w").write(_h)
+
+# 3 déc 2026 (Jeremy) : plus de bannières 468x60 et 300x250 dans les pages. Un seul bandeau collé en bas de l'écran
+# (créé par /pub.js), vendu 9 € TTC sur le site français (Gumroad wopzpd) et 10 $ sur jetboxmail.com (Gumroad fjaqb).
+import re as _re5, glob as _glob5
+_RX_SLOT = _re5.compile(r'<div class="pub pub(?:468|300)" data-pub="(?:468|300)">.*?</a></div>\n?', _re5.S)
+for _f in _glob5.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
+    if "/media/" in _f: continue
+    _h = open(_f).read(); _n = _RX_SLOT.sub("", _h)
+    if _n != _h: open(_f, "w").write(_n)
+
+def _bandeau_page(_f, en):
+    _p = os.path.join(ROOT, _f); _t = open(_p).read()
+    if 'value="bas"' in _t: return
+    if en:
+        _t = _t.replace("Advertise on Jetbox Mail: 468x60 and 300x250 banners", "Advertise on Jetbox Mail: sticky bottom banner")
+        _t = _re5.sub(r'<p class="lead">Rent a spot.*?</p>', '<p class="lead">Rent the banner that stays at the bottom of the screen for 30 days: $10, one-time payment on Gumroad, no subscription and no renewal. Up to 3 advertisers: banners rotate every 10 seconds. Your banner is shown on both sites, jetboxmail.com (English) and adresse-temporaire.fr (French). Gumroad adds the tax that applies in your country at checkout.</p>', _t, count=1, flags=_re5.S)
+        _t = _re5.sub(r'<section class="c"><h2>The ad spots</h2><ul>.*?</ul>', '<section class="c"><h2>The ad spot</h2><ul><li><b>Sticky bottom banner: $10 for 30 days.</b> It stays at the bottom of the screen on every page (home page and guides), on phones and computers, while visitors wait for their codes. Image 320x50 pixels (or 640x100 for sharp screens), shown up to 468 px wide on computers.</li></ul>', _t, count=1, flags=_re5.S)
+        _lab = '<label><input type="radio" name="slot" value="bas" checked> <b>Sticky bottom banner, 320x50, $10 for 30 days</b><small id="dispobas">Checking availability...</small></label>'
+        _gum = 'GUM={"bas":"https://jeremstyke.gumroad.com/l/fjaqb"}'
+    else:
+        _t = _t.replace("Annoncer sur adresse-temporaire.fr : bannières 468x60 et 300x250", "Annoncer sur adresse-temporaire.fr : bandeau en bas de l'écran")
+        _t = _re5.sub(r'<p class="lead">Louez un emplacement.*?</p>', '<p class="lead">Louez le bandeau qui reste en bas de l\'écran pendant 30 jours : 9 € TTC, paiement unique sur Gumroad, sans abonnement ni renouvellement. Jusqu\'à 3 annonceurs : les bandeaux tournent toutes les 10 secondes. Votre bandeau s\'affiche sur les 2 sites, adresse-temporaire.fr (français) et jetboxmail.com (anglais). Sur Gumroad, le prix est affiché hors TVA (7,50 €) et la TVA est ajoutée au paiement.</p>', _t, count=1, flags=_re5.S)
+        _t = _re5.sub(r'<section class="c"><h2>Les emplacements</h2><ul>.*?</ul>', '<section class="c"><h2>L\'emplacement</h2><ul><li><b>Bandeau en bas de l\'écran : 9 € TTC pour 30 jours.</b> Il reste visible en bas de l\'écran sur toutes les pages (accueil et guides), sur téléphone et sur ordinateur, pendant que les visiteurs attendent leurs codes. Image de 320x50 pixels (ou 640x100 pour les écrans haute définition), affichée jusqu\'à 468 px de large sur ordinateur.</li></ul>', _t, count=1, flags=_re5.S)
+        _lab = '<label><input type="radio" name="slot" value="bas" checked> <b>Bandeau en bas de l\'écran, 320x50, 9 € TTC pour 30 jours</b><small id="dispobas">Vérification de la disponibilité...</small></label>'
+        _gum = 'GUM={"bas":"https://jeremstyke.gumroad.com/l/wopzpd"}'
+    _t = _re5.sub(r'<div class="slots">.*?</div>', '<div class="slots">' + _lab + '</div>', _t, count=1, flags=_re5.S)
+    _t = _re5.sub(r'GUM=\{[^}]*\}', _gum, _t, count=1)
+    _t = _t.replace('DIM={"468":[468,60],"300":[300,250]}', 'DIM={"bas":[320,50]}')
+    _t = _t.replace('["468","300"].forEach', '["bas"].forEach').replace('return r?r.value:"468"', 'return r?r.value:"bas"')
+    if en:
+        _t = _t.replace('" place"+(3-d.pris>1?"s":"")+" libre"+(3-d.pris>1?"s":"")+" of 3 taken: goes live as soon as it is approved."', '" spot"+(3-d.pris>1?"s":"")+" free out of 3: goes live as soon as it is approved."').replace('toLocaleDateString("fr-FR")', 'toLocaleDateString("en-GB")')
+    for _x in ('value="468"', 'value="300"', 'fjaqb","300"', '"468":[468'):
+        assert _x not in _t, (_f, _x)
+    assert 'value="bas"' in _t and '["bas"]' in _t, _f
+    open(_p, "w").write(_t)
+_bandeau_page("annoncer.html", False)
+_bandeau_page("jet/advertise.html", True)
