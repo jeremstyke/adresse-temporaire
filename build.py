@@ -565,7 +565,7 @@ w("index.html", index(T["fr"]))
 w("mentions-legales.html", legal(T["fr"], LEGAL_FR, "/mentions-legales.html", "Mentions légales et confidentialité | Adresse-Temporaire.fr"))
 # 2 déc 2026 (Jeremy) : vraie page « Politique de confidentialité » (site, comptes, Pro et extension Chrome)
 _C = lambda h, p: f'<section class="c"><h2>{h}</h2>{p}</section>\n'
-CONF_FR = '<main><h1>Politique de confidentialité</h1>\n<p class="lead">Mise à jour le 2 décembre 2026. Cette page explique quelles données utilisent le site adresse-temporaire.fr, son compte gratuit, l\'offre Pro et l\'extension Chrome « Adresse temporaire », pourquoi, et combien de temps.</p>\n' + "".join([
+CONF_FR = '<main><h1>Politique de confidentialité</h1>\n<p class="lead">Mise à jour le 2 décembre 2026. Cette page explique quelles données utilisent le site adresse-temporaire.fr, son compte gratuit, l\'offre Pro et l\'extension Chrome « Jetbox Mail », pourquoi, et combien de temps.</p>\n' + "".join([
  _C("Qui est responsable", '<p>Jérémy Dacier-Jury, éditeur d\'adresse-temporaire.fr. Contact pour toute question sur vos données : <a href="mailto:contact@adresse-temporaire.fr">contact@adresse-temporaire.fr</a>.</p>'),
  _C("En bref", '<ul><li>Pas d\'inscription obligatoire, pas de cookies, pas de pub ciblée.</li><li>Nous ne vendons et ne louons aucune donnée.</li><li>Les messages reçus sont effacés automatiquement : 10 jours sans compte comme avec le compte gratuit, 30 jours avec le Pro.</li><li>Vous pouvez supprimer votre compte vous-même, à tout moment.</li></ul>'),
  _C("Sans compte", '<p>Le site vous attribue une adresse au hasard. Cette adresse et vos réglages sont gardés dans votre navigateur (stockage local), pas sur nos serveurs. Les messages reçus sur l\'adresse sont stockés sur notre serveur pour pouvoir vous les afficher, puis supprimés au bout de 10 jours (les pièces jointes au bout de 24 heures). Toute personne qui connaît une adresse non réservée peut lire sa boîte : ne l\'utilisez pas pour des informations sensibles.</p>'),
@@ -1843,4 +1843,28 @@ for _f, _a, _b in _FWDLOCK:
     _h = open(_f, encoding="utf-8").read()
     if _a not in _h: print("FWDLOCK non trouvé", _f)
     _h = _h.replace(_a, _b).replace("</style>", ".fwdlock{display:block;width:100%;margin:0;text-align:left;font:600 13px \"Public Sans\",sans-serif;color:#4a5672;background:var(--card);border:1px dashed var(--line);border-radius:4px;padding:7px 10px;cursor:pointer}</style>", 1)
+    open(_f, "w", encoding="utf-8").write(_h)
+
+# 3 déc 2026 : extension Chrome publiée (Jetbox Mail, une seule extension). Sur ordinateur, la tuile Extension remplace Favoris ; lien en pied de page.
+_EXT = "https://chromewebstore.google.com/detail/adgoombmenkgkbgmiepihfhfepmkplok"
+_EXT_IC = '<span class="o-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57c.47.47.7 1.09.7 1.7s-.23 1.23-.7 1.7l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.22c.45.16.85.5.92.96a.98.98 0 0 1-.27.84l-1.61 1.61a2.4 2.4 0 0 1-1.7.7 2.4 2.4 0 0 1-1.71-.7l-1.57-1.57a1.03 1.03 0 0 0-.87-.29c-.5.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.46-.18.9-.53.97-1.02a1.03 1.03 0 0 0-.29-.87l-1.57-1.57A2.4 2.4 0 0 1 2 12c0-.62.24-1.23.7-1.7l1.53-1.53c.24-.24.58-.35.92-.3.51.07.88.52 1.07 1a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.52A2.4 2.4 0 0 1 12 2c.62 0 1.23.24 1.7.7l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.47.18-.9.53-.97 1.02Z"/></svg></span>'
+_FL = '<span class="o-fl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>'
+_EXTCSS = "#o-ext{display:none}@media (min-width:760px) and (hover:hover){#o-ext{display:flex}#o-fav{display:none}}"
+for _f, _lg, _t, _d, _ft in [("index.html", "fr", "Extension Chrome", "Votre mail jetable en un clic, sur ordinateur.", "Extension Chrome"),
+                             ("jet/index.html", "en", "Chrome extension", "Your temp mail in one click, on desktop.", "Chrome extension")]:
+    _h = open(_f, encoding="utf-8").read()
+    _tile = f'<a class="outil" id="o-ext" href="{_EXT}?hl={_lg}" target="_blank" rel="noopener">{_EXT_IC}<span class="o-tx"><b>{_t}</b><span>{_d}</span></span>{_FL}</a>'
+    _k = '<a class="outil" id="o-tg"'
+    if _k not in _h or 'id="o-ext"' in _h: print("EXT tuile ?", _f)
+    _h = _h.replace(_k, _tile + _k, 1).replace("</style>", _EXTCSS + "</style>", 1)
+    open(_f, "w", encoding="utf-8").write(_h)
+import glob as _g2
+for _f in _g2.glob("**/*.html", recursive=True):
+    if _f.startswith("media/"): continue
+    _h = open(_f, encoding="utf-8").read(); _h0 = _h
+    if 'id="f-ext"' in _h: continue
+    _en = _f.startswith("jet/")
+    _a = '<div class="fl"><a href="/blog/">' if not _en else '<div class="fl"><a href="/guides/">'
+    if _a not in _h: continue
+    _h = _h.replace(_a, f'<div class="fl"><a id="f-ext" href="{_EXT}?hl={"en" if _en else "fr"}" target="_blank" rel="noopener">{"Chrome extension" if _en else "Extension Chrome"}</a>' + _a[len('<div class="fl">'):], 1)
     open(_f, "w", encoding="utf-8").write(_h)
