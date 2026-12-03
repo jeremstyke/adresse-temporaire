@@ -294,3 +294,7 @@ DEC2026 += DEC2026C
 # Quatrième série (2 déc 2026, site comme Yopmail, Yopmail bloqué, durée des messages Yopmail)
 from articles_dec2026d import DEC2026D
 DEC2026 += DEC2026D
+
+# 3 déc 2026 : guide de l'extension Chrome (publié le jour de sa mise en ligne sur le store)
+from articles_dec2026e import DEC2026E
+DEC2026 += DEC2026E

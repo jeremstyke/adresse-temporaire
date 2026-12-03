@@ -33,7 +33,7 @@ DEC2026D = [
 <li>un <strong>alias anonyme</strong> par boîte, pour ne pas révéler le nom de la boîte ;</li>
 <li>la possibilité d'<strong>écrire</strong> à une autre adresse du site et de <strong>répondre</strong> à un mail reçu ;</li>
 <li>une <strong>adresse privée</strong> avec un compte gratuit, que vous seul pouvez lire ;</li>
-<li>des alertes à chaque nouveau message et une appli à installer sur votre téléphone, sans passer par un store.</li>
+<li>des alertes à chaque nouveau message et une <a href="/blog/mail-jetable-extension-chrome/">extension Chrome</a> pour avoir votre adresse en un clic.</li>
 </ul>
 <p>Pour une comparaison détaillée, voyez notre guide <a href="/blog/yopmail-ou-adresse-temporaire/">Yopmail ou Adresse temporaire</a>.</p>
 <h2>Quel site choisir ?</h2>

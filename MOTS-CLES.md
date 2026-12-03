@@ -44,5 +44,5 @@ Faits à jour (3 déc 2026, 11h) : messages gardés 10 jours sur une adresse pub
 - [ ] mail-de-test-developpeur | adresse mail de test / mail de test pour développeur | tester une inscription ou un envoi, plusieurs boîtes, alias, écrire d'une boîte à l'autre
 - [ ] wifi-public-demande-email | wifi gratuit qui demande un email / portail wifi adresse mail | pourquoi, adresse temporaire, prudence sur un wifi public
 - [ ] alias-mail-anonyme | alias mail anonyme / alias email gratuit | l'alias de chaque boîte, différence avec les gestionnaires d'alias (lien /blog/mail-jetable-ou-alias/)
-- [ ] mail-jetable-extension-chrome | extension mail jetable chrome | SEULEMENT après publication de l'extension sur le Chrome Web Store (lien vers la fiche)
+- [x] mail-jetable-extension-chrome (publié le 3 déc 2026) | extension mail jetable chrome | SEULEMENT après publication de l'extension sur le Chrome Web Store (lien vers la fiche)
 - [ ] mettre-a-jour-envoyer-mail-jetable | (pas une nouvelle page) mettre à jour /blog/envoyer-mail-jetable/ : on peut maintenant écrire d'une boîte à l'autre et répondre à un mail reçu, puis cocher
