@@ -1765,3 +1765,43 @@ for _f in _g1.glob("**/*.html", recursive=True):
     if _h != _h0: open(_f, "w", encoding="utf-8").write(_h)
 _manq = [a[:50] for a, b in _UNE if a not in _vu]
 if _manq: print("UNE non trouvés", _manq)
+
+# 3 déc 2026 (Jeremy, 11h42) : compte gratuit = messages gardés 10 jours ; Pro = 30 jours.
+_DIX = [
+ ("Sur une adresse réservée, il est conservé 30 jours, puis supprimé définitivement.", "Sur une adresse réservée, il est conservé 10 jours (30 jours avec le Pro), puis supprimé définitivement."),
+ ("10 jours sur une adresse publique, 30 jours sur une adresse privée (compte gratuit).", "10 jours sur une adresse publique ou privée (compte gratuit), 30 jours avec le Pro."),
+ ("réserve une adresse privée et garde ses messages 30 jours. Le Pro, à 1 € TTC pour 1 an sans renouvellement, permet jusqu'à 100 adresses,", "réserve une adresse privée, que vous seul pouvez ouvrir. Le Pro, à 1 € TTC pour 1 an sans renouvellement, permet jusqu'à 100 adresses, garde les messages 30 jours,"),
+ ("10 jours sans compte, 30 jours sur une adresse privée (compte gratuit)", "10 jours, ou 30 jours avec le Pro"),
+ ("10 jours ici, contre 8 chez Yopmail, et 30 jours sur une adresse privée, gratuitement.", "10 jours ici, contre 8 chez Yopmail, et 30 jours avec le Pro (1 € par an)."),
+ ("Avec un compte gratuit, une adresse privée garde ses messages 30 jours.", "Avec le Pro (1 € TTC pour un an), vos adresses privées gardent leurs messages 30 jours."),
+ ("10 jours sur une adresse publique, 30 jours sur une adresse privée réservée avec un compte gratuit.", "10 jours, avec ou sans compte gratuit, et 30 jours avec le Pro."),
+ ("Oui : avec un compte gratuit, une adresse privée d'adresse-temporaire.fr garde ses messages 30 jours.", "Oui : avec le Pro (1 € TTC pour un an), une adresse privée d'adresse-temporaire.fr garde ses messages 30 jours."),
+ ("Votre adresse est alors réservée et privée, et les messages restent 30 jours.", "Votre adresse est alors réservée et privée, et les messages restent 10 jours (30 avec le Pro)."),
+ ("<td>30 jours (compte gratuit)</td>", "<td>30 jours (Pro)</td>"),
+ ("Pour aller jusqu'à 30 jours, réservez votre adresse avec un compte gratuit : elle devient privée.", "Pour aller jusqu'à 30 jours, passez au Pro (1 € TTC pour un an)."),
+ ("les messages restent 10 jours sans compte, et 30 jours sur une adresse privée réservée avec un compte gratuit.", "les messages restent 10 jours, et 30 jours avec le Pro."),
+ ("Avec un compte gratuit, ils sont gardés <strong>30 jours</strong> sur votre adresse privée.", "Avec le Pro, ils sont gardés <strong>30 jours</strong>."),
+ ("and 30 days on a reserved address (free account), then permanently deleted.", "10 days on a reserved address (free account) and 30 days with Pro, then permanently deleted."),
+ ("It adds one private address and messages kept 30 days. Pro costs $1 for a whole year, paid once, with no renewal: it adds up to 100 addresses,", "It adds one private address that only you can open. Pro costs $1 for a whole year, paid once, with no renewal: it adds up to 100 addresses, messages kept 30 days,"),
+ ("one private, reserved address, messages kept 30 days,", "one private, reserved address, messages kept 10 days,"),
+ ("one private address, messages kept 30 days,", "one private address, messages kept 10 days,"),
+ ("Messages are kept 10 days on a public address, and 30 days on a private address reserved with a free account.", "Messages are kept 10 days, with or without a free account, and 30 days with Pro."),
+ ("The free account already gives you one private address, 30 days of storage and attachments. Pro adds up to 100 addresses,", "The free account already gives you one private address, 10 days of storage and attachments. Pro adds up to 100 addresses, 30 days of storage,"),
+ ("messages are erased after 10 days (30 days on a private address)", "messages are erased after 10 days (30 days with Pro)"),
+ ("<td>30 days, private inbox</td>", "<td>10 days, private inbox</td>"),
+ ("<td>Reserved addresses</td><td>0</td><td>Up to 100</td><td>Up to 100</td></tr>", "<td>Reserved addresses</td><td>0</td><td>1</td><td>Up to 100</td></tr>"),
+ ("<td>How long messages stay</td><td>10 days</td><td>30 days</td><td>30 days</td>", "<td>How long messages stay</td><td>10 days</td><td>10 days</td><td>30 days</td>"),
+ ('", messages gardés "+"30 jours"', '", messages gardés "+(acct.premium?"30 jours":"10 jours")'),
+ ('", messages kept "+"30 days"', '", messages kept "+(acct.premium?"30 days":"10 days")'),
+ ("Jusqu'à 100 adresses privées, transfert vers votre vraie boîte mail et plus aucune pub.", "Jusqu'à 100 adresses privées, messages gardés 30 jours, transfert vers votre vraie boîte mail et plus aucune pub."),
+ ("Up to 100 private addresses, forwarding to your real inbox and no ads.", "Up to 100 private addresses, messages kept 30 days, forwarding to your real inbox and no ads."),
+]
+_vu = set()
+for _f in _g1.glob("**/*.html", recursive=True):
+    if _f.startswith("media/"): continue
+    _h = open(_f, encoding="utf-8").read(); _h0 = _h
+    for _a, _b in _DIX:
+        if _a in _h: _h = _h.replace(_a, _b); _vu.add(_a)
+    if _h != _h0: open(_f, "w", encoding="utf-8").write(_h)
+_manq = [a[:50] for a, b in _DIX if a not in _vu]
+if _manq: print("DIX non trouvés", _manq)

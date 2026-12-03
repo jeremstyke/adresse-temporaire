@@ -492,7 +492,7 @@ main.home .boxa{gap:12px!important;font-size:13px!important}main.home .boxa butt
 <div class="tgb"><button class="btn ghost" id="tgl" type="button">Get my emails on Telegram</button><p class="sm" id="tgs"></p></div>
 <form id="f3"><div class="row2"><input id="ra" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="name-of-your-choice" aria-label="Address to reserve"><button class="btn ghost" type="submit">Reserve</button></div></form>
 <p class="derr" id="e3" role="alert"></p>
-<a class="btn prem" id="gopro" href="#" target="_blank" rel="noopener">Go Pro: $1 for 1 year</a><p class="sm" id="gonote" style="margin:6px 0 0;color:#4a5672">One-time payment on Gumroad, no renewal. Up to 100 private addresses, forwarding to your real inbox and no ads.</p>
+<a class="btn prem" id="gopro" href="#" target="_blank" rel="noopener">Go Pro: $1 for 1 year</a><p class="sm" id="gonote" style="margin:6px 0 0;color:#4a5672">One-time payment on Gumroad, no renewal. Up to 100 private addresses, messages kept 30 days, forwarding to your real inbox and no ads.</p>
 <p class="sm" id="me-em"></p><button class="link sm out" id="logout" type="button">Sign out</button><button class="link sm out" id="delacct" type="button" style="color:#b3261e">Delete my account</button></div>
 </dialog><script>
 (function(){
@@ -594,7 +594,7 @@ $("f2").onsubmit=function(e){e.preventDefault();$("e2").textContent="";$("b2").d
 var acct0=false; // 22 nov 2026 (Jeremy): a signed-in visitor with a reserved address lands on it, not on a random one
 function setAcct(a){try{localStorage.setItem("at_pro",a&&a.premium?"1":"0")}catch(e){}document.documentElement.classList.toggle("pro",!!(a&&a.noads));if(a&&!acct&&lg("at_push")==="1")setTimeout(function(){pushSub(false)},0);acct=a;$("acct").textContent=a?(a.premium?"My Pro account":"My account"):"My account";$("acct").classList.toggle("on",!!a);var first=!!a&&!acct0;acct0=!!a;if(first&&!qa&&a.addrs&&a.addrs.length&&!mine(me)){setAddr(a.addrs[0]);return}keep()}
 function fill(){if(!acct)return;$("pn").textContent=acct.premium?"Pro":"Free account";
- $("pd").textContent=acct.addrs.length+" / "+acct.max+" reserved address"+(acct.max>1?"es":"")+", messages kept "+"30 days"+(acct.premium&&acct.premium_until?", until "+new Date(acct.premium_until).toLocaleDateString("en-GB"):"");
+ $("pd").textContent=acct.addrs.length+" / "+acct.max+" reserved address"+(acct.max>1?"es":"")+", messages kept "+(acct.premium?"30 days":"10 days")+(acct.premium&&acct.premium_until?", until "+new Date(acct.premium_until).toLocaleDateString("en-GB"):"");
  $("ptag").textContent=acct.premium?"Pro":"Free";$("ptag").className="tag"+(acct.premium?" p":"");
  var ul=$("my");ul.innerHTML="";$("mye").textContent=acct.addrs.length?"":"No reserved address yet.";
  acct.addrs.forEach(function(a){var li=document.createElement("li");var s=el("span","a"+(a===me?" cur":""),a+"@"+DOM);s.appendChild(document.createElement("br"));s.appendChild(document.createTextNode(a+"@"+(DOM===DOMS[0]?DOMS[1]:DOMS[0])));
