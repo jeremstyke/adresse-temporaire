@@ -3,7 +3,7 @@
 # Faits Yopmail repris de la série précédente (vérifiés le 2 déc 2026) : lancé en 2004, sans inscription ni mot de passe,
 # même nom = même boîte pour tout le monde, messages gardés 8 jours, domaines alternatifs, pas d'envoi vers l'extérieur
 # (seulement entre adresses Yopmail), un alias par boîte. Ton factuel, pas de dénigrement.
-# Faits du site au 3 déc 2026 : TOUT EST GRATUIT, plus de Pro. Messages gardés 10 jours (30 jours sur une adresse privée, compte gratuit), deux domaines, choix du nom, alias anonyme,
+# Faits du site au 3 déc 2026 : messages gardés 10 jours (30 jours sur une adresse privée, compte gratuit), Pro 1 € = transfert vers sa boîte et sans pub, deux domaines, choix du nom, alias anonyme,
 # écrire d'une boîte à l'autre, répondre à un mail reçu (texte seul, 5 réponses par jour), compte gratuit = adresse privée.
 
 DEC2026D = [
