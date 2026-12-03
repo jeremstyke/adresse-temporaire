@@ -1812,3 +1812,13 @@ for _f in ["index.html", "jet/index.html"]:
     if "if(/[?&]compte=1/.test(location.search))openDlg();" not in _h: print("PROLIEN non trouvé", _f)
     _h = _h.replace("if(/[?&]compte=1/.test(location.search))openDlg();", "if(/[?&](compte|pro)=1/.test(location.search))openDlg();")
     open(_f, "w", encoding="utf-8").write(_h)
+
+# 3 déc 2026 : fenêtre « Mon compte » non connectée : dire ce que donnent le gratuit et le Pro
+_OFF = [("index.html", '<div class="db" id="s1"><p>Recevez un code par e-mail pour vous connecter. Pas de mot de passe.</p>',
+  '<div class="db" id="s1"><p>Recevez un code par e-mail pour vous connecter. Pas de mot de passe.</p><ul class="sm" style="margin:0 0 12px;padding-left:18px;color:#4a5672;line-height:1.5"><li><b>Gratuit</b> : 1 adresse privée, que vous seul pouvez ouvrir.</li><li><b>Pro, 1 € TTC par an</b> : 100 adresses, messages gardés 30 jours, transfert vers votre boîte mail, sans pub.</li></ul>'),
+ ("jet/index.html", '<div class="db" id="s1"><p>Get a code by email to sign in. No password.</p>',
+  '<div class="db" id="s1"><p>Get a code by email to sign in. No password.</p><ul class="sm" style="margin:0 0 12px;padding-left:18px;color:#4a5672;line-height:1.5"><li><b>Free</b>: 1 private address that only you can open.</li><li><b>Pro, $1 a year</b>: 100 addresses, messages kept 30 days, forwarding to your inbox, no ads.</li></ul>')]
+for _f, _a, _b in _OFF:
+    _h = open(_f, encoding="utf-8").read()
+    if _a not in _h: print("OFFRE non trouvée", _f)
+    open(_f, "w", encoding="utf-8").write(_h.replace(_a, _b))
