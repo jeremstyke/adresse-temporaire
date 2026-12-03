@@ -5,7 +5,11 @@
 // Un bandeau payé et validé passe en priorité (jusqu'à 3 en rotation). Sans bandeau payé, le bandeau montre au hasard
 // nos propres annonces (NordVPN, Qui offre à qui jusqu'au 31 déc en français) ou « Votre pub ici ».
 // Dessous, toujours le lien « Mettre votre pub ici ». Petite croix pour le fermer (pour la visite en cours).
+// 3 déc 2026 (Jeremy, 8h30 : « enlève la pub manuelle ») : bandeau coupé sur les 2 sites, plus aucune annonce maison.
+// Pour le rallumer, passer OFF à false. Les pubs viendront de The Moneytizer.
+var OFF = true;
 (function(){
+  if (OFF) return;
   if (window.__pubjs) return; window.__pubjs = 1; // le script peut être inclus deux fois sur une page
   var SB = "https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/", K = "sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe";
   function rpc(n, b){ return fetch(SB + n, {method: "POST", keepalive: true, headers: {apikey: K, Authorization: "Bearer " + K, "Content-Type": "application/json"}, body: JSON.stringify(b || {})}).then(function(r){ return r.json(); }); }
