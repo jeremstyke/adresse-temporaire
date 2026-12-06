@@ -2024,11 +2024,11 @@ for _f, _lg in (("index.html", "fr"), ("jet/index.html", "en")):
 print("proposition extension ok")
 
 # 6 déc 2026 (Jeremy) : encart Encarto sous la boîte mail de l'accueil (masqué pour les comptes Pro, classe .pub)
-_f = os.path.join(ROOT, "index.html")
-_h = open(_f, encoding="utf-8").read()
-if "data-encarto-place" not in _h:
-    _j = _h.find('<section class="outils"'); assert _j > 0
-    _h = _h[:_j] + '<div class="pub encslot" data-encarto-place></div>\n' + _h[_j:]
-    _h = _h.replace("</style>", ".encslot{margin:14px 0 6px}.encslot .encarto{text-align:left}.encslot:empty{display:none}@media(min-width:1100px){main.home>.encslot{grid-column:2;grid-row:5;align-self:start;margin:12px 0 0}}</style>", 1)
-    open(_f, "w", encoding="utf-8").write(_h)
+for _f in (os.path.join(ROOT, "index.html"), os.path.join(ROOT, "jet", "index.html")):  # aussi Jetbox Mail (anglais)
+  _h = open(_f, encoding="utf-8").read()
+  if "data-encarto-place" not in _h:
+      _j = _h.find('<section class="outils"'); assert _j > 0
+      _h = _h[:_j] + '<div class="pub encslot" data-encarto-place></div>\n' + _h[_j:]
+      _h = _h.replace("</style>", ".encslot{margin:14px 0 6px}.encslot .encarto{text-align:left}.encslot:empty{display:none}@media(min-width:1100px){main.home>.encslot{grid-column:2;grid-row:5;align-self:start;margin:12px 0 0}}</style>", 1)
+      open(_f, "w", encoding="utf-8").write(_h)
 print("encart Encarto ok")
