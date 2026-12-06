@@ -35,5 +35,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', veille); else veille();
 })();
 
-// Encarto : encarts sponsorisés dans les articles (https://jeremstyke.github.io/encarto/)
-(function(){try{var s=document.createElement('script');s.src='https://jeremstyke.github.io/encarto/e.js';s.async=true;document.head.appendChild(s);}catch(e){}})();
+// Encarto : encarts sponsorisés dans les articles (https://encartoads.com/)
+(function(){try{var s=document.createElement('script');s.src='https://encartoads.com/e.js';s.async=true;document.head.appendChild(s);}catch(e){}})();
