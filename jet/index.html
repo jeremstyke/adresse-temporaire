@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jetbox Mail - Free temp mail in Telegram, soon on iPhone</title>
-<meta name="description" content="Jetbox Mail: a free disposable email address in Telegram. Receive codes, confirmation links and attachments in seconds. No sign-up. Coming soon on iPhone.">
+<meta name="description" content="Jetbox Mail is now a free temp mail bot in Telegram (@JetboxMailBot), soon on iPhone. The web inbox and the Chrome extension are discontinued.">
 <link rel="canonical" href="https://jetboxmail.com/"><link rel="icon" href="/favicon.svg">
 <meta property="og:title" content="Jetbox Mail - Free temp mail in Telegram"><meta property="og:description" content="A disposable email address in one tap. Codes and links arrive in seconds."><meta property="og:image" content="https://jetboxmail.com/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,8 @@ a.card:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .card.later{background:#1a2747;color:#fff;border:1px dashed #3a4c7a}.card.later .ic{background:#2a3a63;color:#fff}.card.later small{color:var(--sun)}.card.later .tx>span{color:var(--sky)}
 .card .go.off{background:transparent;color:var(--sky);border:1px solid #3a4c7a}
 @media(max-width:480px){.card{flex-wrap:wrap}.card .go{width:100%;text-align:center}}
+.faq{padding:10px 0 84px}.faq h2{font:800 clamp(26px,3.6vw,34px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 22px}
+.q{border-top:1px solid var(--line);padding:18px 0;max-width:760px}.q h3{margin:0 0 6px;font-size:18px}.q p{margin:0;color:var(--sky)}
 /* phone */
 .phone{justify-self:center;width:330px;border-radius:44px;background:#0a1124;padding:14px;box-shadow:0 0 0 2px var(--line),0 40px 80px rgba(0,0,0,.45)}
 .screen{border-radius:32px;background:#e9edf4;overflow:hidden;color:var(--navy)}
@@ -63,7 +65,11 @@ footer{padding:0 0 40px;color:var(--mist);font-size:14px}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:44px;padding-bottom:70px}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.phone{width:300px}.ios .box{padding:28px 24px}}
 @media(prefers-reduced-motion:reduce){.cta{transition:none}}
-</style></head><body>
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is there still a Jetbox Mail website inbox?","acceptedAnswer":{"@type":"Answer","text":"No. The web inbox on jetboxmail.com and adresse-temporaire.fr is closed. Jetbox Mail now works only in Telegram, with the @JetboxMailBot bot, and soon in an iPhone app."}},
+{"@type":"Question","name":"Is there still a Jetbox Mail Chrome extension?","acceptedAnswer":{"@type":"Answer","text":"No. The Jetbox Mail Chrome extension has been discontinued. On a computer, use Telegram Desktop or Telegram Web with @JetboxMailBot."}},
+{"@type":"Question","name":"Y a-t-il encore une extension Chrome ou un site Adresse temporaire ?","acceptedAnswer":{"@type":"Answer","text":"Non. L'extension Chrome et la boîte mail du site adresse-temporaire.fr sont arrêtées. Jetbox Mail fonctionne uniquement dans Telegram avec @JetboxMailBot, et bientôt sur iPhone."}}]}</script>
+</head><body>
 <div class="wrap">
 <header><img src="/logo.svg" alt=""><b>Jetbox Mail</b></header>
 <section class="hero">
@@ -91,6 +97,12 @@ footer{padding:0 0 40px;color:var(--mist);font-size:14px}
 </div></div></div>
 </section>
 </div>
+<section class="faq"><div class="wrap">
+<h2 data-t="qh">What changed</h2>
+<div class="q"><h3 data-t="q1">Is there still a Jetbox Mail website inbox?</h3><p data-t="a1">No. The web inbox on jetboxmail.com and adresse-temporaire.fr is closed. Jetbox Mail now works only in Telegram, with the @JetboxMailBot bot, and soon in an iPhone app.</p></div>
+<div class="q"><h3 data-t="q2">Is there still a Chrome extension?</h3><p data-t="a2">No. The Jetbox Mail Chrome extension has been discontinued. To get a temp mail address on a computer, use Telegram Desktop or Telegram Web with @JetboxMailBot.</p></div>
+<div class="q"><h3 data-t="q3">What about my old addresses?</h3><p data-t="a3">Your addresses keep working in the bot. Emails sent to them still arrive in your inbox in Telegram.</p></div>
+</div></section>
 <section class="feats"><div class="wrap">
 <h2 data-t="fh">Everything you need from a disposable address, nothing more.</h2>
 <div class="grid">
@@ -103,7 +115,7 @@ footer{padding:0 0 40px;color:var(--mist);font-size:14px}
 <footer><div class="wrap">Jetbox Mail</div></footer>
 <script>
 if(/^fr/i.test(navigator.language||"")){document.documentElement.lang="fr";document.title="Jetbox Mail - Mail jetable gratuit dans Telegram, bientôt sur iPhone";
-var T={h1a:"Le mail jetable,",h1b:"directement dans Telegram.",lead:"Gratuit, sans inscription. Une adresse mail temporaire en un geste. Inscrivez-vous où vous voulez : les codes et les liens de confirmation arrivent dans votre conversation en quelques secondes. Votre vraie boîte reste propre.",c1s:"Disponible maintenant",c1:"Sur Telegram",c1p:"Ouvre l'appli Telegram, sur téléphone ou sur ordinateur.",c1b:"Ouvrir Telegram",c2s:"Bientôt disponible",c2:"Sur iPhone",c2p:"L'appli Jetbox Mail arrive sur l'App Store.",c2b:"Bientôt",m1:"📬 Votre adresse mail temporaire",m2:"📋 Copier l'adresse",m3:"📥 Boîte de réception",m4:"📩 Nouvel e-mail de Nimbus",m5:"Votre code de confirmation :",fh:"Tout ce qu'on attend d'une adresse jetable, sans rien de plus.",f1:"En un geste",f1p:"Votre adresse est prête dès l'ouverture du bot. Rien à remplir.",f2:"Les codes en quelques secondes",f2p:"Codes de vérification et liens arrivent dans la conversation, avec une alerte.",f3:"Pièces jointes comprises",f3p:"Fichiers et images envoyés à votre adresse arrivent dans Telegram.",f4:"Choisissez votre nom",f4p:"Prenez l'adresse que vous voulez, ou une nouvelle quand vous le souhaitez."};
+var T={h1a:"Le mail jetable,",h1b:"directement dans Telegram.",lead:"Gratuit, sans inscription. Une adresse mail temporaire en un geste. Inscrivez-vous où vous voulez : les codes et les liens de confirmation arrivent dans votre conversation en quelques secondes. Votre vraie boîte reste propre.",c1s:"Disponible maintenant",c1:"Sur Telegram",c1p:"Ouvre l'appli Telegram, sur téléphone ou sur ordinateur.",c1b:"Ouvrir Telegram",c2s:"Bientôt disponible",c2:"Sur iPhone",c2p:"L'appli Jetbox Mail arrive sur l'App Store.",c2b:"Bientôt",qh:"Ce qui a changé",q1:"Y a-t-il encore une boîte mail sur le site ?",a1:"Non. La boîte mail des sites jetboxmail.com et adresse-temporaire.fr est fermée. Jetbox Mail fonctionne désormais uniquement dans Telegram, avec le bot @JetboxMailBot, et bientôt dans une appli iPhone.",q2:"Y a-t-il encore une extension Chrome ?",a2:"Non. L'extension Chrome Jetbox Mail (Adresse temporaire) est arrêtée. Sur ordinateur, utilisez Telegram Desktop ou Telegram Web avec @JetboxMailBot.",q3:"Et mes anciennes adresses ?",a3:"Vos adresses continuent de marcher dans le bot. Les e-mails qui leur sont envoyés arrivent toujours dans votre boîte, dans Telegram.",m1:"📬 Votre adresse mail temporaire",m2:"📋 Copier l'adresse",m3:"📥 Boîte de réception",m4:"📩 Nouvel e-mail de Nimbus",m5:"Votre code de confirmation :",fh:"Tout ce qu'on attend d'une adresse jetable, sans rien de plus.",f1:"En un geste",f1p:"Votre adresse est prête dès l'ouverture du bot. Rien à remplir.",f2:"Les codes en quelques secondes",f2p:"Codes de vérification et liens arrivent dans la conversation, avec une alerte.",f3:"Pièces jointes comprises",f3p:"Fichiers et images envoyés à votre adresse arrivent dans Telegram.",f4:"Choisissez votre nom",f4p:"Prenez l'adresse que vous voulez, ou une nouvelle quand vous le souhaitez."};
 document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(T[k])e.textContent=T[k]});
 document.querySelector(".chat code").textContent="mk7wq2tbze@adresse-temporaire.fr"}
 </script>
