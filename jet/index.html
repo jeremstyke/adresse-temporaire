@@ -23,6 +23,18 @@ h1 span{display:block;color:var(--sun)}
 .cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cta svg{width:22px;height:22px}
 .note{margin-top:14px;font-size:14px;color:var(--mist)}
+.cards{display:grid;gap:14px;max-width:520px}
+.card{display:flex;align-items:center;gap:16px;border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--navy);background:#fff;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+a.card:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.card .ic{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:var(--navy);color:var(--sun)}
+.card .ic svg{width:26px;height:26px}
+.card .tx{flex:1;min-width:0}.card small{display:block;font-size:12.5px;font-weight:700;color:#1d7a4b}
+.card b{display:block;font-size:19px;line-height:1.25}.card .tx>span{display:block;font-size:14px;color:#4a5672;line-height:1.4}
+.card .go{flex:none;background:var(--sun);color:var(--navy);font-weight:800;border-radius:11px;padding:11px 15px;white-space:nowrap}
+.card.later{background:#1a2747;color:#fff;border:1px dashed #3a4c7a}.card.later .ic{background:#2a3a63;color:#fff}.card.later small{color:var(--sun)}.card.later .tx>span{color:var(--sky)}
+.card .go.off{background:transparent;color:var(--sky);border:1px solid #3a4c7a}
+@media(max-width:480px){.card{flex-wrap:wrap}.card .go{width:100%;text-align:center}}
 /* phone */
 .phone{justify-self:center;width:330px;border-radius:44px;background:#0a1124;padding:14px;box-shadow:0 0 0 2px var(--line),0 40px 80px rgba(0,0,0,.45)}
 .screen{border-radius:32px;background:#e9edf4;overflow:hidden;color:var(--navy)}
@@ -57,9 +69,17 @@ footer{padding:0 0 40px;color:var(--mist);font-size:14px}
 <section class="hero">
 <div>
 <h1><span data-t="h1a">Temp mail,</span><span data-t="h1b" style="color:#fff">right in Telegram.</span></h1>
-<p class="lead" data-t="lead">Get a disposable email address in one tap. Sign up anywhere, and the codes and confirmation links land in your chat in seconds. Your real inbox stays clean.</p>
-<a class="cta" href="https://t.me/JetboxMailBot?start=src_jetboxsite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-t="cta">Get my free address</span></a>
-<p class="note" data-t="note">Free, no sign-up. Opens @JetboxMailBot in Telegram, on your phone or computer.</p>
+<p class="lead" data-t="lead">Free, no sign-up. Get a disposable email address in one tap. Sign up anywhere, and the codes and confirmation links land in your chat in seconds. Your real inbox stays clean.</p>
+<div class="cards">
+<a class="card tg" href="https://t.me/JetboxMailBot?start=src_jetboxsite">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h7M12 8.5v7" stroke-width="0"/></svg></span>
+<span class="tx"><small data-t="c1s">Available now</small><b data-t="c1">On Telegram</b><span data-t="c1p">Opens the Telegram app, on your phone or computer.</span></span>
+<span class="go" data-t="c1b">Open Telegram</span></a>
+<div class="card later" aria-disabled="true">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+<span class="tx"><small data-t="c2s">Coming soon</small><b data-t="c2">On iPhone</b><span data-t="c2p">The Jetbox Mail app is on its way to the App Store.</span></span>
+<span class="go off" data-t="c2b">Soon</span></div>
+</div>
 </div>
 <div class="phone" aria-hidden="true"><div class="screen">
 <div class="bar"><img src="/logo.svg" alt=""><div><b>Jetbox Mail</b><small>bot</small></div></div>
@@ -79,14 +99,11 @@ footer{padding:0 0 40px;color:var(--mist);font-size:14px}
 <div class="f"><i>📎</i><h3 data-t="f3">Attachments too</h3><p data-t="f3p">Files and images sent to your address arrive in Telegram.</p></div>
 <div class="f"><i>✏️</i><h3 data-t="f4">Pick your name</h3><p data-t="f4p">Choose the address you want, or get a fresh one whenever you like.</p></div>
 </div></div></section>
-<section class="ios"><div class="wrap"><div class="box">
-<div><h2 data-t="ih">Coming soon on iPhone</h2><p data-t="ip">The Jetbox Mail app is on its way. Until then, everything works in Telegram.</p></div>
-<span class="soon" data-t="is">App Store, soon</span>
-</div></div></section>
+
 <footer><div class="wrap">Jetbox Mail</div></footer>
 <script>
 if(/^fr/i.test(navigator.language||"")){document.documentElement.lang="fr";document.title="Jetbox Mail - Mail jetable gratuit dans Telegram, bientôt sur iPhone";
-var T={h1a:"Le mail jetable,",h1b:"directement dans Telegram.",lead:"Une adresse mail temporaire en un geste. Inscrivez-vous où vous voulez : les codes et les liens de confirmation arrivent dans votre conversation en quelques secondes. Votre vraie boîte reste propre.",cta:"Obtenir mon adresse gratuite",note:"Gratuit, sans inscription. Ouvre @JetboxMailBot dans Telegram, sur téléphone ou sur ordinateur.",m1:"📬 Votre adresse mail temporaire",m2:"📋 Copier l'adresse",m3:"📥 Boîte de réception",m4:"📩 Nouvel e-mail de Nimbus",m5:"Votre code de confirmation :",fh:"Tout ce qu'on attend d'une adresse jetable, sans rien de plus.",f1:"En un geste",f1p:"Votre adresse est prête dès l'ouverture du bot. Rien à remplir.",f2:"Les codes en quelques secondes",f2p:"Codes de vérification et liens arrivent dans la conversation, avec une alerte.",f3:"Pièces jointes comprises",f3p:"Fichiers et images envoyés à votre adresse arrivent dans Telegram.",f4:"Choisissez votre nom",f4p:"Prenez l'adresse que vous voulez, ou une nouvelle quand vous le souhaitez.",ih:"Bientôt sur iPhone",ip:"L'appli Jetbox Mail arrive. En attendant, tout marche dans Telegram.",is:"App Store, bientôt"};
+var T={h1a:"Le mail jetable,",h1b:"directement dans Telegram.",lead:"Gratuit, sans inscription. Une adresse mail temporaire en un geste. Inscrivez-vous où vous voulez : les codes et les liens de confirmation arrivent dans votre conversation en quelques secondes. Votre vraie boîte reste propre.",c1s:"Disponible maintenant",c1:"Sur Telegram",c1p:"Ouvre l'appli Telegram, sur téléphone ou sur ordinateur.",c1b:"Ouvrir Telegram",c2s:"Bientôt disponible",c2:"Sur iPhone",c2p:"L'appli Jetbox Mail arrive sur l'App Store.",c2b:"Bientôt",m1:"📬 Votre adresse mail temporaire",m2:"📋 Copier l'adresse",m3:"📥 Boîte de réception",m4:"📩 Nouvel e-mail de Nimbus",m5:"Votre code de confirmation :",fh:"Tout ce qu'on attend d'une adresse jetable, sans rien de plus.",f1:"En un geste",f1p:"Votre adresse est prête dès l'ouverture du bot. Rien à remplir.",f2:"Les codes en quelques secondes",f2p:"Codes de vérification et liens arrivent dans la conversation, avec une alerte.",f3:"Pièces jointes comprises",f3p:"Fichiers et images envoyés à votre adresse arrivent dans Telegram.",f4:"Choisissez votre nom",f4p:"Prenez l'adresse que vous voulez, ou une nouvelle quand vous le souhaitez."};
 document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(T[k])e.textContent=T[k]});
 document.querySelector(".chat code").textContent="mk7wq2tbze@adresse-temporaire.fr"}
 </script>
