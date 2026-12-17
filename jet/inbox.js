@@ -4,7 +4,7 @@
   var DOM = "jetboxmail.com";
   var FR = /^fr/i.test(navigator.language || "");
   var L = FR ? {
-    kick: "Votre adresse temporaire", copy: "Copier l'adresse", copied: "Copiée ✓", nw: "Nouvelle", pick: "Choisir un nom", inbox: "Boîte de réception",
+    kick: "Votre adresse jetable", copy: "Copier l'adresse", copied: "Copiée ✓", nw: "Nouvelle", pick: "Choisir un nom", inbox: "Boîte de réception",
     live: "En direct", off: "Hors ligne", load: "Chargement...", wait: "En attente d'e-mails", waitS: "Utilisez votre adresse sur n'importe quel site. Les codes et les liens arrivent ici en quelques secondes. Les e-mails sont gardés 10 jours.",
     nosubj: "(sans objet)", tap: "Toucher pour copier", back: "Retour", del: "Supprimer", atts: "Pièces jointes", now: "à l'instant", ok: "Valider", ph: "nom-de-votre-choix", bad: "3 à 40 caractères : lettres, chiffres, point, tiret."
   } : {
