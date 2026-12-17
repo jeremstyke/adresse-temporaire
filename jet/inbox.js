@@ -12,6 +12,8 @@
     live: "Live", off: "Offline", load: "Loading...", wait: "Waiting for emails", waitS: "Use your address on any site. Codes and links land here within seconds. Emails are kept 10 days.",
     nosubj: "(no subject)", tap: "Tap to copy", back: "Back", del: "Delete", atts: "Attachments", now: "now", ok: "OK", ph: "name-of-your-choice", bad: "3 to 40 characters: letters, digits, dot, dash."
   };
+  // le mail de bienvenue en français du serveur parle d'« Adresse temporaire » : en français on compte juste la boîte, sans bienvenue
+  function newUrl(n) { return FR ? API + "/new" : API + "/new?a=" + n + "&lang=en"; }
   var TINTS = ["#2852b8", "#1d7a4b", "#b4472c", "#6b46c1", "#0e7490", "#a16207"];
   var root = document.getElementById("app"); if (!root) return;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -63,7 +65,7 @@
   function useAddr(n, isNew) {
     local = n; ls("jb.cur", n); seen = []; try { seen = JSON.parse(ls("jb.seen." + n) || "[]"); } catch (e) {}
     setAddr(); known = null; $("list").innerHTML = ""; $("et").textContent = L.load; $("es").textContent = ""; $("empty").hidden = false; cnt = -1;
-    if (isNew) fetch(API + "/new?a=" + n + "&lang=" + (FR ? "fr" : "en") + "&d=jetboxmail.com", { method: "POST" }).then(refresh, refresh); else refresh();
+    if (isNew) fetch(newUrl(n), { method: "POST" }).then(refresh, refresh); else refresh();
   }
   $("new").onclick = function () { useAddr(rnd(), true); };
   $("pickopen").onclick = function () { var f = $("pickform"); f.hidden = !f.hidden; if (!f.hidden) $("pickin").focus(); };
@@ -106,7 +108,7 @@
       known = ids; render();
     }).catch(function () { $("dot").className = "off"; $("st").textContent = L.off; if (!box.length) $("et").textContent = L.off; });
   }
-  if (fresh) fetch(API + "/new?a=" + local + "&lang=" + (FR ? "fr" : "en") + "&d=jetboxmail.com", { method: "POST" }).then(refresh, refresh); else refresh();
+  if (fresh) fetch(newUrl(local), { method: "POST" }).then(refresh, refresh); else refresh();
   setInterval(function () { if (!document.hidden && $("view").hidden) refresh(); }, 5000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
 
