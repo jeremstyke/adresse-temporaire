@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jetbox Mail - Free temp mail on Telegram and Chrome</title>
-<meta name="description" content="Jetbox Mail: free temp mail in Telegram (@JetboxMailBot) and as a Chrome extension. The web inbox is closed.">
+<title>Jetbox Mail - Free temp mail, inbox right here</title>
+<meta name="description" content="Free temp mail: a disposable email address and its inbox right on this page, no sign-up. Codes and links arrive in seconds. Also on Telegram and Chrome.">
 <link rel="canonical" href="https://jetboxmail.com/"><link rel="icon" href="/favicon.svg">
 <meta property="og:title" content="Jetbox Mail - Free temp mail, in one tap"><meta property="og:description" content="A disposable email address in one tap. Codes and links arrive in seconds."><meta property="og:image" content="https://jetboxmail.com/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,13 +63,60 @@ a.card:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .ios p{margin:0;color:var(--sky);max-width:32em}
 .soon{background:rgba(255,210,63,.12);color:var(--sun);border:1px solid rgba(255,210,63,.4);border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap}
 footer{padding:0 0 40px;color:var(--mist);font-size:14px}.fl{display:flex;flex-wrap:wrap;gap:8px 22px}.fl a{color:var(--sky)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:44px;padding-bottom:70px}.grid{grid-template-columns:1fr 1fr}}
+
+/* 17 déc 2026 : boîte de réception sur le site, comme l'appli iPhone */
+.appw{justify-self:stretch;width:100%;max-width:440px;margin:0 auto;background:#0b1328;border:1px solid var(--line);border-radius:30px;padding:16px 0 14px;box-shadow:0 40px 80px rgba(0,0,0,.45);position:relative;min-height:520px}
+.ap-hero{margin:0 14px;padding:18px;border-radius:22px;background:#1a2747;border:1px solid var(--line);position:relative;overflow:hidden}
+.ap-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:var(--sun);opacity:.07;top:-90px;right:-70px;pointer-events:none}
+.ap-k{color:var(--sun);font-size:13px;font-weight:800;margin-bottom:10px}
+.ap-addr{display:block;width:100%;text-align:left;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 15px;color:#fff;cursor:pointer;font:inherit}
+.ap-l{display:block;font:800 27px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ap-d{display:block;color:var(--mist);font:600 16px "Bricolage Grotesque",system-ui,sans-serif;margin-top:2px}
+.ap-row{display:flex;gap:10px;margin-top:12px}
+.ap-b{min-height:48px;border-radius:14px;border:0;padding:0 18px;font:800 16px system-ui,sans-serif;cursor:pointer}
+.ap-sun{background:var(--sun);color:var(--navy);flex:1}.ap-gh{background:none;border:1px solid #3a4c7a;color:#fff}
+.ap-lk{background:none;border:0;padding:0;margin-top:12px;color:var(--sky);font:700 14px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.ap-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ap-pick[hidden]{display:none}
+.ap-pick input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:1px solid #3a4c7a;background:var(--ink);color:#fff;font:16px system-ui,sans-serif;padding:0 12px}
+.ap-pick .ap-b{flex:0 0 auto}.ap-err{flex-basis:100%;margin:0;color:#ff9b8a;font-size:13px}
+.ap-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.ap-bar b{font:800 22px "Bricolage Grotesque",system-ui,sans-serif}
+.ap-pill{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--sky);font-size:12.5px;font-weight:700}
+.ap-pill i{width:8px;height:8px;border-radius:50%;background:#4ade80}.ap-pill i.busy{background:var(--sun)}.ap-pill i.off{background:#d23a44}
+.ap-list{list-style:none;margin:0;padding:0 14px;max-height:520px;overflow:auto}
+.ap-list li{display:flex;gap:12px;background:#fff;color:var(--navy);margin-bottom:10px;padding:13px;border-radius:18px;cursor:pointer;line-height:1.35}
+.ap-list li:hover{opacity:.94}
+.ap-av{flex:0 0 42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 19px "Bricolage Grotesque",system-ui,sans-serif}
+.ap-m{flex:1;min-width:0;display:block}
+.ap-top{display:flex;align-items:center;gap:6px}
+.ap-from{font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-u{font-weight:800!important}.ap-nd{width:8px;height:8px;border-radius:50%;background:#2852b8;flex:0 0 8px}
+.ap-t{margin-left:auto;font-size:12.5px;color:#4a5672;white-space:nowrap}
+.ap-s{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:#4a5672}
+.ap-code{display:inline-flex;align-items:center;gap:10px;margin-top:9px;background:var(--sun);border:0;border-radius:10px;padding:6px 12px;cursor:pointer;color:var(--navy)}
+.ap-code b{font:800 19px Menlo,Consolas,monospace;letter-spacing:3px}.ap-code small{font-size:12px;font-weight:700;opacity:.7}
+.ap-big{margin:6px 0 12px}
+.ap-empty{margin:0 14px;padding:30px 22px;text-align:center;border:1px dashed #3a4c7a;border-radius:20px}
+.ap-empty[hidden]{display:none}.ap-empty img{width:56px;height:56px;border-radius:14px}
+.ap-empty b{display:block;font:800 19px "Bricolage Grotesque",system-ui,sans-serif;margin:10px 0 4px}.ap-empty p{margin:0;color:var(--sky);font-size:14.5px;line-height:1.45}
+.ap-view{position:absolute;inset:0;background:#0b1328;border-radius:30px;padding:14px;overflow:auto;z-index:3}
+.ap-view[hidden]{display:none}
+.ap-vh{display:flex;justify-content:space-between;margin-bottom:10px}
+.ap-back,.ap-del{background:none;border:1px solid var(--line);color:var(--sky);border-radius:12px;padding:8px 12px;font:700 14px system-ui,sans-serif;cursor:pointer}
+.ap-del{color:#ff9b8a}
+.ap-vs{font:800 20px/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:4px 0}
+.ap-vf{color:var(--mist);font-size:13.5px;margin:0 0 10px;overflow-wrap:anywhere}
+.ap-att{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;font-size:14px}.ap-att a{color:var(--sun)}
+.ap-fr{width:100%;min-height:300px;border:0;border-radius:14px;background:#fff}
+.ap-vl{color:var(--sky)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding:6px 0 40px}.appw{order:-1}h1{font-size:34px;margin-bottom:12px}.lead{font-size:16.5px;margin-bottom:18px}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.phone{width:300px}.ios .box{padding:28px 24px}}
 @media(prefers-reduced-motion:reduce){.cta{transition:none}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is there still a Jetbox Mail website inbox?","acceptedAnswer":{"@type":"Answer","text":"No. The web inbox on jetboxmail.com and adresse-temporaire.fr is closed. Jetbox Mail now works only in Telegram, with the @JetboxMailBot bot, and as a Chrome extension."}},
+{"@type":"Question","name":"Can I read my temp mail on jetboxmail.com?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your disposable address and its inbox are right on the home page, no sign-up. Emails arrive within seconds and are kept 10 days. Jetbox Mail also works in Telegram with @JetboxMailBot and as a Chrome extension."}},
 {"@type":"Question","name":"Is there a Jetbox Mail Chrome extension?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Jetbox Mail Chrome extension gives you a disposable address and its inbox right in your browser toolbar, with a notification for each new email. It is free on the Chrome Web Store."}},
-{"@type":"Question","name":"Le site Adresse temporaire existe-t-il encore ?","acceptedAnswer":{"@type":"Answer","text":"La boîte mail du site adresse-temporaire.fr est fermée. Jetbox Mail fonctionne dans Telegram avec @JetboxMailBot et en extension Chrome."}}]}</script>
+{"@type":"Question","name":"Peut-on lire ses mails jetables sur jetboxmail.com ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Votre adresse jetable et sa boîte de réception sont directement sur la page d'accueil, sans inscription. Les e-mails arrivent en quelques secondes et sont gardés 10 jours."}}]}</script>
 </head><body>
 <div class="wrap">
 <header><img src="/logo.svg" alt=""><b>Jetbox Mail</b></header>
@@ -88,28 +135,19 @@ footer{padding:0 0 40px;color:var(--mist);font-size:14px}.fl{display:flex;flex-w
 <span class="go" data-t="c3b">Add to Chrome</span></a>
 </div>
 </div>
-<div class="phone"><div class="screen shot"><img src="/app-inbox.webp" width="330" height="717" alt="The Jetbox Mail inbox with a verification code ready to copy" loading="eager"></div></div>
+<div class="appw" id="app" aria-live="polite"></div>
 </section>
 </div>
 <section class="faq"><div class="wrap">
-<h2 data-t="qh">What changed</h2>
-<div class="q"><h3 data-t="q1">Is there still a Jetbox Mail website inbox?</h3><p data-t="a1">No. The web inbox on jetboxmail.com and adresse-temporaire.fr is closed. Jetbox Mail now works in Telegram with the @JetboxMailBot bot and as a Chrome extension.</p></div>
+<h2 data-t="qh">Questions</h2>
+<div class="q"><h3 data-t="q1">Can I read my emails right here?</h3><p data-t="a1">Yes. Your disposable address and its inbox are at the top of this page, no sign-up. Emails arrive within seconds and are kept 10 days. Jetbox Mail also works in Telegram and as a Chrome extension.</p></div>
 <div class="q"><h3 data-t="q2">Is there a Chrome extension?</h3><p data-t="a2">Yes. The Jetbox Mail extension puts your disposable address and its inbox in the Chrome toolbar, with a notification for each new email and codes ready to copy. It is free on the Chrome Web Store.</p></div>
-<div class="q"><h3 data-t="q3">What about my old addresses?</h3><p data-t="a3">Your addresses keep working in the bot. Emails sent to them still arrive in your inbox in Telegram.</p></div>
 </div></section>
-<section class="feats"><div class="wrap">
-<h2 data-t="fh">Everything you need from a disposable address, nothing more.</h2>
-<div class="grid">
-<div class="f"><i>⚡</i><h3 data-t="f1">One tap</h3><p data-t="f1p">Your address is ready the moment you open Jetbox Mail. Nothing to fill in.</p></div>
-<div class="f"><i>🔑</i><h3 data-t="f2">Codes in seconds</h3><p data-t="f2p">Verification codes and links show up in seconds, with an alert and one-tap copy.</p></div>
-<div class="f"><i>📎</i><h3 data-t="f3">Attachments too</h3><p data-t="f3p">Files and images sent to your address arrive with the email.</p></div>
-<div class="f"><i>✏️</i><h3 data-t="f4">Pick your name</h3><p data-t="f4p">Choose the address you want, or get a fresh one whenever you like.</p></div>
-</div></div></section>
 
 <footer><div class="wrap fl"><span>&copy; 2026 Jetbox Mail</span><a href="/legal" data-t="fl1">Legal notice</a><a href="/privacy" data-t="fl2">Privacy policy</a><a href="mailto:contact@adresse-temporaire.fr" data-t="fl3">Contact</a></div></footer>
 <script>
 if(/^fr/i.test(navigator.language||"")){document.documentElement.lang="fr";document.title="Jetbox Mail - Mail jetable gratuit sur Telegram et Chrome";
-var T={h1a:"Le mail jetable,",h1b:"en un geste.",lead:"Gratuit, sans inscription. Une adresse mail jetable en quelques secondes, sur Telegram et dans Chrome. Les codes et les liens de confirmation arrivent tout de suite, et votre vraie boîte reste propre.",c1s:"Disponible maintenant",c1:"Sur Telegram",c1p:"Ouvre l'appli Telegram, sur téléphone ou sur ordinateur.",c1b:"Ouvrir Telegram",qh:"Ce qui a changé",q1:"Y a-t-il encore une boîte mail sur le site ?",a1:"Non. La boîte mail des sites jetboxmail.com et adresse-temporaire.fr est fermée. Jetbox Mail fonctionne dans Telegram avec le bot @JetboxMailBot et en extension Chrome.",q2:"Y a-t-il une extension Chrome ?",a2:"Oui. L'extension Jetbox Mail (en anglais) place votre adresse jetable et sa boîte de réception dans la barre de Chrome, avec une notification à chaque nouveau mail et les codes prêts à copier. Elle est gratuite sur le Chrome Web Store.",c3s:"Disponible maintenant",c3:"Sur Chrome",c3p:"L'extension gratuite, dans la barre de votre navigateur.",c3b:"Ajouter à Chrome",fl1:"Mentions légales",fl2:"Confidentialité",fl3:"Contact",q3:"Et mes anciennes adresses ?",a3:"Vos adresses continuent de marcher dans le bot. Les e-mails qui leur sont envoyés arrivent toujours dans votre boîte, dans Telegram.",m1:"📬 Votre adresse mail temporaire",m2:"📋 Copier l'adresse",m3:"📥 Boîte de réception",m4:"📩 Nouvel e-mail de Nimbus",m5:"Votre code de confirmation :",fh:"Tout ce qu'on attend d'une adresse jetable, sans rien de plus.",f1:"En un geste",f1p:"Votre adresse est prête dès l'ouverture de Jetbox Mail. Rien à remplir.",f2:"Les codes en quelques secondes",f2p:"Codes de vérification et liens arrivent en quelques secondes, avec une alerte et une copie en un geste.",f3:"Pièces jointes comprises",f3p:"Fichiers et images envoyés à votre adresse arrivent avec le mail.",f4:"Choisissez votre nom",f4p:"Prenez l'adresse que vous voulez, ou une nouvelle quand vous le souhaitez."};
+var T={h1a:"Le mail jetable,",h1b:"en un geste.",lead:"Gratuit, sans inscription. Une adresse mail jetable en quelques secondes, sur Telegram et dans Chrome. Les codes et les liens de confirmation arrivent tout de suite, et votre vraie boîte reste propre.",c1s:"Disponible maintenant",c1:"Sur Telegram",c1p:"Ouvre l'appli Telegram, sur téléphone ou sur ordinateur.",c1b:"Ouvrir Telegram",qh:"Questions",q1:"Peut-on lire ses e-mails ici ?",a1:"Oui. Votre adresse jetable et sa boîte de réception sont en haut de cette page, sans inscription. Les e-mails arrivent en quelques secondes et sont gardés 10 jours. Jetbox Mail marche aussi dans Telegram et en extension Chrome.",q2:"Y a-t-il une extension Chrome ?",a2:"Oui. L'extension Jetbox Mail (en anglais) place votre adresse jetable et sa boîte de réception dans la barre de Chrome, avec une notification à chaque nouveau mail et les codes prêts à copier. Elle est gratuite sur le Chrome Web Store.",c3s:"Disponible maintenant",c3:"Sur Chrome",c3p:"L'extension gratuite, dans la barre de votre navigateur.",c3b:"Ajouter à Chrome",fl1:"Mentions légales",fl2:"Confidentialité",fl3:"Contact",q3:"Et mes anciennes adresses ?",a3:"Vos adresses continuent de marcher dans le bot. Les e-mails qui leur sont envoyés arrivent toujours dans votre boîte, dans Telegram.",m1:"📬 Votre adresse mail temporaire",m2:"📋 Copier l'adresse",m3:"📥 Boîte de réception",m4:"📩 Nouvel e-mail de Nimbus",m5:"Votre code de confirmation :",fh:"Tout ce qu'on attend d'une adresse jetable, sans rien de plus.",f1:"En un geste",f1p:"Votre adresse est prête dès l'ouverture de Jetbox Mail. Rien à remplir.",f2:"Les codes en quelques secondes",f2p:"Codes de vérification et liens arrivent en quelques secondes, avec une alerte et une copie en un geste.",f3:"Pièces jointes comprises",f3p:"Fichiers et images envoyés à votre adresse arrivent avec le mail.",f4:"Choisissez votre nom",f4p:"Prenez l'adresse que vous voulez, ou une nouvelle quand vous le souhaitez."};
 document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(T[k])e.textContent=T[k]})}
 </script>
-</body></html>
+<script src="/inbox.js?v=20261217"></script><script src="/t.js?v=20261217" defer></script></body></html>

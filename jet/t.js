@@ -32,8 +32,6 @@
     var n0 = l.children.length;
     new MutationObserver(function(){ if (l.children.length > n0) une('recu'); n0 = Math.max(n0, l.children.length); }).observe(l, {childList: true});
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', veille); else veille();
+  // 17 déc 2026 : « recu » est compté par inbox.js (seulement les vrais nouveaux e-mails)
 })();
 
-// Encarto : encarts sponsorisés dans les articles (https://encartoads.com/)
-(function(){try{var s=document.createElement('script');s.src='https://encartoads.com/e.js';s.async=true;document.head.appendChild(s);}catch(e){}})();
