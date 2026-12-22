@@ -1,4 +1,4 @@
-// 3 déc 2026 (Jeremy) : plus d'appli installable (PWA). Ce service worker ne garde plus aucune copie du site
+// 22 déc 2026 (Jeremy) : appli Android en PWA (manifest.webmanifest). Ce service worker ne garde aucune copie du site
 // (il efface les anciennes) et ne sert plus qu'aux alertes par notification.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
