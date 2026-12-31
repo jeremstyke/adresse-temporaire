@@ -4,115 +4,236 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Jetbox Mail</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<!-- 31 dec 2026 (Jeremy) : mini app Telegram de Jetbox Mail, copie de l'appli iPhone (memes ecrans, couleurs et textes).
+     Adresses gardees dans le stockage Telegram de l'utilisateur (CloudStorage), boites lues avec l'API tmail comme l'appli. -->
 <style>
-:root{--bg:var(--tg-theme-bg-color,#fff);--bg2:var(--tg-theme-secondary-bg-color,#f1f3f8);--tx:var(--tg-theme-text-color,#0f1830);--hint:var(--tg-theme-hint-color,#7c88a6);
---link:var(--tg-theme-link-color,#2852b8);--btn:var(--tg-theme-button-color,#2852b8);--btx:var(--tg-theme-button-text-color,#fff);--sun:#FFD23F;--navy:#16213b;--line:rgba(127,140,170,.22)}
+:root{--ink:#0f1830;--navy:#16213b;--deep:#1a2747;--line2:#2a3a63;--dash:#3a4c7a;--sky:#c9d2e6;--mist:#8f9bb8;--sun:#FFD23F;--blue:#2852b8;--red:#d23a44;
+--live:#4ade80;--text:#16213b;--soft:#4a5672;--line:#dde3ef;--panel:#eef2fa;--T:'Bricolage Grotesque',-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg2);color:var(--tx);font:15px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:560px;margin:0 auto;padding:12px 12px 40px}
-.card{background:var(--navy);color:#fff;border-radius:20px;padding:18px 16px 14px;position:relative;overflow:hidden}
-.card:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--sun);opacity:.16}
-.lbl{font-size:13px;opacity:.75;margin:0 0 6px}
-.addr{display:block;width:100%;text-align:left;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:14px;padding:13px 14px;
-font:600 17px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
-.row{display:flex;gap:8px;margin-top:12px}
-.b1{flex:1;border:0;border-radius:12px;padding:12px 10px;font-weight:700;background:var(--sun);color:var(--navy)}
-.b2{flex:1;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 10px;font-weight:600;background:transparent;color:#fff}
-.b1:active,.b2:active{transform:scale(.98)}
-.hd{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 8px}
-.hd h2{margin:0;font-size:17px}
-.live{font-size:12px;color:var(--hint);display:flex;align-items:center;gap:6px}
-.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#1fc997}
-.list{background:var(--bg);border-radius:16px;overflow:hidden}
-.m{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--tx);padding:12px 14px;border-bottom:1px solid var(--line)}
-.m:last-child{border-bottom:0}
-.m .t{display:flex;justify-content:space-between;gap:10px}
-.m b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m time{font-size:12px;color:var(--hint);flex:none}
-.m .s{font-weight:600;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m .p{color:var(--hint);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m.new b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--btn);margin-right:6px;vertical-align:middle}
-.empty{background:var(--bg);border-radius:16px;padding:26px 18px;text-align:center;color:var(--hint)}
-.empty b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
-.msg{background:var(--bg);border-radius:16px;padding:16px}
-.msg h1{font-size:19px;margin:0 0 8px;line-height:1.25}
-.meta{font-size:13px;color:var(--hint);margin:0 0 12px;word-break:break-all}
-iframe{width:100%;border:0;border-radius:10px;background:#fff;min-height:200px;display:block}
-pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:0}
-.att{margin-top:12px;font-size:13px;color:var(--hint)}
-.att span{display:inline-block;background:var(--bg2);border-radius:8px;padding:5px 9px;margin:4px 4px 0 0;color:var(--tx)}
-.del{margin-top:14px;width:100%;border:1px solid var(--line);background:transparent;color:#e5484d;border-radius:12px;padding:12px;font-weight:600}
-.tip{font-size:13px;color:var(--hint);margin:14px 6px 0;text-align:center}
-.out{text-align:center;padding:60px 20px}
-.out a{display:inline-block;margin-top:16px;background:#2AABEE;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-.sk{height:62px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,var(--bg2),transparent);opacity:.6}
+html,body{margin:0;background:var(--ink);color:#fff;font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:100%}
+button,input{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:9px;padding:12px 16px;background:var(--ink)}
+.top img{width:28px;height:28px;border-radius:8px}.top b{font:800 19px var(--T);flex:1}
+.top .back{font-weight:700;color:var(--sky);font-size:16px;display:flex;align-items:center;gap:4px}
+.info{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--dash);color:var(--sky);font-weight:800;font-size:15px;display:grid;place-items:center}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:48px}
+.hero{margin:6px 16px 0;padding:20px;border-radius:24px;background:var(--deep);border:1px solid var(--line2);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--sun);opacity:.07;top:-90px;right:-70px}
+.kicker{color:var(--sun);font-size:13px;font-weight:800;letter-spacing:.3px;margin:0 0 10px;position:relative}
+.addrBox{display:block;width:100%;text-align:left;background:var(--ink);border-radius:16px;padding:14px 16px;border:1px solid var(--line2);position:relative}
+.addrBox:active{opacity:.85}
+.addr{font:800 30px/1.1 var(--T);letter-spacing:-.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dom{color:var(--mist);font:600 17px var(--T);margin-top:2px;display:block}
+.row{display:flex;gap:10px;margin-top:14px;position:relative}
+.btn{min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:0 18px;font-weight:800;font-size:16px}
+.btn:active{opacity:.75}.btn:disabled{opacity:.6}
+.sun{background:var(--sun);color:var(--navy);flex:1}.ghost{border:1px solid var(--dash);color:#fff}
+.soft{background:var(--deep);border:1px solid var(--line2);color:#fff;width:100%;margin-bottom:10px}
+.links{display:flex;align-items:center;margin-top:14px;position:relative}
+.lk{color:var(--sky);font-size:14px;font-weight:700;text-decoration:underline}.sep{color:var(--mist);margin:0 8px}
+.rep{display:block;margin-top:10px;color:var(--mist);font-size:13.5px;font-weight:600;text-decoration:underline;position:relative}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 10px}
+.bar h2{margin:0;font:800 24px var(--T);letter-spacing:-.3px}
+.pill{display:flex;align-items:center;border-radius:999px;border:1px solid var(--line2);padding:5px 10px;color:var(--sky);font-size:12.5px;font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--live)}
+.item{display:flex;gap:12px;width:100%;text-align:left;background:#fff;color:var(--text);margin:0 16px 10px;width:calc(100% - 32px);padding:14px;border-radius:18px}
+.item:active{transform:scale(.99);opacity:.92}
+.av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 19px var(--T);flex:none}
+.it{flex:1;min-width:0}.itop{display:flex;align-items:center;margin-bottom:2px}
+.from{flex-shrink:1;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-left:6px;flex:none}
+.time{font-size:13px;color:var(--soft);margin-left:auto;padding-left:8px;flex:none}
+.subj{font-size:15px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prev{font-size:14px;color:var(--soft);line-height:19px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.unread .from{font-weight:800}.unread .subj{font-weight:700}
+.code{display:inline-flex;align-items:center;margin-top:10px;background:var(--sun);border-radius:10px;padding:6px 12px;color:var(--navy)}
+.code b{font:800 20px Menlo,ui-monospace,monospace;letter-spacing:3px}.code small{font-size:12px;font-weight:700;opacity:.7;margin-left:10px}
+.empty{margin:4px 16px 0;padding:34px 24px;text-align:center;border-radius:20px;border:1px dashed var(--dash)}
+.empty img{width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block}
+.empty b{display:block;font:800 20px var(--T);margin-bottom:6px}.empty p{margin:0;color:var(--sky);font-size:15px;line-height:21px}
+/* message */
+.msg{background:#fff;color:var(--text);min-height:calc(100vh - 52px)}
+.mh{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.mh h1{font:800 22px/1.2 var(--T);letter-spacing:-.3px;margin:0 0 6px}
+.mf{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mf span{color:var(--soft);font-weight:400;font-size:14px}
+.md{font-size:13px;color:var(--soft);margin-top:2px}
+.mh .code{padding:10px 14px;margin-top:12px}
+.atts{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+.att{background:var(--panel);border-radius:10px;padding:8px 12px;max-width:220px;text-align:left;color:var(--text);flex:none}
+.att b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.att small{font-size:12px;color:var(--soft)}
+iframe{display:block;width:100%;border:0;min-height:300px;background:#fff}
+.del{color:#fff;font-weight:700;font-size:16px}
+/* adresses, a propos */
+.pad{padding:16px}
+.card{background:#fff;color:var(--text);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h3{font:800 20px var(--T);margin:0 0 10px}
+.field{display:flex;align-items:center;background:var(--panel);border-radius:12px;padding:0 14px;min-height:50px;margin-bottom:10px}
+.field input{flex:1;min-width:0;font-size:17px;color:var(--text);border:0;background:transparent;outline:0;padding:10px 0}
+.field span{font-size:16px;color:var(--soft);font-weight:600}
+.err{color:var(--red);font-size:14px;margin:0 0 10px}
+.note{color:var(--soft);font-size:13px;line-height:18px;margin:10px 0 0}
+.h2{font:800 18px var(--T);margin:8px 0 10px}
+.ar{display:flex;align-items:center;width:100%;text-align:left;background:#fff;border-radius:16px;border:2px solid #fff;padding:0 14px;min-height:54px;margin-bottom:8px;color:var(--text)}
+.ar.on{border-color:var(--sun)}.ar .a{flex:1;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ar .a span{color:var(--soft)}
+.badge{font-size:12px;font-weight:800;color:var(--navy);background:var(--sun);border-radius:8px;padding:3px 8px}
+.x{font-size:16px;color:var(--soft);padding-left:10px}
+.q{font-size:15px;font-weight:800;margin-top:8px}.ans{font-size:15px;color:var(--soft);line-height:21px;margin:2px 0 6px}
+.v{text-align:center;color:var(--mist);font-size:13px;margin-top:18px}
+/* fenetre signalement */
+.mb{position:fixed;inset:0;background:rgba(5,10,25,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.mc{background:var(--deep);border-radius:22px;padding:22px;border:1px solid var(--dash);width:100%;max-width:440px}
+.mc h3{font:800 21px var(--T);margin:0}.mc p{color:var(--sky);font-size:14.5px;line-height:20px;margin:6px 0 0}
+.mc input{margin-top:16px;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--dash);background:var(--ink);color:#fff;font-size:17px;padding:0 14px;outline:0}
+.mc .e{color:#ff9b8a;font-size:13.5px;margin-top:8px}
+.out{text-align:center;padding:70px 24px}.out img{width:80px;height:80px;border-radius:20px;margin:0 auto 18px;display:block}
+.out h2{font:800 24px var(--T);margin:0 0 8px}.out p{color:var(--sky);margin:0 0 22px}
+.out a{display:inline-flex;min-height:50px;align-items:center;padding:0 22px;border-radius:14px;background:#2AABEE;color:#fff;font-weight:800;text-decoration:none}
 </style></head><body>
-<div class="wrap" id="app"></div><div class="toast" id="toast"></div>
+<div id="app"></div>
 <script>
 (function(){
-var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/', DOM='jetboxmail.com';
-var W=window.Telegram&&Telegram.WebApp, L='en', TOK='', ADDR='', SEEN={}, timer=null, view='box';
-var T={en:{yours:'Your temporary address',copy:'Copy',copied:'Address copied',neu:'New address',confirm:'Get a new address? The current inbox and its emails will be deleted.',
-inbox:'Inbox',live:'Live',none:'No email yet',none2:'Use your address on any site. Emails arrive here within seconds.',from:'From',del:'Delete this email',
-att:'Attachments',tip:'Emails are kept 10 days. Only you can read this inbox.',out:'Jetbox Mail works inside Telegram.',open:'Open in Telegram',err:'Connection problem, try again.',nosub:'(no subject)'},
-fr:{yours:'Ton adresse temporaire',copy:'Copier',copied:'Adresse copiée',neu:'Nouvelle adresse',confirm:'Prendre une nouvelle adresse ? La boîte actuelle et ses e-mails seront supprimés.',
-inbox:'Boîte de réception',live:'En direct',none:'Aucun e-mail pour l\u2019instant',none2:'Utilise ton adresse sur n\u2019importe quel site. Les e-mails arrivent ici en quelques secondes.',from:'De',del:'Supprimer cet e-mail',
-att:'Pièces jointes',tip:'Les e-mails sont gardés 10 jours. Toi seul peux lire cette boîte.',out:'Jetbox Mail s\u2019utilise dans Telegram.',open:'Ouvrir dans Telegram',err:'Problème de connexion, réessaie.',nosub:'(sans objet)'}};
-var t=function(k){return (T[L]||T.en)[k]};
-var $=function(id){return document.getElementById(id)}, app=$('app');
+var API='https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/', DOMAIN='jetboxmail.com', LOGO='icon.png';
+var LEGAL='https://jetboxmail.com';
+var W=window.Telegram&&Telegram.WebApp, app=document.getElementById('app');
+var TOK='', PRIV={}, S={current:'',boxes:[]}, SEEN={}, msgs=null, state='ok', view='home', timer=null, copiedK='';
+var VALID=/^[a-z0-9][a-z0-9._-]{2,39}$/, RES=['contact','noreply','no-reply','admin','abuse','postmaster','support','hostmaster','webmaster','root','security','info','mailer-daemon'];
+var okName=function(s){return VALID.test(s)&&RES.indexOf(s)<0&&s.indexOf('alt.')!==0};
+var TINTS=['#2852b8','#1d7a4b','#b4472c','#6b46c1','#0e7490','#a16207'];
+var tint=function(t){var n=0;for(var i=0;i<t.length;i++)n+=t.charCodeAt(i);return TINTS[n%TINTS.length]};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-function toast(s){var e=$('toast');e.textContent=s;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1600)}
-function hap(k){try{W.HapticFeedback.notificationOccurred(k||'success')}catch(e){}}
-function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Authorization':'Bearer '+TOK},opt.body?{'Content-Type':'application/json'}:{});
-return fetch(API+'tmail'+path,opt).then(function(r){return r.json()})}
-function when(s){var d=new Date(s),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(L,{day:'numeric',month:'short'})}
-function name(f){var m=String(f||'').match(/^\s*"?([^"<]+?)"?\s*</);return m?m[1]:String(f||'').replace(/[<>]/g,'')}
-function out(){document.documentElement.lang=(navigator.language||'en').slice(0,2)==='fr'?'fr':'en';L=document.documentElement.lang;
-app.innerHTML='<div class="out"><svg width="64" height="64" viewBox="0 0 24 24" fill="#2AABEE" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg><h2>'+esc(t('out'))+'</h2><a href="https://t.me/JetboxMailBot?start=src_web_tg">'+esc(t('open'))+'</a></div>'}
-function home(){view='box';try{W.BackButton.hide()}catch(e){}
-app.innerHTML='<div class="card"><p class="lbl">'+esc(t('yours'))+'</p><button class="addr" id="addr">'+esc(ADDR+'@'+DOM)+'</button>'+
-'<div class="row"><button class="b1" id="cp">'+esc(t('copy'))+'</button><button class="b2" id="nw">'+esc(t('neu'))+'</button></div></div>'+
-'<div class="hd"><h2>'+esc(t('inbox'))+'</h2><span class="live">'+esc(t('live'))+'</span></div><div id="box"><div class="list"><div class="sk"></div><div class="sk"></div></div></div>'+
-'<p class="tip">'+esc(t('tip'))+'</p>';
-$('cp').onclick=$('addr').onclick=copy;$('nw').onclick=renew;load()}
-function copy(){var s=ADDR+'@'+DOM;var ok=function(){hap();toast(t('copied'))};
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,function(){fallback(s);ok()})}else{fallback(s);ok()}}
-function fallback(s){var i=document.createElement('textarea');i.value=s;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
-function load(){if(view!=='box')return;api('/box?a='+encodeURIComponent(ADDR)).then(function(d){var b=$('box');if(!b)return;var l=d.msgs||[];
-if(!l.length){b.innerHTML='<div class="empty"><b>'+esc(t('none'))+'</b>'+esc(t('none2'))+'</div>';return}
-var first=!Object.keys(SEEN).length;
-b.innerHTML='<div class="list">'+l.map(function(m){var nw=!first&&!SEEN[m.id];return '<button class="m'+(nw?' new':'')+'" data-id="'+m.id+'"><span class="t"><b>'+esc(name(m.from))+'</b><time>'+esc(when(m.at))+'</time></span><div class="s">'+esc(m.subject||t('nosub'))+'</div><div class="p">'+esc(m.preview)+'</div></button>'}).join('')+'</div>';
-if(!first&&l.some(function(m){return !SEEN[m.id]}))hap();
-l.forEach(function(m){SEEN[m.id]=SEEN[m.id]||1});
-[].forEach.call(b.querySelectorAll('.m'),function(e){e.onclick=function(){openMsg(e.getAttribute('data-id'))}})}).catch(function(){})}
-function openMsg(id){view='msg';try{W.BackButton.show()}catch(e){}
-app.innerHTML='<div class="msg"><div class="sk"></div></div>';
-api('/msg?a='+encodeURIComponent(ADDR)+'&id='+id).then(function(m){
-app.innerHTML='<div class="msg"><h1>'+esc(m.subject||t('nosub'))+'</h1><p class="meta">'+esc(t('from'))+' : '+esc(m.from)+'<br>'+esc(new Date(m.at).toLocaleString(L))+'</p><div id="body"></div>'+
-(m.atts&&m.atts.length?'<div class="att">'+esc(t('att'))+'<br>'+m.atts.map(function(a){return '<span>'+esc(a.name)+'</span>'}).join('')+'</div>':'')+
-'<button class="del" id="dl">'+esc(t('del'))+'</button></div>';
-var bd=$('body');
-if(m.html){var f=document.createElement('iframe');f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');
-f.srcdoc='<base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:8px;font:15px/1.45 -apple-system,system-ui,sans-serif;word-break:break-word}img{max-width:100%;height:auto}</style>'+m.html;
-f.onload=function(){try{f.style.height=(f.contentDocument.documentElement.scrollHeight+10)+'px'}catch(e){f.style.height='70vh'}};bd.appendChild(f)}
-else bd.innerHTML='<pre>'+esc(m.text||'')+'</pre>';
-$('dl').onclick=function(){api('/del?a='+encodeURIComponent(ADDR)+'&id='+id,{method:'POST'}).then(function(){hap();delete SEEN[id];home()})}
-}).catch(function(){toast(t('err'));home()})}
-function renew(){var go=function(ok){if(!ok)return;var n='';var c='abcdefghijkmnpqrstuvwxyz23456789';var a=new Uint32Array(10);crypto.getRandomValues(a);for(var i=0;i<10;i++)n+=c[a[i]%c.length];
-api('/release',{method:'POST',body:JSON.stringify({addr:ADDR})}).then(function(){return api('/reserve',{method:'POST',body:JSON.stringify({addr:n})})}).then(function(me){
-if(me&&me.addrs&&me.addrs.length){ADDR=me.addrs[me.addrs.length-1];SEEN={};hap();home()}else{toast(t('err'))}}).catch(function(){toast(t('err'))})};
-try{W.showConfirm(t('confirm'),go)}catch(e){go(confirm(t('confirm')))}}
-if(!W||!W.initData){out();return}
-W.ready();W.expand();try{W.setHeaderColor('secondary_bg_color')}catch(e){}
+function randomName(){var c='abcdefghijkmnpqrstuvwxyz23456789',a=new Uint32Array(10),s='';crypto.getRandomValues(a);for(var i=0;i<10;i++)s+=c[a[i]%c.length];return s}
+function findCode(){var t=[].slice.call(arguments).filter(Boolean).join(' \n ');
+var near=t.match(/(?:code|otp|pin|verification|password|passcode|token)[^\w\n]{0,20}(?:is|:)?\s*([A-Z0-9]{4,8})\b/i);if(near&&/\d/.test(near[1]))return near[1];
+var d=t.match(/(?:^|[^\d#\/.:,-])(\d{4,8})(?!\d)(?![\/.:,-]\d)/);if(d&&!/^(19|20)\d{2}$/.test(d[1]))return d[1];return null}
+function sender(f){var m=String(f||'').match(/^\s*"?([^"<]+?)"?\s*<([^>]+)>/);return m?{name:m[1].trim(),mail:m[2].trim()}:{name:String(f||'').trim(),mail:String(f||'').trim()}}
+function when(iso){var d=new Date(iso),now=new Date(),s=Math.max(0,(now-d)/1000);if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+' min';
+if(d.toDateString()===now.toDateString())return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+var size=function(n){return n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB'};
+function hap(k){try{k==='light'?W.HapticFeedback.impactOccurred('light'):W.HapticFeedback.notificationOccurred('success')}catch(e){}}
+// stockage : adresses dans le CloudStorage Telegram (suit l'utilisateur sur ses appareils), messages lus sur l'appareil
+var CS=W&&W.CloudStorage&&W.isVersionAtLeast&&W.isVersionAtLeast('6.9')?W.CloudStorage:null;
+function loadState(cb){try{SEEN=JSON.parse(localStorage.getItem('jb.seen')||'{}')}catch(e){SEEN={}}
+var fromLocal=function(){try{var t=localStorage.getItem('jb.state');if(t)S=JSON.parse(t)}catch(e){}cb()};
+if(!CS)return fromLocal();
+CS.getItem('jb',function(err,v){if(!err&&v){try{S=JSON.parse(v)}catch(e){}cb()}else fromLocal()})}
+function saveState(){var t=JSON.stringify({current:S.current,boxes:S.boxes.slice(0,30)});try{localStorage.setItem('jb.state',t)}catch(e){}if(CS)try{CS.setItem('jb',t)}catch(e){}}
+function markSeen(id){var l=SEEN[S.current]||[];if(l.indexOf(id)>=0)return;l.unshift(id);SEEN[S.current]=l.slice(0,300);try{localStorage.setItem('jb.seen',JSON.stringify(SEEN))}catch(e){}}
+function use(local){var isNew=!S.boxes.some(function(b){return b.local===local});
+if(isNew){S.boxes.unshift({local:local,created:Date.now()});S.boxes=S.boxes.slice(0,30);fetch(API+'tmail/new?lang=en&a='+encodeURIComponent(local),{method:'POST'}).catch(function(){})}
+S.current=local;saveState();msgs=null}
+function forget(local){S.boxes=S.boxes.filter(function(b){return b.local!==local});delete SEEN[local];if(S.current===local)S.current=S.boxes[0]?S.boxes[0].local:'';if(!S.current)use(randomName());saveState()}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Cache-Control':'no-store'},TOK?{'Authorization':'Bearer '+TOK}:{},opt.body?{'Content-Type':'application/json'}:{});
+return fetch(API+'tmail'+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'network');return j})})}
+function isFree(a){return api('/box?a='+encodeURIComponent(a)).then(function(){return true},function(e){return e.message!=='private'})}
+function copy(text,k){var done=function(){hap();copiedK=k;render();setTimeout(function(){copiedK='';render()},1500)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){fb(text);done()});else{fb(text);done()}}
+function fb(s){var i=document.createElement('textarea');i.value=s;i.style.position='fixed';i.style.opacity='0';document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
+function top(back){return '<div class="top">'+(back?'<button class="back" id="bk">&#8249; Back</button><b></b>':'<img src="'+LOGO+'" alt=""><b>Jetbox Mail</b><button class="info" id="inf" aria-label="About">i</button>')+'</div>'}
+function setBack(on){try{on?W.BackButton.show():W.BackButton.hide()}catch(e){}}
+// ---------- boite de reception
+function home(){view='home';setBack(false);render();refresh()}
+function render(){if(view!=='home')return;var a=S.current, addr=a+'@'+DOMAIN;
+var h=top()+'<div class="wrap"><div class="hero"><p class="kicker">Your temp address</p><button class="addrBox" id="cpa" aria-label="Copy '+esc(addr)+'"><span class="addr">'+esc(a)+'</span><span class="dom">@'+DOMAIN+'</span></button>'+
+'<div class="row"><button class="btn sun" id="cp">'+(copiedK==='addr'?'Copied \u2713':'Copy address')+'</button><button class="btn ghost" id="nw" aria-label="New address">New</button></div>'+
+'<div class="links"><button class="lk" id="my">My addresses</button><span class="sep">\u00b7</span><button class="lk" id="ch">Choose a name</button></div>'+
+'<button class="rep" id="rp">Address refused by a site? Tell us</button></div>'+
+'<div class="bar"><h2>Inbox</h2><span class="pill"><i style="background:'+(state==='off'?'var(--red)':state==='busy'?'var(--sun)':'var(--live)')+'"></i>'+(state==='off'?'Offline':'Live')+'</span></div>';
+if(!msgs||!msgs.length){h+='<div class="empty"><img src="'+LOGO+'" alt=""><b>'+(msgs===null?'Loading...':'Waiting for emails')+'</b>'+(msgs!==null?'<p>Use your address on any site. Codes and links land here within seconds. Emails are kept 10 days.</p>':'')+'</div>'}
+else{var seen=SEEN[a]||[];h+=msgs.map(function(m){var code=findCode(m.subject,m.preview),w=sender(m.from),nm=w.name||w.mail||'?',un=seen.indexOf(m.id)<0;
+return '<button class="item'+(un?' unread':'')+'" data-id="'+m.id+'"><span class="av" style="background:'+tint(nm)+'">'+esc(nm.trim().charAt(0).toUpperCase())+'</span><span class="it">'+
+'<span class="itop"><span class="from">'+esc(nm)+'</span>'+(un?'<span class="dot"></span>':'')+'<span class="time">'+esc(when(m.at))+'</span></span>'+
+'<div class="subj">'+esc(m.subject||'(no subject)')+'</div><div class="prev">'+esc(m.preview)+'</div>'+
+(code?'<span class="code" data-code="'+esc(code)+'" data-k="c'+m.id+'"><b>'+(copiedK==='c'+m.id?'Copied \u2713':esc(code))+'</b>'+(copiedK==='c'+m.id?'':'<small>Tap to copy</small>')+'</span>':'')+'</span></button>'}).join('')}
+h+='</div>';var y=window.scrollY;app.innerHTML=h;window.scrollTo(0,y);
+var g=function(id){return document.getElementById(id)};
+g('cpa').onclick=g('cp').onclick=function(){copy(addr,'addr')};
+g('nw').onclick=function(){hap('light');use(randomName());render();refresh()};
+g('my').onclick=g('ch').onclick=addresses;g('inf').onclick=about;g('rp').onclick=report;
+[].forEach.call(app.querySelectorAll('.item'),function(e){e.onclick=function(ev){var c=ev.target.closest('.code');if(c){ev.stopPropagation();copy(c.getAttribute('data-code'),c.getAttribute('data-k'));return}openMsg(+e.getAttribute('data-id'))}})}
+function refresh(){if(!S.current||view!=='home')return;state=msgs?state:'busy';
+api('/box?a='+encodeURIComponent(S.current)).then(function(j){var fresh=(j.msgs||[]);if(msgs&&fresh.some(function(m){return !msgs.some(function(o){return o.id===m.id})}))hap();msgs=fresh;state='ok';render()},function(){state='off';if(msgs===null)msgs=[];render()})}
+// ---------- un e-mail
+function openMsg(id){view='msg';setBack(true);var a=S.current;
+app.innerHTML=top(true)+'<div class="msg"><div class="mh"><p class="md">Loading...</p></div></div>';document.getElementById('bk').onclick=home;window.scrollTo(0,0);
+api('/msg?a='+encodeURIComponent(a)+'&id='+id).then(function(m){markSeen(m.id);var w=sender(m.from),code=findCode(m.subject,m.text);
+app.innerHTML='<div class="top" style="background:var(--navy)"><button class="back" id="bk">&#8249; Inbox</button><b></b><button class="del" id="dl">Delete</button></div><div class="msg"><div class="mh"><h1>'+esc(m.subject||'(no subject)')+'</h1>'+
+'<div class="mf">'+esc(w.name)+(w.mail&&w.mail!==w.name?'<span>  '+esc(w.mail)+'</span>':'')+'</div><div class="md">'+esc(new Date(m.at).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}))+'</div>'+
+(code?'<button class="code" id="mc"><b>'+esc(code)+'</b><small>Tap to copy</small></button>':'')+
+(m.atts&&m.atts.length?'<div class="atts">'+m.atts.map(function(t){return '<button class="att" data-id="'+t.id+'" data-n="'+esc(t.name)+'"><b>\ud83d\udcce '+esc(t.name)+'</b><small>'+size(t.size)+'</small></button>'}).join('')+'</div>':'')+
+'</div><div id="bd"></div></div>';
+document.getElementById('bk').onclick=home;
+document.getElementById('dl').onclick=function(){var go=function(ok){if(!ok)return;api('/del?a='+encodeURIComponent(a)+'&id='+id,{method:'POST'}).catch(function(){}).then(function(){msgs=(msgs||[]).filter(function(x){return x.id!==id});home()})};
+try{W.showConfirm('Delete this email?',go)}catch(e){go(confirm('Delete this email?'))}};
+var mc=document.getElementById('mc');if(mc)mc.onclick=function(){copy(code,'m');mc.innerHTML='<b>Copied \u2713</b>';setTimeout(function(){mc.innerHTML='<b>'+esc(code)+'</b><small>Tap to copy</small>'},1500)};
+[].forEach.call(app.querySelectorAll('.att'),function(b){b.onclick=function(){var u=API+'tmail/att?a='+encodeURIComponent(a)+'&id='+b.getAttribute('data-id');
+try{if(W.downloadFile&&W.isVersionAtLeast('8.0'))W.downloadFile({url:u,file_name:b.getAttribute('data-n')||'attachment'});else W.openLink(u)}catch(e){location.href=u}}});
+var lk=function(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,function(u){return '<a href="'+u+'">'+u+'</a>'}).replace(/\n/g,'<br>')};
+var f=document.createElement('iframe');f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox allow-same-origin');
+f.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank">'+
+'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src * data:; style-src \'unsafe-inline\' *; font-src *">'+
+'<style>body{margin:0;padding:16px;font:16px -apple-system,system-ui,sans-serif;color:#16213b;word-wrap:break-word;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{max-width:100%!important}a{color:#2852b8}</style></head><body>'+
+(m.html||'<div>'+lk(m.text||'')+'</div>')+'</body></html>';
+f.onload=function(){var fit=function(){try{f.style.height=(f.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){f.style.height='75vh'}};fit();setTimeout(fit,600);setTimeout(fit,2000)};
+document.getElementById('bd').appendChild(f);
+},function(){app.innerHTML=top(true)+'<div class="msg"><div class="mh"><p class="md">This email is no longer available.</p></div></div>';document.getElementById('bk').onclick=home})}
+// ---------- mes adresses / choisir un nom
+function addresses(){view='addr';setBack(true);var msg='',busy=false,name='';
+var draw=function(){app.innerHTML=top(true)+'<div class="wrap pad"><button class="btn sun" id="rnd" style="width:100%;margin-bottom:14px">New random address</button>'+
+'<div class="card"><h3>Choose a name</h3><div class="field"><input id="nm" value="'+esc(name)+'" placeholder="yourname" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email"><span>@'+DOMAIN+'</span></div>'+
+(msg?'<p class="err">'+esc(msg)+'</p>':'')+'<button class="btn sun" id="use" style="width:100%"'+(busy?' disabled':'')+'>'+(busy?'Checking...':'Use this address')+'</button>'+
+'<p class="note">Anyone who types the same name can read its inbox. For sign ups, a random address is more private.</p></div>'+
+(S.boxes.length?'<p class="h2">Your addresses</p>':'')+S.boxes.map(function(b){return '<button class="ar'+(b.local===S.current?' on':'')+'" data-l="'+esc(b.local)+'"><span class="a">'+esc(b.local)+'<span>@'+DOMAIN+'</span></span>'+
+(b.local===S.current?'<span class="badge">In use</span>':'<span class="x" data-x="'+esc(b.local)+'" aria-label="Remove">\u2715</span>')+'</button>'}).join('')+'</div>';
+document.getElementById('bk').onclick=home;var inp=document.getElementById('nm');
+inp.oninput=function(){name=inp.value;if(msg){msg='';}};inp.onkeydown=function(e){if(e.key==='Enter')choose()};
+document.getElementById('rnd').onclick=function(){use(randomName());home()};document.getElementById('use').onclick=choose;
+[].forEach.call(app.querySelectorAll('.ar'),function(b){b.onclick=function(ev){var x=ev.target.closest('.x');if(x){ev.stopPropagation();drop(x.getAttribute('data-x'));return}use(b.getAttribute('data-l'));home()}})};
+var choose=function(){var n=name.trim().toLowerCase().replace(/@.*$/,'');if(!okName(n)){msg='Use 3 to 40 characters: letters, numbers, dots, dashes or underscores.';draw();return}
+busy=true;msg='';draw();isFree(n).then(function(free){busy=false;if(!free){msg='This name is taken. Try another one.';draw();return}use(n);home()})};
+var drop=function(l){var go=function(ok){if(ok){forget(l);draw()}};var t=l+'@'+DOMAIN+' will be removed from this list. You can add it back later by choosing the same name.';
+try{W.showPopup({title:'Remove this address?',message:t,buttons:[{id:'c',type:'cancel'},{id:'r',type:'destructive',text:'Remove'}]},function(id){go(id==='r')})}catch(e){go(confirm(t))}};
+draw();window.scrollTo(0,0)}
+// ---------- a propos
+function about(){view='about';setBack(true);var Q=function(q,a){return '<div class="q">'+q+'</div><div class="ans">'+a+'</div>'};
+app.innerHTML=top(true)+'<div class="wrap pad"><div class="card"><h3>How it works</h3>'+
+Q('What is a temporary address?','An email address you can give to any site instead of your real one. Verification codes and links arrive here, and your real inbox stays free of spam.')+
+Q('How long are emails kept?','10 days. Then they are deleted for good.')+
+Q('Is it private?','No account, no personal data. Your addresses are kept in your Telegram. Anyone who knows an address can open its inbox, so use a random address and do not use it for banking or important accounts.')+
+Q('Can I get notified?','Yes. Jetbox Mail sends you a Telegram message when an email reaches an address you opened in the last 7 days.')+
+Q('Can I send emails?','No, Jetbox Mail only receives emails.')+'</div>'+
+'<button class="btn soft" data-u="https://apps.apple.com/app/id6850404964?src=telegram">Jetbox Mail for iPhone</button>'+
+'<button class="btn soft" data-u="'+LEGAL+'/privacy/">Privacy policy</button><button class="btn soft" data-u="'+LEGAL+'/terms/">Terms of use</button>'+
+'<button class="btn soft" data-u="'+LEGAL+'/support/">Help and contact</button><p class="v">Jetbox Mail for Telegram</p></div>';
+document.getElementById('bk').onclick=home;window.scrollTo(0,0);
+[].forEach.call(app.querySelectorAll('[data-u]'),function(b){b.onclick=function(){try{W.openLink(b.getAttribute('data-u'))}catch(e){location.href=b.getAttribute('data-u')}}})}
+// ---------- signaler un site
+function report(){var site='',st='open',err='';var box=document.createElement('div');box.className='mb';document.body.appendChild(box);
+var close=function(){box.remove()};
+var draw=function(){box.innerHTML='<div class="mc">'+(st==='sent'?'<h3>Thanks, we got it</h3><p>We check refused sites to keep Jetbox Mail working. In the meantime, a new address sometimes goes through.</p>'+
+'<div class="row"><button class="btn sun" id="rn">New address</button><button class="btn ghost" id="cl">Close</button></div>':
+'<h3>Which site refused your address?</h3><p>Some sites block temporary email addresses. Tell us which one, we will look into it.</p>'+
+'<input id="st" value="'+esc(site)+'" placeholder="example.com" autocapitalize="none" autocorrect="off" inputmode="url">'+(err?'<div class="e">'+esc(err)+'</div>':'')+
+'<div class="row"><button class="btn sun" id="sd"'+(st==='busy'?' disabled':'')+'>'+(st==='busy'?'Sending...':'Send')+'</button><button class="btn ghost" id="cl">Cancel</button></div>')+'</div>';
+var g=function(i){return document.getElementById(i)};g('cl').onclick=close;
+if(st==='sent'){g('rn').onclick=function(){close();use(randomName());home()};return}
+var i=g('st');i.focus();i.oninput=function(){site=i.value;err=''};i.onkeydown=function(e){if(e.key==='Enter')send()};g('sd').onclick=send};
+var send=function(){if(!site.trim()){err='Type the site, for example netflix.com';draw();return}st='busy';err='';draw();
+fetch(API+'tmail/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:site.trim(),addr:S.current,domain:DOMAIN,src:'telegram'})}).then(function(r){
+if(!r.ok)throw new Error(r.status===400?'site':'net');st='sent';hap();draw()}).catch(function(e){st='open';err=e.message==='site'?'Type the site address, for example netflix.com':'No connection, try again';draw()})};
+draw()}
+// ---------- demarrage
+if(!W||!W.initData){app.innerHTML='<div class="out"><img src="'+LOGO+'" alt=""><h2>Jetbox Mail</h2><p>The free temp email works inside Telegram.</p><a href="https://t.me/JetboxMailBot?start=src_web_tg">Open in Telegram</a></div>';return}
+W.ready();W.expand();try{W.setHeaderColor('#0f1830');W.setBackgroundColor('#0f1830');W.setBottomBarColor&&W.setBottomBarColor('#0f1830')}catch(e){}
 try{W.BackButton.onClick(home)}catch(e){}
-L=(W.initDataUnsafe&&W.initDataUnsafe.user&&String(W.initDataUnsafe.user.language_code||'en').slice(0,2)==='fr')?'fr':'en';document.documentElement.lang=L;
-app.innerHTML='<div class="card"><p class="lbl">Jetbox Mail</p><div class="addr">...</div></div>';
-fetch(API+'jbmapp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData})}).then(function(r){return r.json()}).then(function(d){
-if(!d.token){app.innerHTML='<div class="empty">'+esc(t('err'))+'</div>';return}
-TOK=d.token;return api('/me').then(function(me){ADDR=(me.addrs||[])[0]||'';home();timer=setInterval(load,5000)})}).catch(function(){app.innerHTML='<div class="empty">'+esc(t('err'))+'</div>'});
-document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+app.innerHTML=top()+'<div class="wrap"><div class="empty" style="margin-top:20px"><img src="'+LOGO+'" alt=""><b>Loading...</b></div></div>';
+var boot=function(){loadState(function(){
+// adresse privee deja prise dans l'ancien bot : ajoutee a la liste
+(TOK?api('/me').then(function(me){(me.addrs||[]).forEach(function(x){if(!S.boxes.some(function(b){return b.local===x}))S.boxes.push({local:x,created:Date.now()})})},function(){}):Promise.resolve()).then(function(){
+if(!S.current||!S.boxes.some(function(b){return b.local===S.current}))use(S.boxes[0]?S.boxes[0].local:randomName());else saveState();
+home();timer=setInterval(function(){if(view==='home'&&!document.hidden)refresh()},5000)})})};
+fetch(API+'jbmapp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData})}).then(function(r){return r.json()}).then(function(d){TOK=d.token||''}).catch(function(){}).then(boot);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&view==='home')refresh()});
 })();
 </script></body></html>
