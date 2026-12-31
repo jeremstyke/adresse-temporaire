@@ -204,10 +204,38 @@ Q('Is it private?','No account, no personal data. Your addresses are kept in you
 Q('Can I get notified?','Yes. Jetbox Mail sends you a Telegram message when an email reaches an address you opened in the last 7 days.')+
 Q('Can I send emails?','No, Jetbox Mail only receives emails.')+'</div>'+
 '<button class="btn soft" data-u="https://apps.apple.com/app/id6850404964?src=telegram">Jetbox Mail for iPhone</button>'+
-'<button class="btn soft" data-u="'+LEGAL+'/privacy/">Privacy policy</button><button class="btn soft" data-u="'+LEGAL+'/terms/">Terms of use</button>'+
-'<button class="btn soft" data-u="'+LEGAL+'/support/">Help and contact</button><p class="v">Jetbox Mail for Telegram</p></div>';
+'<button class="btn soft" data-v="privacy">Privacy policy</button><button class="btn soft" data-v="terms">Terms of use</button>'+
+'<button class="btn soft" data-v="help">Help and contact</button><p class="v">Jetbox Mail for Telegram</p></div>';
+[].forEach.call(app.querySelectorAll('[data-v]'),function(b){b.onclick=function(){legal(b.getAttribute('data-v'))}});
 document.getElementById('bk').onclick=home;window.scrollTo(0,0);
 [].forEach.call(app.querySelectorAll('[data-u]'),function(b){b.onclick=function(){try{W.openLink(b.getAttribute('data-u'))}catch(e){location.href=b.getAttribute('data-u')}}})}
+// ---------- confidentialite, conditions, aide (dans la mini app, sans quitter Telegram)
+var LG={privacy:['Privacy policy',[
+['No account','Jetbox Mail for Telegram asks for no name, email or phone number. To open the app, Telegram shares your Telegram ID, name and language with us. We use them only to run the app, send you alerts and count how many people use it.'],
+['Your addresses','The addresses you create are kept in your Telegram account (Telegram cloud storage), so you find them on all your devices.'],
+['Emails you receive','Emails sent to a Jetbox Mail address, with attachments, are stored on our server so you can read them, then deleted automatically after 10 days. Anyone who knows an address can open its inbox: do not use these addresses for banking or important accounts.'],
+['Alerts','When an email reaches an address you opened in the last 7 days, the @JetboxMailBot bot sends you a Telegram message. Stop the bot to stop the alerts.'],
+['Sharing','We do not sell or share your data. We do not use analytics or ad trackers in this mini app.'],
+['Deleting your data','Remove your addresses from My addresses. To delete everything we keep about your Telegram account, write to contact@jetboxmail.com from the email of your choice with your Telegram username: we delete it within 30 days.'],
+['Contact','contact@jetboxmail.com']]],
+terms:['Terms of use',[
+['The service','Jetbox Mail is a free temporary email service, provided as is, with no guarantee that it works without interruption or errors. Emails are only received, never sent.'],
+['Fair use','You agree not to use Jetbox Mail for anything illegal, to harm others or to disrupt the service. We may block an address used for abuse.'],
+['Your responsibility','Temporary inboxes are public to anyone who knows the address. Do not use them for banking, health or other important accounts.'],
+['Telegram','This mini app runs inside Telegram. Telegram\u2019s own terms of service also apply.'],
+['Changes','These terms can change. The date below shows the last update.'],
+['Contact','contact@jetboxmail.com']]],
+help:['Help and contact',[
+['Write to us','A question, a bug or an idea? Email contact@jetboxmail.com, we answer quickly.'],
+['An email does not arrive','Some sites block disposable addresses. Wait a minute, then try a new address, and tell us the site with \u201cAddress refused by a site?\u201d.'],
+['My addresses are gone','They are kept in your Telegram account. Open the app with the same Telegram account to find them again.'],
+['How long are emails kept?','10 days, then they are deleted for good.']]]};
+function legal(k){view='legal';setBack(true);var d=LG[k];
+app.innerHTML=top(true)+'<div class="wrap pad"><div class="card"><h3>'+esc(d[0])+'</h3>'+d[1].map(function(x){return '<div class="q">'+esc(x[0])+'</div><div class="ans">'+esc(x[1])+'</div>'}).join('')+
+(k!=='help'?'<p class="note">Last updated: December 31, 2026</p>':'')+'</div><button class="btn sun" id="cm" style="width:100%">Copy contact@jetboxmail.com</button></div>';
+document.getElementById('bk').onclick=backToAbout;document.getElementById('cm').onclick=function(){copy('contact@jetboxmail.com','x');var b=document.getElementById('cm');if(b){b.textContent='Copied \u2713'}};
+try{W.BackButton.offClick(home);W.BackButton.onClick(backToAbout)}catch(e){}window.scrollTo(0,0)}
+function backToAbout(){try{W.BackButton.offClick(backToAbout);W.BackButton.onClick(home)}catch(e){}about()}
 // ---------- signaler un site
 function report(){var site='',st='open',err='';var box=document.createElement('div');box.className='mb';document.body.appendChild(box);
 var close=function(){box.remove()};
