@@ -10,7 +10,7 @@
   var vid = ls('aff_vid'); if (!vid) { vid = Math.random().toString(36).slice(2, 12); ls('aff_vid', vid); }
   var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
   var ref = document.referrer ? (document.referrer.indexOf(location.host) > -1 ? 'interne' : document.referrer.split('/')[2] || '') : '';
-  var p = location.pathname + (/[?&]src=/.test(location.search) ? '?src=' + (location.search.match(/[?&]src=([^&]*)/) || [])[1] : '');
+  var p = (location.pathname.replace(/^\/jetboxmail(?=\/)/, '') || '/') + (/[?&]src=/.test(location.search) ? '?src=' + (location.search.match(/[?&]src=([^&]*)/) || [])[1] : '');
   function hit(kind, target){ try { fetch(SB, {method: 'POST', keepalive: true, headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}, body: JSON.stringify({site: SITE, kind: kind, path: p.slice(0, 290), ref: ref.slice(0, 290), dev: dev, vid: vid, target: (target || '').slice(0, 100)})}); } catch(e){} }
   hit('view');
   // 3 déc 2026 (Jeremy) : on compte aussi ce que les gens font vraiment, pour comparer avec PDF Démarches.
