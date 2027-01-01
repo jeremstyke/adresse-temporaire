@@ -124,6 +124,7 @@ function use(local){var isNew=!S.boxes.some(function(b){return b.local===local})
 if(isNew){S.boxes.unshift({local:local,created:Date.now()});S.boxes=S.boxes.slice(0,30);fetch(API+'tmail/new?lang=en&a='+encodeURIComponent(local),{method:'POST'}).catch(function(){})}
 S.current=local;saveState();msgs=null}
 function forget(local){S.boxes=S.boxes.filter(function(b){return b.local!==local});delete SEEN[local];if(S.current===local)S.current=S.boxes[0]?S.boxes[0].local:'';if(!S.current)use(randomName());saveState()}
+var MINE=[];
 function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Cache-Control':'no-store'},TOK?{'Authorization':'Bearer '+TOK}:{},opt.body?{'Content-Type':'application/json'}:{});
 return fetch(API+'tmail'+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'network');return j})})}
 function isFree(a){return api('/box?a='+encodeURIComponent(a)).then(function(){return true},function(e){return e.message!=='private'})}
@@ -183,7 +184,7 @@ function addresses(){view='addr';setBack(true);var msg='',busy=false,name='';
 var draw=function(){app.innerHTML=top(true)+'<div class="wrap pad"><button class="btn sun" id="rnd" style="width:100%;margin-bottom:14px">New random address</button>'+
 '<div class="card"><h3>Choose a name</h3><div class="field"><input id="nm" value="'+esc(name)+'" placeholder="yourname" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email"><span>@'+DOMAIN+'</span></div>'+
 (msg?'<p class="err">'+esc(msg)+'</p>':'')+'<button class="btn sun" id="use" style="width:100%"'+(busy?' disabled':'')+'>'+(busy?'Checking...':'Use this address')+'</button>'+
-'<p class="note">Anyone who types the same name can read its inbox. For sign ups, a random address is more private.</p></div>'+
+'<p class="note">Your chosen name is private: only you can read its inbox. One chosen name per account.</p></div>'+
 (S.boxes.length?'<p class="h2">Your addresses</p>':'')+S.boxes.map(function(b){return '<button class="ar'+(b.local===S.current?' on':'')+'" data-l="'+esc(b.local)+'"><span class="a">'+esc(b.local)+'<span>@'+DOMAIN+'</span></span>'+
 (b.local===S.current?'<span class="badge">In use</span>':'<span class="x" data-x="'+esc(b.local)+'" aria-label="Remove">\u2715</span>')+'</button>'}).join('')+'</div>';
 document.getElementById('bk').onclick=home;var inp=document.getElementById('nm');
@@ -191,8 +192,12 @@ inp.oninput=function(){name=inp.value;if(msg){msg='';}};inp.onkeydown=function(e
 document.getElementById('rnd').onclick=function(){use(randomName());home()};document.getElementById('use').onclick=choose;
 [].forEach.call(app.querySelectorAll('.ar'),function(b){b.onclick=function(ev){var x=ev.target.closest('.x');if(x){ev.stopPropagation();drop(x.getAttribute('data-x'));return}use(b.getAttribute('data-l'));home()}})};
 var choose=function(){var n=name.trim().toLowerCase().replace(/@.*$/,'');if(!okName(n)){msg='Use 3 to 40 characters: letters, numbers, dots, dashes or underscores.';draw();return}
-busy=true;msg='';draw();isFree(n).then(function(free){busy=false;if(!free){msg='This name is taken. Try another one.';draw();return}use(n);home()})};
-var drop=function(l){var go=function(ok){if(ok){forget(l);draw()}};var t=l+'@'+DOMAIN+' will be removed from this list. You can add it back later by choosing the same name.';
+busy=true;msg='';draw();
+// 1er janv. 2027 (Jeremy) : un nom choisi est réservé au compte (1 seul par compte) : lui seul peut lire sa boîte
+api('/reserve',{method:'POST',body:JSON.stringify({addr:n})}).then(function(me){busy=false;MINE=me.addrs||[n];use(n);home()},function(e){busy=false;
+msg=e.message==='limit'?'You already have your own name: '+(MINE[0]||'')+'@'+DOMAIN+'. Remove it first to choose another one.':e.message==='taken'||e.message==='private'?'This name is taken. Try another one.':e.message==='addr'?'This name is not available. Try another one.':'Connection problem, try again.';draw()})};
+var drop=function(l){var mine=MINE.indexOf(l)>=0;var go=function(ok){if(!ok)return;if(mine)api('/release',{method:'POST',body:JSON.stringify({addr:l})}).then(function(me){MINE=me.addrs||[]},function(){});MINE=MINE.filter(function(x){return x!==l});forget(l);draw()};
+var t=mine?l+'@'+DOMAIN+' and its emails will be deleted. Someone else will be able to take this name.':l+'@'+DOMAIN+' will be removed from this list.';
 try{W.showPopup({title:'Remove this address?',message:t,buttons:[{id:'c',type:'cancel'},{id:'r',type:'destructive',text:'Remove'}]},function(id){go(id==='r')})}catch(e){go(confirm(t))}};
 draw();window.scrollTo(0,0)}
 // ---------- a propos
@@ -200,7 +205,7 @@ function about(){view='about';setBack(true);var Q=function(q,a){return '<div cla
 app.innerHTML=top(true)+'<div class="wrap pad"><div class="card"><h3>How it works</h3>'+
 Q('What is a temporary address?','An email address you can give to any site instead of your real one. Verification codes and links arrive here, and your real inbox stays free of spam.')+
 Q('How long are emails kept?','10 days. Then they are deleted for good.')+
-Q('Is it private?','No account, no personal data. Your addresses are kept in your Telegram. Anyone who knows an address can open its inbox, so use a random address and do not use it for banking or important accounts.')+
+Q('Is it private?','No account, no personal data. Your addresses are kept in your Telegram. A random address can be opened by anyone who knows it. Your chosen name is private: only you can read it. Do not use these addresses for banking or important accounts.')+
 Q('Can I get notified?','Yes. Jetbox Mail sends you a Telegram message when an email reaches an address you opened in the last 7 days.')+
 Q('Can I send emails?','No, Jetbox Mail only receives emails.')+'</div>'+
 '<button class="btn soft" data-u="https://apps.apple.com/app/id6850404964?src=telegram">Jetbox Mail for iPhone</button>'+
@@ -213,7 +218,7 @@ document.getElementById('bk').onclick=home;window.scrollTo(0,0);
 var LG={privacy:['Privacy policy',[
 ['No account','Jetbox Mail for Telegram asks for no name, email or phone number. To open the app, Telegram shares your Telegram ID, name and language with us. We use them only to run the app, send you alerts and count how many people use it.'],
 ['Your addresses','The addresses you create are kept in your Telegram account (Telegram cloud storage), so you find them on all your devices.'],
-['Emails you receive','Emails sent to a Jetbox Mail address, with attachments, are stored on our server so you can read them, then deleted automatically after 10 days. Anyone who knows an address can open its inbox: do not use these addresses for banking or important accounts.'],
+['Emails you receive','Emails sent to a Jetbox Mail address, with attachments, are stored on our server so you can read them, then deleted automatically after 10 days. A random address can be opened by anyone who knows it. A chosen name is reserved for your account: only you can read its inbox. Do not use these addresses for banking or important accounts.'],
 ['Alerts','When an email reaches an address you opened in the last 7 days, the @JetboxMailBot bot sends you a Telegram message. Stop the bot to stop the alerts.'],
 ['Sharing','We do not sell or share your data. There are no third-party analytics or ad trackers in this mini app.'],
 ['Deleting your data','Remove your addresses from My addresses. To delete everything we keep about your Telegram account, write to contact@jetboxmail.com from the email of your choice with your Telegram username: we delete it within 30 days.'],
@@ -258,7 +263,7 @@ try{W.BackButton.onClick(home)}catch(e){}
 app.innerHTML=top()+'<div class="wrap"><div class="empty" style="margin-top:20px"><img src="'+LOGO+'" alt=""><b>Loading...</b></div></div>';
 var boot=function(){loadState(function(){
 // adresse privee deja prise dans l'ancien bot : ajoutee a la liste
-(TOK?api('/me').then(function(me){(me.addrs||[]).forEach(function(x){if(!S.boxes.some(function(b){return b.local===x}))S.boxes.push({local:x,created:Date.now()})})},function(){}):Promise.resolve()).then(function(){
+(TOK?api('/me').then(function(me){MINE=me.addrs||[];(me.addrs||[]).forEach(function(x){if(!S.boxes.some(function(b){return b.local===x}))S.boxes.push({local:x,created:Date.now()})})},function(){}):Promise.resolve()).then(function(){
 if(!S.current||!S.boxes.some(function(b){return b.local===S.current}))use(S.boxes[0]?S.boxes[0].local:randomName());else saveState();
 home();timer=setInterval(function(){if(view==='home'&&!document.hidden)refresh()},5000)})})};
 fetch(API+'jbmapp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData})}).then(function(r){return r.json()}).then(function(d){TOK=d.token||''}).catch(function(){}).then(boot);
